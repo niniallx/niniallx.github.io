@@ -875,15 +875,12 @@
         #page-bayti .by-q em { font-style:normal; color:#C2447A; }
         #page-bayti .by-une { position:absolute !important; width:340px; right:205px; top:84px; filter:drop-shadow(0 34px 38px rgba(74,36,70,.34)); }
         #page-bayti .by-teinte { background:var(--papier); }
-        #page-bayti .by-liste > div { display:grid; gap:6px 32px; padding:26px 0; border-top:1px solid #E9DADD; }
-        #page-bayti .by-liste > div:last-child { border-bottom:1px solid #E9DADD; }
-        #page-bayti .by-liste dt { font-size:clamp(34px,4vw,48px); font-weight:600; letter-spacing:-.05em; line-height:1; color:var(--c); }
-        #page-bayti .by-liste dd { font-size:17px; line-height:1.55; color:var(--doux); }
-        #page-bayti .by-liste .by-qd { font-weight:600; color:var(--encre); }
+        #page-bayti .by-liste { display:grid; grid-template-columns:1fr 1fr; gap:36px 28px; }
+        #page-bayti .by-liste > div { border-top:4px solid var(--c); padding-top:20px; }
+        #page-bayti .by-liste dt { font-size:clamp(30px,3.4vw,42px); font-weight:600; letter-spacing:-.05em; line-height:1; color:var(--c); }
+        #page-bayti .by-liste dd { font-size:16px; line-height:1.5; color:var(--doux); }
+        #page-bayti .by-liste .by-qd { margin-top:14px; font-weight:600; color:var(--encre); }
         #page-bayti .by-choix { padding-top:0; }
-        #page-bayti .by-col { display:grid; gap:32px 48px; }
-        #page-bayti .by-col h3 { font-size:24px; font-weight:600; letter-spacing:-.035em; color:var(--prune); margin-bottom:8px; }
-        #page-bayti .by-col p { font-size:17px; line-height:1.6; color:var(--doux); }
         #page-bayti .by-parcours { display:grid; gap:44px; align-items:center; }
         #page-bayti .by-parcours .by-h { margin-bottom:34px; }
         #page-bayti .by-etapes { list-style:none; margin:0; padding:0; display:grid; gap:24px; }
@@ -920,8 +917,7 @@
         #page-bayti button:focus-visible { outline:3px solid #7B5CC9; outline-offset:3px; }
         @media(min-width:900px) {
             #page-bayti .by-ctx { grid-template-columns:1.1fr 1fr; gap:72px; }
-            #page-bayti .by-liste > div { grid-template-columns:1fr .8fr 1.5fr; align-items:center; }
-            #page-bayti .by-col { grid-template-columns:repeat(3,1fr); }
+            #page-bayti .by-liste { grid-template-columns:repeat(4,1fr); }
             #page-bayti .by-parcours { grid-template-columns:1fr 1.15fr; gap:72px; }
             #page-bayti .by-bento { grid-template-columns:1fr 1fr; }
             #page-bayti .by-ident { grid-template-columns:1fr 1fr 1fr; }
@@ -1828,17 +1824,17 @@
 </div></div></header>
 
 <section class="by-s"><div class="by-wrap by-ctx">
-  <div class="by-h"><small>Le contexte</small><h2>Deux suivis, deux applications</h2><p>Les applications de cycle parlent du corps, celles de prière ne tiennent pas compte des règles. Pourtant, l'un change l'autre au quotidien.</p></div>
+  <div class="by-h"><small>Le contexte</small><h2>Deux suivis, deux applications</h2><p>Les applications de cycle oublient la prière, celles de prière oublient les règles.</p></div>
   <p class="by-q by-up">Comment réunir le cycle et la prière <em>sans surcharger</em> l'écran ?</p>
 </div></section>
 
 <section class="by-s by-teinte"><div class="by-wrap">
-  <div class="by-h"><small>Le principe</small><h2>Quatre moments, quatre accueils</h2><p>Les noms médicaux des phases sont remplacés par des mots simples. L'accueil change de couleur et de message avec eux.</p></div>
+  <div class="by-h"><small>Le principe</small><h2>L'accueil change avec le cycle</h2></div>
   <dl class="by-liste">
-    <div style="--c:#C2447A"><dt>Repos</dt><dd class="by-qd">Pendant les règles</dd><dd>La prière est en pause, l'accueil invite à prendre soin de soi.</dd></div>
-    <div style="--c:#B8561F"><dt>Souffle</dt><dd class="by-qd">Après les règles</dd><dd>Les prières reprennent, les jeûnes à rattraper sont proposés.</dd></div>
-    <div style="--c:#6A4FC4"><dt>Lumière</dt><dd class="by-qd">Période fertile</dd><dd>L'ovulation estimée est indiquée sur la semaine.</dd></div>
-    <div style="--c:#8C5478"><dt>Douceur</dt><dd class="by-qd">Avant les règles</dd><dd>Le ton ralentit et la date des prochaines règles s'affiche.</dd></div>
+    <div style="--c:#C2447A"><dt>Repos</dt><dd class="by-qd">Pendant les règles</dd><dd>La prière est en pause.</dd></div>
+    <div style="--c:#B8561F"><dt>Souffle</dt><dd class="by-qd">Après les règles</dd><dd>Les prières reprennent.</dd></div>
+    <div style="--c:#6A4FC4"><dt>Lumière</dt><dd class="by-qd">Période fertile</dd><dd>L'ovulation est estimée.</dd></div>
+    <div style="--c:#8C5478"><dt>Douceur</dt><dd class="by-qd">Avant les règles</dd><dd>Les règles sont annoncées.</dd></div>
   </dl>
 </div></section>
 
@@ -1860,15 +1856,6 @@
 <section class="by-s by-choix"><div class="by-wrap by-bento">
   <div class="by-tile by-t1 by-up"><div class="by-cap"><strong>À deux</strong><span>Elle choisit ce que son partenaire voit. Le journal reste privé.</span></div><img src="assets/bayti-adeux.webp" alt="Réglages du partage" loading="lazy"></div>
   <div class="by-tile by-t2 by-up"><div class="by-cap"><strong>Ramadan</strong><span>L'accueil passe à l'heure de l'iftar, le mois se suit jour par jour.</span></div><img src="assets/bayti-ramadan.webp" alt="Accueil du Ramadan" loading="lazy"></div>
-</div></section>
-
-<section class="by-s by-choix"><div class="by-wrap">
-  <div class="by-h"><small>Choix de design</small><h2>Une application intime, donc discrète</h2></div>
-  <div class="by-col">
-    <div><h3>Peu de blocs</h3><p>Chaque page tient sur un dégradé, sans cartes empilées. Le titre dit où l'on est, la couleur le confirme.</p></div>
-    <div><h3>Un ton calme</h3><p>L'application tutoie, fait des phrases courtes et ne presse jamais. Un retard s'appelle « Patience ».</p></div>
-    <div><h3>Des données protégées</h3><p>Un code verrouille l'ouverture, et les rappels n'affichent aucun détail sur l'écran verrouillé.</p></div>
-  </div>
 </div></section>
 
 <section class="by-s by-idt"><div class="by-wrap">
