@@ -35,7 +35,3 @@ Certains emplacements utilisent déjà une image existante (par exemple `rj10-wi
 
 1. Dupliquer une page `<div id="page-..." class="page cs-page">` dans `index.html`, changer son `id` et les préfixes des identifiants de sections.
 2. Dupliquer un bloc `<article>` de la section Projets UX/UI et pointer `showProject('...')` vers le nouvel identifiant.
-
-## Maquette interactive de Bayti
-
-Le dossier `bayti/` contient la maquette cliquable affichée dans l'étude de cas. `bayti/#Ramadan` ouvre directement un écran (`Semaine`, `Elan`, `Eclat`, `Douceur`, `Ramadan`, `Aid`).
