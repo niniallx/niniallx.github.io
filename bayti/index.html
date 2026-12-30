@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bayti, maquette interactive</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light}
+*{-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#FAF5F3;color:#201F20;font-family:'Inter Tight',sans-serif}
+#app{position:relative;width:390px;height:var(--h,844px);overflow:hidden;background:#FAF5F3;transform-origin:0 0}
+.ecran{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:#FAF5F3;scrollbar-width:none;backface-visibility:hidden}
+.ecran::-webkit-scrollbar{display:none}
+.ecran[hidden]{display:none}
+button,a,input,textarea{touch-action:manipulation}
+button,a{-webkit-user-select:none;user-select:none;transition:opacity .12s}
+button:active,a:active{opacity:.55}
+textarea::placeholder{color:#6B6680;opacity:1}
+:focus-visible{outline:2px solid #7B5CC9;outline-offset:2px}
+#ombre{position:absolute;inset:0;background:#2B1630;opacity:0;pointer-events:none}
+#barre{position:absolute;left:0;right:0;bottom:0;height:104px;z-index:50;pointer-events:none;background:linear-gradient(rgba(250,245,243,0),#FAF5F3 62%);transition:transform .34s cubic-bezier(.32,.72,0,1)}
+#barre.loin{transform:translateY(110%)}
+#barre nav{position:absolute;left:14px;right:14px;bottom:14px;height:66px;box-sizing:border-box;padding:5px;border-radius:33px;background:#FFF;box-shadow:0 8px 24px rgba(80,40,70,.13);display:flex;justify-content:space-between;pointer-events:auto}
+#pastille{position:absolute;left:5px;top:5px;width:68px;height:56px;border-radius:28px;background:#201F20;transition:transform .36s cubic-bezier(.32,.72,0,1)}
+#barre button{position:relative;width:68px;height:56px;padding:0;border:0;background:none;color:#201F20;font:600 13px/16px 'Inter Tight',sans-serif;letter-spacing:-.01em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:color .2s}
+#barre button[aria-current]{color:#FFF}
+@keyframes eclot{from{opacity:0;transform:scale(1.22)}}
+@keyframes monte{from{opacity:0;transform:translateY(26px)}}
+@keyframes fondu{from{opacity:0}}
+@keyframes feuille{from{transform:translateY(100%)}}
+@keyframes entre{from{opacity:0;transform:translateX(48px)}}
+.neuf .b-accueil>img,.neuf .b-ouverture>img{transform-origin:67% 43%;animation:eclot 1.3s cubic-bezier(.2,.7,.2,1) backwards}
+.neuf .b-accueil>h1,.neuf .b-ouverture>h1{animation:monte .8s cubic-bezier(.2,.8,.2,1) .2s backwards}
+.neuf .b-accueil>h1~p,.neuf .b-ouverture>p{animation:monte .8s cubic-bezier(.2,.8,.2,1) .4s backwards}
+.neuf .b-accueil>section>*,.neuf .b-ouverture>div:not([aria-hidden]){animation:monte .7s cubic-bezier(.2,.8,.2,1) .5s backwards}
+.b-glisse{animation:entre .34s cubic-bezier(.32,.72,0,1) backwards}
+.b-voile{animation:fondu .22s ease-out backwards}
+.b-feuille{animation:feuille .36s cubic-bezier(.32,.72,0,1) backwards}
+@media (min-width:600px){
+body{background:#E7D6E2;display:grid;place-items:center}
+#app{border-radius:44px;box-shadow:0 30px 80px rgba(74,36,70,.28)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="scene"></div>
+<div id="barre" class="loin"><nav aria-label="Navigation"><span id="pastille"></span></nav></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="ecrans.js"></script>
+<script>
+{
+const E = React.createElement, $ = (i) => document.getElementById(i);
+const app = $('app'), scene = $('scene'), barre = $('barre'), pastille = $('pastille');
+const calme = matchMedia('(prefers-reduced-motion:reduce)');
+
+/* ---- taille : l'écran dessiné fait 390 px de large ---- */
+function taille() {
+  if (/INPUT|TEXTAREA/.test(document.activeElement?.tagName) && innerWidth < 600) return;
+  const grand = innerWidth >= 600;
+  const z = grand ? Math.min(1, (innerHeight - 32) / 844) : innerWidth / 390;
+  app.style.zoom = z;
+  app.style.setProperty('--h', (grand ? 844 : Math.ceil(innerHeight / z)) + 'px');
+}
+taille(); addEventListener('resize', taille);
+
+/* ---- lecture des écrans ---- */
+const NOMS = { class: 'className', for: 'htmlFor', onclick: 'onClick', onchange: 'onChange', autocomplete: 'autoComplete', autocapitalize: 'autoCapitalize', tabindex: 'tabIndex', maxlength: 'maxLength', inputmode: 'inputMode', readonly: 'readOnly' };
+const lire = (scope, p) => p === 'true' ? true : p === 'false' ? false : p.split('.').reduce((o, k) => o == null ? o : o[k], scope);
+const TROU = /\{\{\s*([\w.$]+)\s*\}\}/g;
+function valeur(t, scope) {
+  const seul = /^\{\{\s*([\w.$]+)\s*\}\}$/.exec(t);
+  return seul ? lire(scope, seul[1]) : t.replace(TROU, (_, p) => { const v = lire(scope, p); return v == null ? '' : v; });
+}
+function style(t) {
+  const o = {};
+  for (const r of t.split(/;(?![^(]*\))/)) {
+    const i = r.indexOf(':'); if (i < 0) continue;
+    const k = r.slice(0, i).trim(), v = r.slice(i + 1).trim();
+    o[k.startsWith('--') ? k : k.replace(/^-webkit-/, 'Webkit-').replace(/-(\w)/g, (_, c) => c.toUpperCase())] = v;
+  }
+  return o;
+}
+function dessiner(n, scope, cle) {
+  if (n.nodeType === 3) return n.data.includes('{{') ? n.data.replace(TROU, (_, p) => lire(scope, p) ?? '') : n.data;
+  if (n.nodeType !== 1) return null;
+  const nom = n.localName, enfants = (s) => [...n.childNodes].map((c, i) => dessiner(c, s, i));
+  if (nom === 'sc-if') return valeur(n.getAttribute('value'), scope) ? E(React.Fragment, { key: cle }, ...enfants(scope)) : null;
+  if (nom === 'sc-for') {
+    const as = n.getAttribute('as');
+    return E(React.Fragment, { key: cle }, (valeur(n.getAttribute('list'), scope) || []).map((x, i) => E(React.Fragment, { key: i }, ...enfants({ ...scope, [as]: x, $index: i }))));
+  }
+  const p = { key: cle };
+  for (const a of n.attributes) p[NOMS[a.name] || a.name] = a.name === 'style' ? style(valeur(a.value, scope)) : valeur(a.value, scope);
+  if (/^(img|input|br)$/.test(nom)) return E(nom, p);
+  if (nom === 'textarea') return E(nom, p);
+  return E(nom, p, ...enfants(scope));
+}
+
+/* ---- prépare un écran : retire sa barre, laisse la page défiler ---- */
+class DCLogic extends React.Component {
+  render() {
+    const v = this.renderVals();
+    return E(React.Fragment, null, ...[...this.props.modele.childNodes].map((c, i) => dessiner(c, v, i)));
+  }
+  componentDidMount() { this.props.apres(); }
+  componentDidUpdate() { this.props.apres(); }
+}
+const pret = {};
+function preparer(nom) {
+  if (pret[nom]) return pret[nom];
+  const e = ECRANS[nom], t = document.createElement('template');
+  t.innerHTML = e.page;
+  const f = t.content, racine = f.firstElementChild;
+  racine.style.width = '100%';
+  f.querySelectorAll('nav').forEach((n) => {
+    const m = document.createElement('i'), l = {};
+    n.querySelectorAll('a').forEach((a) => { l[a.textContent.trim()] = a.getAttribute('href').replace('.dc.html', ''); });
+    m.hidden = true; m.dataset.barre = n.querySelector('[aria-current]').textContent.trim(); m.dataset.liens = JSON.stringify(l);
+    n.replaceWith(m);
+  });
+  const long = [...f.querySelectorAll('[style*="overflow-y: auto"]')].find((d) => /inset: 0/.test(d.getAttribute('style')));
+  if (long) {
+    const boite = long.parentElement;
+    boite.setAttribute('style', 'position: relative; margin-top: ' + e.haut + 'px');
+    long.setAttribute('style', long.getAttribute('style').replace(/position: absolute; inset: 0;/, '').replace(/overflow-[xy]: \w+;?/g, '').replace(/(-webkit-)?mask-image: [^;]*;?/g, ''));
+    racine.setAttribute('style', racine.getAttribute('style').replace(/(^|;)\s*height: [^;]*/, '$1 display: flow-root; min-height: var(--h)').replace(/overflow: hidden/, 'overflow: clip'));
+  } else {
+    racine.setAttribute('style', racine.getAttribute('style').replace(/(^|;)\s*height: [^;]*/, '$1 height: max(' + e.min + 'px, var(--h))'));
+  }
+  f.querySelectorAll('div[aria-hidden]').forEach((d) => { if (/pointer-events: none; background: linear-gradient/.test(d.getAttribute('style'))) d.remove(); });
+  const Logique = new Function('DCLogic', e.code + '\nreturn Component;')(DCLogic);
+  return pret[nom] = { modele: f, Logique };
+}
+
+/* ---- navigation ---- */
+const ouverts = {}, ONGLETS = ['Accueil', 'Cycle', 'Prière', 'Journal', 'Profil'];
+let ici = null, pile = [], liens = {}, occupe = false;
+
+function ecran(nom) {
+  if (ouverts[nom]) return ouverts[nom];
+  const d = document.createElement('section');
+  d.className = 'ecran neuf'; d.dataset.nom = nom; d.hidden = true; scene.append(d);
+  const { modele, Logique } = preparer(nom);
+  ReactDOM.flushSync(() => ReactDOM.createRoot(d).render(E(Logique, { modele, apres: () => { const t = d.querySelector('h1')?.textContent; if (d.dataset.titre && t !== d.dataset.titre) d.scrollTop = 0; d.dataset.titre = t || ''; if (ici === nom) majBarre(); } })));
+  setTimeout(() => d.classList.remove('neuf'), 2600);
+  return ouverts[nom] = d;
+}
+function majBarre() {
+  const m = ouverts[ici]?.querySelector('[data-barre]');
+  barre.classList.toggle('loin', !m);
+  if (!m) return;
+  liens = JSON.parse(m.dataset.liens);
+  const n = ONGLETS.indexOf(m.dataset.barre);
+  pastille.style.transform = `translateX(${n * 71}px)`;
+  barre.querySelectorAll('button').forEach((b, i) => i === n ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+}
+const DEBOUT = ['MonDhikr', 'MaJournee'], RACINES = ['Semaine', 'Elan', 'Eclat', 'Douceur', 'PremierJour', 'Ramadan', 'RamadanPause', 'Retard', 'Aid', 'Bienvenue'];
+
+async function aller(nom, genre) {
+  if (occupe || nom === ici || !ECRANS[nom]) return;
+  occupe = true;
+  document.activeElement?.blur();
+  const avant = ouverts[ici], quitte = ici, neuf = !ouverts[nom], apres = ecran(nom);
+  ici = nom; apres.hidden = false;
+  if (genre !== 'retour' || neuf) apres.scrollTop = 0;
+  majBarre();
+  if (avant && !calme.matches) {
+    const net = 'cubic-bezier(.32,.72,0,1)', opt = { duration: 400, easing: net, fill: 'both' };
+    const X = (a, b) => [{ transform: `translate3d(${a},0,0)` }, { transform: `translate3d(${b},0,0)` }];
+    const Y = (a, b) => [{ transform: `translate3d(0,${a},0)` }, { transform: `translate3d(0,${b},0)` }];
+    let a = [];
+    if (genre === 'retour') {
+      avant.style.zIndex = 2; apres.style.zIndex = 1;
+      a = DEBOUT.includes(quitte) ? [avant.animate(Y('0', '100%'), opt)] : [avant.animate(X('0', '100%'), opt), apres.animate(X('-28%', '0'), opt)];
+    } else if (genre === 'onglet' || genre === 'fondu') {
+      apres.style.zIndex = 2; avant.style.zIndex = 1;
+      a = [apres.animate([{ opacity: 0 }, { opacity: 1 }], { duration: genre === 'fondu' ? 420 : 200, easing: 'ease-out', fill: 'both' })];
+    } else {
+      apres.style.zIndex = 2; avant.style.zIndex = 1;
+      a = DEBOUT.includes(nom) ? [apres.animate(Y('100%', '0'), opt)] : [apres.animate(X('100%', '0'), opt), avant.animate(X('0', '-28%'), opt)];
+    }
+    await Promise.race([Promise.all(a.map((x) => x.finished)), new Promise((r) => setTimeout(r, 700))]).catch(() => {});
+    a.forEach((x) => x.cancel());
+  }
+  if (avant) { avant.hidden = true; avant.style.zIndex = ''; }
+  apres.style.zIndex = '';
+  occupe = false;
+}
+function retour(secours) {
+  const v = pile.pop();
+  aller(v || secours, 'retour');
+}
+scene.addEventListener('click', (ev) => {
+  const a = ev.target.closest('a[href]'); if (!a) return;
+  ev.preventDefault();
+  const nom = a.getAttribute('href').replace('.dc.html', '');
+  if (!ECRANS[nom]) return;
+  if (occupe) return;
+  if ((a.getAttribute('aria-label') || '').startsWith('Retour')) return retour(nom);
+  if (pile[pile.length - 1] === nom) return retour(nom);
+  if (RACINES.includes(nom)) { pile = []; return aller(nom, 'fondu'); }
+  pile.push(ici); aller(nom, 'avance');
+});
+
+/* glisser depuis le bord gauche pour revenir */
+let bord = null;
+app.addEventListener('touchstart', (e) => { const t = e.touches[0]; bord = t.clientX < 28 ? { x: t.clientX, y: t.clientY } : null; }, { passive: true });
+app.addEventListener('touchend', (e) => {
+  if (!bord) return; const t = e.changedTouches[0], ok = t.clientX - bord.x > 70 && Math.abs(t.clientY - bord.y) < 60; bord = null;
+  if (ok && !occupe) ouverts[ici]?.querySelector('[aria-label^="Retour"]')?.click();
+}, { passive: true });
+
+/* barre du bas */
+const DESSINS = {
+  Accueil: '<path d="M12 20.500C5 16 3.500 12 3.500 9a4.500 4.500 0 0 1 8.500-2 4.500 4.500 0 0 1 8.500 2c0 3-1.500 7-8.500 11.500z"/>',
+  Cycle: '<rect x="3.500" y="5" width="17" height="15.500" rx="4"/><path d="M3.500 10h17M8 3v4M16 3v4"/>',
+  'Prière': '<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/>',
+  Journal: '<path d="M4 20l1-4.500L16 4.500a2.100 2.100 0 0 1 3.500 3.500L8.500 19z"/>',
+  Profil: '<circle cx="12" cy="8.200" r="4.200"/><path d="M4 20.500c.8-4 4-6 8-6s7.200 2 8 6"/>',
+};
+for (const n of ONGLETS) {
+  const b = document.createElement('button'); b.type = 'button';
+  b.innerHTML = `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${DESSINS[n]}</svg>${n}`;
+  b.onclick = () => {
+    if (b.hasAttribute('aria-current')) return ouverts[ici].scrollTo({ top: 0, behavior: 'smooth' });
+    if (occupe || !liens[n]) return; pile = []; aller(liens[n], 'onglet');
+  };
+  barre.firstElementChild.append(b);
+}
+
+/* départ : l'ouverture, ou l'écran nommé dans l'adresse (#Ramadan) */
+const demande = () => Object.keys(ECRANS).find((k) => k.toLowerCase() === location.hash.slice(1).toLowerCase());
+aller(demande() || 'Bienvenue');
+addEventListener('message', (e) => { if (e.origin === location.origin && ECRANS[e.data?.bayti]) { pile = []; aller(e.data.bayti, 'fondu'); } });
+addEventListener('hashchange', () => { const d = demande(); if (d) { pile = []; aller(d, 'fondu'); } });
+}
+</script>
+</body>
+</html>
