@@ -847,7 +847,7 @@
         #page-bayti { --encre:#201F20; --prune:#45142F; background:#fff; color:var(--encre); overflow-x:clip; }
         #page-bayti img { display:block; max-width:100%; }
         #page-bayti p { font-size:inherit; }
-        #page-bayti :is(h1,h2,h3,b,.by-q,dd) { font-family:'Inter Tight','Inter',sans-serif; }
+        #page-bayti :is(h1,h2,h3,b,dd) { font-family:'Inter Tight','Inter',sans-serif; }
         #page-bayti [lang="ar"] { font-family:'Aref Ruqaa',serif; font-weight:700; }
         #page-bayti .by-wrap { width:100%; max-width:1180px; margin:0 auto; padding:0 24px; }
         #page-bayti .by-hero { background:radial-gradient(60% 60% at 100% 0,#C2A6EE,#C2A6EE00),linear-gradient(#EC7FA8,#F5B3C6 70%,#FAD9DD); padding-top:28px; overflow:hidden; }
@@ -861,23 +861,27 @@
         #page-bayti .by-meta { position:absolute; left:max(360px,calc(50% - 230px)); bottom:110px; display:flex; gap:32px; }
         #page-bayti .by-meta dt { font-size:14px; color:#6B2B4C; }
         #page-bayti .by-meta dd { font-size:18px; font-weight:600; letter-spacing:-.02em; color:var(--prune); }
-        #page-bayti .by-question { background:linear-gradient(#FAD9DD,#FCEDEE); padding:clamp(80px,10vw,140px) 0; }
-        #page-bayti .by-q { max-width:980px; font-size:clamp(28px,4.2vw,54px) !important; line-height:1.1; font-weight:600; letter-spacing:-.045em; color:var(--prune); text-wrap:balance; }
-        #page-bayti .by-q em { font-style:normal; color:#B83A72; }
-        #page-bayti .by-mo { padding:clamp(100px,9vw,130px) 0; }
-        #page-bayti .by-m1 { background:linear-gradient(#FCEDEE,#EC85AC 150px,#F7BBCB 78%,#F8C3B4); }
-        #page-bayti .by-m2 { background:linear-gradient(#F8C3B4,#F2A06B 150px,#FAD0AC 78%,#EBCDD0); }
-        #page-bayti .by-m3 { background:linear-gradient(#EBCDD0,#A48DEF 150px,#CFC2FA 78%,#D3BBDD); }
-        #page-bayti .by-m4 { background:linear-gradient(#D3BBDD,#BD8EAB 150px,#E3C9D8 80%,#C3AFDC); }
-        #page-bayti .by-gr { display:grid; gap:40px; }
-        #page-bayti .by-nom { position:relative; }
-        #page-bayti .by-nom h2 { font-weight:700; font-size:clamp(84px,12.2vw,172px); line-height:.86; letter-spacing:-.065em; color:#fff; margin-left:-.04em; }
-        #page-bayti .by-nom span { position:absolute; right:0; bottom:-.42em; font-size:clamp(64px,10vw,136px); line-height:1.4; color:var(--prune); }
-        #page-bayti .by-dit { max-width:420px; }
-        #page-bayti .by-dit b { font-size:17px; font-weight:600; color:var(--prune); }
-        #page-bayti .by-dit h3 { margin:10px 0 12px; font-size:clamp(28px,3.1vw,40px); font-weight:600; line-height:1.06; letter-spacing:-.045em; color:var(--encre); text-wrap:balance; }
-        #page-bayti .by-dit p { font-size:18px; line-height:1.5; color:#3E2C37; }
-        #page-bayti .by-vue img { width:100%; max-width:470px; margin:0 auto; }
+        #page-bayti small { display:block; margin-bottom:12px; font-size:16px; font-weight:600; color:#A8315F; }
+        #page-bayti :is(.by-ctx,.by-quatre,.by-pr,.by-choix) h2 { font-size:clamp(36px,4.8vw,62px); font-weight:600; line-height:1.02; letter-spacing:-.05em; color:var(--prune); text-wrap:balance; }
+        #page-bayti .by-deux { display:grid; gap:32px; align-items:center; }
+        #page-bayti .by-txt p { max-width:520px; font-size:19px; line-height:1.55; color:#4B3441; }
+        #page-bayti .by-txt :is(p,h2) + p { margin-top:18px; }
+        #page-bayti .by-ctx { background:linear-gradient(#FAD9DD,#FDF1F1); padding:clamp(72px,8vw,120px) 0 clamp(80px,9vw,130px); }
+        #page-bayti .by-ctx .by-deux { align-items:start; }
+        #page-bayti .by-quatre { background:linear-gradient(#FDF1F1,#FDF1F100 16%,#FDF1F100 80%,#FFF6EF),linear-gradient(90deg,#EE8DB1 4%,#F5AC7B 36%,#A992F0 66%,#C097B1 96%); padding:clamp(70px,8vw,110px) 0 clamp(90px,10vw,140px); }
+        #page-bayti .by-tete { display:grid; gap:20px 72px; align-items:end; margin-bottom:clamp(40px,5vw,72px); }
+        #page-bayti .by-tete p { font-size:18px; line-height:1.55; color:#3A1B2C; }
+        #page-bayti .by-rang { display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(18px,2.6vw,36px); }
+        #page-bayti .by-rang .by-iph { width:100% !important; }
+        #page-bayti .by-rang h3 { margin-top:26px; font-size:34px; font-weight:700; letter-spacing:-.05em; line-height:1; color:var(--prune); }
+        #page-bayti .by-rang b { display:block; margin:10px 0 6px; font-size:16px; font-weight:600; color:var(--encre); }
+        #page-bayti .by-rang p { font-size:16px; line-height:1.45; color:#33141F; }
+        #page-bayti .by-pr { background:linear-gradient(#FFF6EF,#FFE6CF 50%,#FFF3E8); padding:clamp(70px,8vw,110px) 0; }
+        #page-bayti .by-pr .by-iph { margin:0 auto; }
+        #page-bayti .by-choix { background:linear-gradient(#FFF3E8,#F3EAFB 60%,#C3AFDC); padding:clamp(80px,9vw,130px) 0 clamp(100px,11vw,160px); }
+        #page-bayti .by-col { display:grid; gap:34px 56px; margin-top:44px; }
+        #page-bayti .by-col h3 { font-size:25px; font-weight:600; letter-spacing:-.035em; color:var(--prune); margin-bottom:8px; }
+        #page-bayti .by-col p { font-size:17px; line-height:1.55; color:#4B3441; }
         #page-bayti .by-iph { width:min(320px,78%) !important; filter:drop-shadow(0 34px 40px rgba(80,20,50,.32)); }
         #page-bayti .by-nuit { background:linear-gradient(#C3AFDC,#7A62BF 160px,#5E489F); padding:clamp(90px,10vw,150px) 0 0; overflow:hidden; }
         #page-bayti .by-duo { display:grid; gap:48px; }
@@ -897,9 +901,9 @@
         #page-bayti .by-up.in { opacity:1; translate:0 0; }
         #page-bayti button:focus-visible { outline:3px solid #45142F; outline-offset:3px; }
         @media(min-width:900px) {
-            #page-bayti .by-gr { grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr); gap:56px 64px; }
-            #page-bayti .by-nom { grid-column:1; } #page-bayti .by-dit { grid-column:1; padding-top:44px; } #page-bayti .by-vue { grid-column:2; grid-row:1/3; align-self:center; }
-            #page-bayti .by-gr.by-inv { grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr); } #page-bayti .by-inv :is(.by-nom,.by-dit) { grid-column:2; } #page-bayti .by-inv .by-vue { grid-column:1; }
+            #page-bayti .by-deux { grid-template-columns:1fr 1fr; gap:72px; }
+            #page-bayti .by-tete { grid-template-columns:1.2fr 1fr; }
+            #page-bayti .by-col { grid-template-columns:repeat(3,1fr); }
             #page-bayti .by-duo { grid-template-columns:1.2fr .8fr; align-items:center; } #page-bayti .by-duo > div { padding-bottom:90px; }
             #page-bayti .by-idg { grid-template-columns:.7fr 1.3fr; gap:72px; }
         }
@@ -911,7 +915,10 @@
             #page-bayti .by-scene > img { position:relative; right:auto; top:auto; width:270px; margin:2vw auto 0; }
             #page-bayti :is(.by-sub,.by-meta) { position:static; width:auto; margin-top:32px; }
             #page-bayti .by-meta { flex-wrap:wrap; gap:16px 36px; }
-            #page-bayti .by-dit { padding-top:34px; }
+            #page-bayti .by-pr .by-txt { order:-1; }
+            #page-bayti .by-rang { grid-template-columns:1fr 1fr; gap:40px 18px; }
+            #page-bayti .by-rang h3 { font-size:28px; margin-top:20px; }
+            #page-bayti .by-quatre { background:linear-gradient(#FDF1F1,#FDF1F100 14%,#FDF1F100 88%,#FFF6EF),linear-gradient(#EE8DB1 8%,#F5AC7B 42%,#A992F0 74%,#C097B1); }
             #page-bayti .by-fondu { height:120px; } #page-bayti .by-fondu span { padding-left:12px; font-size:13px; }
         }
         @media (prefers-reduced-motion: reduce) { #page-bayti .by-up { opacity:1; translate:none; transition:none; } }
@@ -1795,38 +1802,41 @@
   <div class="by-wrap by-nav2"><button onclick="showPage('home')" class="by-btn"><i class="fa-solid fa-arrow-left"></i> Retour aux projets</button><button onclick="showProject('rj10')" class="by-btn by-n">Projet suivant <i class="fa-solid fa-arrow-right"></i></button></div>
   <div class="by-scene">
     <h1>Bayti</h1>
-    <img src="assets/bayti-repos.webp" alt="Accueil de Bayti pendant les règles">
+    <img src="assets/bayti-cycle.webp" alt="Page Mon cycle de Bayti">
     <p class="by-sub">Le cycle, la prière et le journal dans une même application.</p>
     <dl class="by-meta"><div><dt>Support</dt><dd>Mobile</dd></div><div><dt>Outil</dt><dd>Figma</dd></div><div><dt>Livrables</dt><dd>Charte, maquettes, prototype</dd></div></dl>
   </div>
 </header>
 
-<section class="by-question"><div class="by-wrap">
-  <p class="by-q by-up">Les applications de cycle oublient la prière, celles de prière oublient les règles. <em>Bayti suit les deux, au rythme du mois.</em></p>
+<section class="by-ctx"><div class="by-wrap by-deux">
+  <div><small>Le contexte</small><h2>Deux suivis qui ne se parlent pas</h2></div>
+  <div class="by-txt"><p>Les applications de cycle oublient la prière, celles de prière oublient les règles. Pourtant, l'un change l'autre : pendant les règles, la prière s'arrête et les jours de jeûne manqués se rattrapent plus tard.</p><p>Bayti réunit les deux, avec un journal, dans un espace intime et simple à suivre.</p></div>
 </div></section>
 
-<section class="by-mo by-m1"><div class="by-wrap by-gr">
-  <div class="by-nom"><h2>Repos</h2><span lang="ar" dir="rtl">راحة</span></div>
-  <div class="by-dit"><b>Pendant les règles</b><h3>La prière se met en pause</h3><p>Rien à cocher, rien à rattraper. L'écran garde le dhikr et une invocation.</p></div>
-  <div class="by-vue by-up"><img class="by-iph" src="assets/bayti-priere-pause.webp" alt="Page prière pendant les règles" loading="lazy"></div>
+<section class="by-quatre"><div class="by-wrap">
+  <div class="by-tete"><h2>Un accueil pour chaque moment du cycle</h2><p>Les phases portent des mots simples plutôt que des noms médicaux. À chacune sa couleur, sa fleur et sa calligraphie : on sait où l'on en est avant même de lire.</p></div>
+  <div class="by-rang">
+    <figure class="by-up"><img class="by-iph" src="assets/bayti-repos.webp" alt="Accueil Repos" loading="lazy"><figcaption><h3>Repos</h3><b>Pendant les règles</b><p>Les prières sont en pause. L'accueil rappelle combien de jours il reste.</p></figcaption></figure>
+    <figure class="by-up"><img class="by-iph" src="assets/bayti-souffle.webp" alt="Accueil Souffle" loading="lazy"><figcaption><h3>Souffle</h3><b>Après les règles</b><p>L'énergie remonte et les prières reprennent, en douceur.</p></figcaption></figure>
+    <figure class="by-up"><img class="by-iph" src="assets/bayti-lumiere.webp" alt="Accueil Lumière" loading="lazy"><figcaption><h3>Lumière</h3><b>Période fertile</b><p>L'ovulation estimée apparaît sur la semaine.</p></figcaption></figure>
+    <figure class="by-up"><img class="by-iph" src="assets/bayti-douceur.webp" alt="Accueil Douceur" loading="lazy"><figcaption><h3>Douceur</h3><b>Avant les règles</b><p>Le ton ralentit et la date des prochaines règles s'affiche.</p></figcaption></figure>
+  </div>
 </div></section>
 
-<section class="by-mo by-m2"><div class="by-wrap by-gr by-inv">
-  <div class="by-nom"><h2>Souffle</h2><span lang="ar" dir="rtl">نفس</span></div>
-  <div class="by-dit"><b>Après les règles</b><h3>Les prières reviennent</h3><p>La prochaine est mise en avant. Une calligraphie se colore à chaque dhikr compté.</p></div>
-  <div class="by-vue by-up"><img class="by-iph" src="assets/bayti-priere.webp" alt="Page prière après les règles" loading="lazy"></div>
+<section class="by-pr"><div class="by-wrap by-deux">
+  <img class="by-iph by-up" src="assets/bayti-priere-pause.webp" alt="Page prière pendant les règles" loading="lazy">
+  <div class="by-txt"><small>Parcours clé</small><h2>Quand les règles arrivent, la prière s'adapte</h2>
+    <p>Une liste de prières non cochées pourrait culpabiliser. Pendant les règles, elle disparaît : l'écran propose un dhikr et une invocation.</p>
+    <p>Un seul bouton suffit pour reprendre. Les cinq prières reviennent, et les jeûnes à rattraper sont déjà comptés.</p></div>
 </div></section>
 
-<section class="by-mo by-m3"><div class="by-wrap by-gr">
-  <div class="by-nom"><h2>Lumière</h2><span lang="ar" dir="rtl">نور</span></div>
-  <div class="by-dit"><b>Période fertile</b><h3>Un calendrier qui se lit vite</h3><p>Trois repères suffisent : les règles, la fertilité et l'ovulation.</p></div>
-  <div class="by-vue by-up"><img class="by-iph" src="assets/bayti-cycle.webp" alt="Page Mon cycle" loading="lazy"></div>
-</div></section>
-
-<section class="by-mo by-m4"><div class="by-wrap by-gr by-inv">
-  <div class="by-nom"><h2>Douceur</h2><span lang="ar" dir="rtl">لطف</span></div>
-  <div class="by-dit"><b>Avant les règles</b><h3>Une question par jour</h3><p>Quelques mots dans un journal privé, à relire au même jour du cycle suivant.</p></div>
-  <div class="by-vue by-up"><img class="by-iph" src="assets/bayti-journal.webp" alt="Page Mon journal" loading="lazy"></div>
+<section class="by-choix"><div class="by-wrap">
+  <h2>Des choix pour rester discrète</h2>
+  <div class="by-col">
+    <div><h3>Peu d'éléments</h3><p>Un dégradé, un grand titre et l'essentiel. Aucune carte empilée, pour que l'écran respire.</p></div>
+    <div><h3>Un ton calme</h3><p>L'application tutoie et ne presse jamais. Quand les règles tardent, l'accueil s'appelle « Patience ».</p></div>
+    <div><h3>Un espace privé</h3><p>Un code protège l'ouverture, et le journal n'est jamais partagé avec le partenaire.</p></div>
+  </div>
 </div></section>
 
 <section class="by-nuit"><div class="by-wrap by-duo">
