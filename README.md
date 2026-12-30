@@ -25,7 +25,7 @@ Chaque étude de cas prévoit des emplacements facultatifs. Tant que l'image n'e
 | Détails | `<id>-detail-1.png`, `<id>-detail-2.png` |
 | Ike Oluwa (UX) uniquement | `acm-ui-cover.png`, `acm-ui-parcours-utilisateur.png`, `acm-ui-interface.png` |
 
-Identifiants : `planpoitrines-maquette`, `gardeco`, `acm-ui`, `kuriosity`, `noor`, `rj10`.
+Identifiants : `planpoitrines-maquette`, `gardeco`, `acm-ui`, `kuriosity`, `bayti`, `rj10`.
 
 Les projets de développement (Plan Poitrines vitrine, Ike Oluwa back-end, WR506D, WR602D) n'ont pas de page dédiée : ils sont présentés en cartes sur l'accueil.
 
@@ -35,3 +35,7 @@ Certains emplacements utilisent déjà une image existante (par exemple `rj10-wi
 
 1. Dupliquer une page `<div id="page-..." class="page cs-page">` dans `index.html`, changer son `id` et les préfixes des identifiants de sections.
 2. Dupliquer un bloc `<article>` de la section Projets UX/UI et pointer `showProject('...')` vers le nouvel identifiant.
+
+## Maquette interactive de Bayti
+
+Le dossier `bayti/` contient la maquette cliquable affichée dans l'étude de cas. `bayti/#Ramadan` ouvre directement un écran (`Semaine`, `Elan`, `Eclat`, `Douceur`, `Ramadan`, `Aid`).
