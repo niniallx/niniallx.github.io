@@ -177,7 +177,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=Courier+Prime:wght@400;700&family=Special+Elite&family=Inter:wght@300;400;500;600&family=Outfit:wght@700;800;900&family=Inter+Tight:wght@500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&family=Courier+Prime:wght@400;700&family=Special+Elite&family=Inter:wght@300;400;500;600&family=Outfit:wght@700;800;900&family=Inter+Tight:wght@500;600;700&family=Big+Shoulders+Display:wght@900&family=Hanken+Grotesk:wght@400;500;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <style>
@@ -843,6 +843,86 @@
         #page-kuriosity .kq-btn { border:0; cursor:pointer; }
         #page-kuriosity .kq-nav2 { flex-wrap: wrap; gap: 10px; }
         @media (max-width: 959px) { #page-kuriosity .kq-it .kq-note { background: transparent; box-shadow: none; padding: 10px 2px 2px; } }
+        /* Asso ACM : une affiche de rue */
+        #page-acm-ui { --nuit:#0A2E22; --vert:#0F4D3A; --orange:#F58A42; --marron:#5E3823; --pale:#C9DFC0; --sable:#F3E9D9; --creme:#FBF6EC; background:var(--sable); color:var(--nuit); overflow-x:clip; font-family:'Hanken Grotesk',sans-serif; font-size:19px; line-height:1.5; }
+        #page-acm-ui img { display:block; max-width:100%; }
+        #page-acm-ui p { font-size:inherit; }
+        #page-acm-ui :is(h1,h2,h3) { font-family:'Big Shoulders Display',sans-serif; font-weight:900; text-transform:uppercase; line-height:.92; letter-spacing:0; text-wrap:balance; }
+        #page-acm-ui h2 { font-size:clamp(52px,8.4vw,120px); }
+        #page-acm-ui .ac-wrap { width:100%; max-width:1180px; margin:0 auto; padding:0 24px; }
+        #page-acm-ui .ac-nav2 { display:flex; justify-content:space-between; gap:10px; padding-top:28px; }
+        #page-acm-ui .ac-btn { display:inline-flex; align-items:center; gap:8px; padding:9px 18px; min-height:44px; border:0; border-radius:99px; background:var(--creme); color:var(--nuit); font-family:inherit; font-weight:700; font-size:15px; cursor:pointer; }
+        #page-acm-ui .ac-btn.ac-n { background:var(--vert); color:#fff; }
+        #page-acm-ui h1 { margin-top:26px; font-size:min(22.8vw,295px); line-height:.8; white-space:nowrap; color:var(--vert); }
+        #page-acm-ui .ac-photo { position:relative; margin-top:clamp(20px,2.6vw,38px); }
+        #page-acm-ui .ac-photo > img { width:100%; height:min(56vw,720px); object-fit:cover; object-position:50% 26%; }
+        #page-acm-ui .ac-bande { display:grid; }
+        #page-acm-ui .ac-bande p { padding:34px 24px; background:var(--orange); font-size:clamp(24px,2.7vw,36px); font-weight:700; line-height:1.18; letter-spacing:-.01em; }
+        #page-acm-ui .ac-bande dl { display:flex; flex-wrap:wrap; align-content:center; gap:18px 44px; padding:30px 24px; background:var(--nuit); color:#fff; }
+        #page-acm-ui .ac-bande dt { font-size:16px; color:var(--pale); }
+        #page-acm-ui .ac-bande dd { font-size:19px; font-weight:700; }
+        #page-acm-ui .ac-ctx { padding:clamp(80px,10vw,150px) 0; }
+        #page-acm-ui .ac-deux { display:grid; gap:34px; }
+        #page-acm-ui .ac-txt { max-width:560px; }
+        #page-acm-ui .ac-txt p + p { margin-top:18px; }
+        #page-acm-ui .ac-trois { display:grid; }
+        #page-acm-ui .ac-trois > div { min-height:min(38vw,470px); padding:36px 24px 40px; display:flex; flex-direction:column; justify-content:space-between; gap:40px; color:#fff; }
+        #page-acm-ui .ac-trois > div:nth-child(1) { background:var(--vert); }
+        #page-acm-ui .ac-trois > div:nth-child(2) { background:var(--marron); }
+        #page-acm-ui .ac-trois > div:nth-child(3) { background:var(--orange); color:var(--nuit); }
+        #page-acm-ui .ac-trois h3 { font-size:clamp(50px,5.4vw,84px); }
+        #page-acm-ui .ac-trois p { max-width:320px; }
+        #page-acm-ui .ac-lis { padding:clamp(80px,10vw,150px) 0 0; }
+        #page-acm-ui .ac-regles { list-style:none; margin:clamp(40px,5vw,72px) 0; padding:0; display:grid; gap:28px 48px; }
+        #page-acm-ui .ac-regles strong { display:block; margin-bottom:4px; font-size:23px; line-height:1.25; }
+        #page-acm-ui .ac-ecran { border-radius:18px 18px 0 0; box-shadow:0 0 0 10px var(--nuit); width:100%; }
+        #page-acm-ui .ac-soir { position:relative; background:var(--vert); color:#fff; padding:clamp(80px,10vw,140px) 0; }
+        #page-acm-ui .ac-soir .ac-deux { align-items:center; }
+        #page-acm-ui .ac-pas { list-style:none; margin:34px 0 0; padding:0; max-width:520px; }
+        #page-acm-ui .ac-pas li { padding:20px 0; border-top:1px solid #5E8A7B; }
+        #page-acm-ui .ac-pas strong { display:block; font-size:22px; line-height:1.3; }
+        #page-acm-ui .ac-tels { display:flex; align-items:flex-start; justify-content:center; gap:clamp(14px,2vw,28px); }
+        #page-acm-ui .ac-tel { width:min(290px,46%); border-radius:44px; border:9px solid #17191B; background:#17191B; box-sizing:content-box; }
+        #page-acm-ui .ac-tel img { border-radius:35px; width:100%; }
+        #page-acm-ui .ac-tels .ac-tel:nth-child(2) { margin-top:70px; }
+        #page-acm-ui .ac-plein > img { width:100%; height:min(60vw,760px); object-fit:cover; object-position:50% 40%; }
+        #page-acm-ui .ac-mob { padding:clamp(80px,10vw,150px) 0; }
+        #page-acm-ui .ac-mob .ac-deux { align-items:center; }
+        #page-acm-ui .ac-mob h2 { font-size:clamp(48px,6.6vw,96px); }
+        #page-acm-ui .ac-mob .ac-txt { margin-top:28px; }
+        #page-acm-ui .ac-mob .ac-tel { width:min(320px,76%); margin:0 auto; }
+        #page-acm-ui .ac-id { background:var(--creme); padding:clamp(80px,9vw,130px) 0 0; }
+        #page-acm-ui .ac-spec { font-family:'Big Shoulders Display',sans-serif; font-weight:900; text-transform:uppercase; font-size:min(12.6vw,156px) !important; line-height:.84; color:var(--orange); }
+        #page-acm-ui .ac-id .ac-deux { margin-top:44px; align-items:start; }
+        #page-acm-ui .ac-pal { display:grid; grid-template-columns:3fr 2fr 1.4fr 1fr 1fr; margin-top:clamp(56px,7vw,96px); }
+        #page-acm-ui .ac-pal div { min-height:220px; padding:22px 24px; display:flex; flex-direction:column; justify-content:flex-end; line-height:1.3; }
+        #page-acm-ui .ac-pal strong { font-size:19px; } #page-acm-ui .ac-pal span { font-size:16px; }
+        #page-acm-ui .ac-endw { background:#fff; color:#171717; padding-top:1rem; }
+        #page-acm-ui .ac-up { opacity:0; translate:0 28px; transition:opacity .7s,translate .7s cubic-bezier(.2,.8,.2,1); }
+        #page-acm-ui .ac-up.in { opacity:1; translate:0 0; }
+        #page-acm-ui button:focus-visible { outline:3px solid var(--nuit); outline-offset:3px; }
+        @media(min-width:900px) {
+            #page-acm-ui .ac-photo { padding-bottom:0; }
+            #page-acm-ui .ac-bande { grid-template-columns:1.25fr 1fr; }
+            #page-acm-ui .ac-bande p { padding:44px 40px 46px max(24px,calc(50vw - 566px)); }
+            #page-acm-ui .ac-bande dl { padding-left:40px; }
+            #page-acm-ui .ac-deux { grid-template-columns:1.25fr 1fr; gap:72px; align-items:end; }
+            #page-acm-ui .ac-trois { grid-template-columns:repeat(3,1fr); }
+            #page-acm-ui .ac-trois > div { padding:40px; }
+            #page-acm-ui .ac-trois > div:first-child { padding-left:max(24px,calc(50vw - 566px)); }
+            #page-acm-ui .ac-regles { grid-template-columns:repeat(3,1fr); }
+            #page-acm-ui .ac-soir .ac-deux { grid-template-columns:1fr 1.15fr; }
+        }
+        @media(max-width:640px) {
+            #page-acm-ui { font-size:18px; }
+            #page-acm-ui .ac-btn { padding:9px 13px; font-size:14px; gap:6px; }
+            #page-acm-ui .ac-photo > img { height:84vw; object-position:62% 30%; }
+            #page-acm-ui .ac-tel { border-width:7px; border-radius:30px; } #page-acm-ui .ac-tel img { border-radius:23px; }
+            #page-acm-ui .ac-tels .ac-tel:nth-child(2) { margin-top:40px; }
+            #page-acm-ui .ac-ecran { width:150%; max-width:none; border-radius:12px 0 0 0; box-shadow:0 0 0 6px var(--nuit); }
+            #page-acm-ui .ac-lis { overflow:hidden; }
+            #page-acm-ui .ac-pal { grid-template-columns:1fr; } #page-acm-ui .ac-pal div { min-height:92px; }
+        }
         /* Bayti : les couleurs du cycle se fondent d'une section à l'autre */
         #page-bayti { --encre:#201F20; --prune:#45142F; background:#fff; color:var(--encre); overflow-x:clip; }
         #page-bayti img { display:block; max-width:100%; }
@@ -1202,25 +1282,24 @@
                     </div>
                 </article>
 
-                <!-- PROJET 03 — interface Figma de la plateforme ACM (page modèle à compléter)
-                     Visuel : déposer assets/acm-ui-cover.png -->
+                <!-- PROJET 03 — Asso ACM -->
                 <article class="group grid lg:grid-cols-12 gap-8 lg:gap-12 items-center cursor-pointer" onclick="showProject('acm-ui')">
                     <div class="lg:col-span-7">
-                        <figure class="img-slot case-cover aspect-[16/10] border-blue-200 bg-blue-50" data-label="Visuel projet — 1600×1000">
-                            <img src="assets/acm-ui-cover.png" alt="Interface de la plateforme Ike Oluwa" onload="slotLoaded(this)" onerror="this.onerror=function(){slotMissing(this)};this.src='assets/acm-arborescence.png'">
+                        <figure class="img-slot case-cover aspect-[16/10] border-emerald-200 bg-emerald-50" data-label="Visuel projet — 1600×1000">
+                            <img src="assets/acm-ui-cover.webp" alt="Interface de la plateforme Asso ACM, sur ordinateur et sur téléphone" onload="slotLoaded(this)" onerror="slotMissing(this)">
                         </figure>
                     </div>
                     <div class="lg:col-span-5">
                         <div class="flex items-center gap-4 mb-5">
-                            <span class="case-number text-blue-300">03</span>
-                            <span class="text-[10px] font-bold tracking-widest uppercase bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full border border-blue-200/60">Plateforme associative</span>
+                            <span class="case-number text-emerald-300">03</span>
+                            <span class="text-[10px] font-bold tracking-widest uppercase bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full border border-emerald-200/60">Plateforme associative</span>
                         </div>
-                        <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 group-hover:text-blue-600 transition-colors">Ike Oluwa — ACM</h3>
-                        <p class="text-neutral-500 font-light leading-relaxed mb-6">Conception de l'interface d'une plateforme de gestion associative utilisée par trois profils : bénévoles, bénéficiaires et bureau. Maraudes, événements culturels et parrainage réunis dans un seul outil.</p>
+                        <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 group-hover:text-emerald-700 transition-colors">Asso ACM</h3>
+                        <p class="text-neutral-500 font-light leading-relaxed mb-6">Maraudes, sorties et parrainage réunis dans un seul outil, pour les bénévoles, les bénéficiaires et le bureau. Une interface pensée pour être lue à tout âge.</p>
                         <dl class="grid grid-cols-3 gap-4 py-5 border-y border-neutral-100 mb-6 text-sm">
                             <div><dt class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-1">Rôle</dt><dd class="font-semibold">UX/UI designer</dd></div>
                             <div><dt class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-1">Support</dt><dd class="font-semibold">Web & mobile</dd></div>
-                            <div><dt class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-1">Outils</dt><dd class="font-semibold">Figma, FigJam</dd></div>
+                            <div><dt class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-1">Outil</dt><dd class="font-semibold">Figma</dd></div>
                         </dl>
                         <span class="inline-flex items-center gap-2 font-heading font-bold text-sm group-hover:gap-3 transition-all">Voir l'étude de cas <i class="fa-solid fa-arrow-right"></i></span>
                     </div>
@@ -1602,7 +1681,7 @@
                         <img src="assets/acm-db.png" alt="Base de données de la plateforme ACM" onload="slotLoaded(this)" onerror="slotMissing(this)">
                     </figure>
                     <p class="text-[10px] font-bold uppercase tracking-widest text-blue-600 mb-1">Plateforme associative</p>
-                    <h3 class="font-heading text-xl font-extrabold mb-2">Ike Oluwa — Back-end</h3>
+                    <h3 class="font-heading text-xl font-extrabold mb-2">Asso ACM — Back-end</h3>
                     <p class="text-sm text-neutral-500 font-light mb-4">Modélisation et développement serveur de la plateforme associative.</p>
                     <div class="flex justify-between items-center"><div class="flex gap-1.5"><span class="method-tag">PHP</span><span class="method-tag">SQL</span></div></div>
                 </div>
@@ -2009,43 +2088,67 @@
         <div class="max-w-6xl mx-auto px-6 pb-24">
             <button onclick="showProject('acm-ui')" class="bh-next" data-cs-section>
                 <span class="bh-label">Projet suivant</span>
-                <span class="bh-next-title">Ike Oluwa <i class="fa-solid fa-arrow-right"></i></span>
+                <span class="bh-next-title">Asso ACM <i class="fa-solid fa-arrow-right"></i></span>
             </button>
         </div>
     </div>
-    <div id="page-acm-ui" class="page cs-page relative z-10" style="--c50:#eff6ff;--c100:#dbeafe;--c200:#bfdbfe;--c500:#3b82f6;--c700:#1d4ed8;--c800:#1e40af">
-        <div class="max-w-6xl mx-auto px-6 pt-10 pb-24">
-            <div class="flex flex-wrap gap-3 justify-between items-center mb-14">
-                <button onclick="showPage('home')" class="cs-btn"><i class="fa-solid fa-arrow-left"></i> Retour aux projets</button>
-                <div class="flex flex-wrap gap-3"><button onclick="showProject('kuriosity')" class="cs-btn cs-btn-dark">Projet suivant <i class="fa-solid fa-arrow-right"></i></button></div>
-            </div>
+    <div id="page-acm-ui" class="page cs-page relative z-10">
+<header>
+  <div class="ac-wrap"><div class="ac-nav2"><button onclick="showPage('home')" class="ac-btn"><i class="fa-solid fa-arrow-left"></i> Retour aux projets</button><button onclick="showProject('kuriosity')" class="ac-btn ac-n">Projet suivant <i class="fa-solid fa-arrow-right"></i></button></div>
+  <h1>Asso ACM</h1></div>
+  <div class="ac-photo"><img src="assets/acm-ui-equipe.webp" alt="Deux bénévoles portent des couvertures et des cartons">
+    <div class="ac-bande"><p>La plateforme d'une association de solidarité, pensée pour être lue à tout âge.</p>
+    <dl><div><dt>Rôle</dt><dd>UX/UI design</dd></div><div><dt>Support</dt><dd>Web et mobile</dd></div><div><dt>Outil</dt><dd>Figma</dd></div><div><dt>Livrables</dt><dd>Charte, maquettes, prototype</dd></div></dl></div>
+  </div>
+</header>
 
-            <span class="cs-tag">Plateforme associative</span>
-            <h1 class="cs-h1">Ike Oluwa</h1>
-            <p class="cs-subtitle">L&#x27;interface d&#x27;une plateforme de gestion utilisée par trois profils.</p>
-            <figure class="img-slot opt zoomable aspect-[16/8] cs-cover" data-label="Visuel de couverture" data-caption="Ike Oluwa"><img src="assets/acm-ui-cover.png" alt="Ike Oluwa" onload="slotLoaded(this)" onerror="slotMissing(this)"></figure>
-            <div class="cs-meta"><div><p class="cs-meta-k">Rôle</p><p class="cs-meta-v">UX/UI designer</p></div><div><p class="cs-meta-k">Support</p><p class="cs-meta-v">Web &amp; mobile</p></div><div><p class="cs-meta-k">Outils</p><p class="cs-meta-v">Figma, FigJam</p></div><div><p class="cs-meta-k">Profils</p><p class="cs-meta-v">Bénévole, bénéficiaire, bureau</p></div></div>
+<section class="ac-ctx"><div class="ac-wrap ac-deux">
+  <h2>Des tableurs et des messageries</h2>
+  <div class="ac-txt"><p>Les maraudes, les sorties et le parrainage se géraient avec plusieurs outils à la fois. Pendant mon stage, j'ai conçu la base de données et la partie serveur d'une plateforme unique.</p><p>Il lui manquait un visage. J'ai repris le projet pour créer son identité et son interface.</p></div>
+</div></section>
 
-            <div class="flex flex-wrap gap-12 lg:gap-16 items-start">
-                <nav aria-label="Sommaire" class="cs-nav">
-                    <p class="cs-meta-k mb-4">Sommaire</p>
-                    <a href="#acm-ui-contexte" data-cs-target="acm-ui-contexte" onclick="csScroll(event, 'acm-ui-contexte')"><span class="cs-nav-num">01</span> Contexte</a><a href="#acm-ui-probleme" data-cs-target="acm-ui-probleme" onclick="csScroll(event, 'acm-ui-probleme')"><span class="cs-nav-num">02</span> Problème</a><a href="#acm-ui-processus" data-cs-target="acm-ui-processus" onclick="csScroll(event, 'acm-ui-processus')"><span class="cs-nav-num">03</span> Processus</a><a href="#acm-ui-wireframes" data-cs-target="acm-ui-wireframes" onclick="csScroll(event, 'acm-ui-wireframes')"><span class="cs-nav-num">04</span> Wireframes</a><a href="#acm-ui-interface" data-cs-target="acm-ui-interface" onclick="csScroll(event, 'acm-ui-interface')"><span class="cs-nav-num">05</span> Interface</a><a href="#acm-ui-mockups" data-cs-target="acm-ui-mockups" onclick="csScroll(event, 'acm-ui-mockups')"><span class="cs-nav-num">06</span> Mockups</a><a href="#acm-ui-details" data-cs-target="acm-ui-details" onclick="csScroll(event, 'acm-ui-details')"><span class="cs-nav-num">07</span> Détails</a>
-                </nav>
-                <div class="cs-body">
-<section id="acm-ui-contexte" data-cs-section class="cs-section"><p class="cs-num">01</p><h2 class="cs-h2">Contexte</h2><p class="cs-lead">La plateforme dont j&#x27;ai développé la partie serveur pendant mon stage. J&#x27;en conçois maintenant l&#x27;interface dans Figma.</p><div class="cs-chips"><span class="cs-chip">3 profils d&#x27;accès</span><span class="cs-chip">Maraudes</span><span class="cs-chip">Événements culturels</span></div></section>
-<section id="acm-ui-probleme" data-cs-section class="cs-section cs-problem-box"><p class="cs-num-line"><span class="cs-num">02</span> · Problème</p><p class="cs-problem">Comment permettre à trois profils aux besoins différents d&#x27;utiliser le même outil ?</p></section>
-<section id="acm-ui-processus" data-cs-section data-cs-media class="cs-section"><p class="cs-num">03</p><h2 class="cs-h2">Processus</h2><div class="cs-grid-2"><figure class="cs-fig"><figure class="img-slot opt zoomable aspect-[4/3]" data-label="Arborescence" data-caption="Arborescence"><img src="assets/acm-arborescence.png" alt="Arborescence" onload="slotLoaded(this)" onerror="slotMissing(this)"></figure><figcaption class="cs-caption"><strong>Arborescence</strong><span>Chaque profil ne voit que les espaces qui le concernent.</span></figcaption></figure><figure class="cs-fig"><figure class="img-slot opt zoomable aspect-[4/3]" data-label="Parcours utilisateur" data-caption="Parcours utilisateur"><img src="assets/acm-ui-parcours-utilisateur.png" alt="Parcours utilisateur" onload="slotLoaded(this)" onerror="slotMissing(this)"></figure><figcaption class="cs-caption"><strong>Parcours utilisateur</strong><span>Le parcours type de chaque profil.</span></figcaption></figure></div></section>
-<section id="acm-ui-wireframes" data-cs-section data-cs-media class="cs-section"><p class="cs-num">04</p><h2 class="cs-h2">Wireframes</h2><p class="cs-lead">Chaque page, écran par écran.</p><div class="cs-grid-3"><figure class="img-slot opt zoomable aspect-[4/3]" data-label="Wireframe 1" data-caption="Wireframe 1"><img src="assets/acm-ui-wireframe-1.png" alt="Wireframe 1" onload="slotLoaded(this)" onerror="slotMissing(this)"></figure><figure class="img-slot opt zoomable aspect-[4/3]" data-label="Wireframe 2" data-caption="Wireframe 2"><img src="assets/acm-ui-wireframe-2.png" alt="Wireframe 2" onload="slotLoaded(this)" onerror="slotMissing(this)"></figure><figure class="img-slot opt zoomable aspect-[4/3]" data-label="Wireframe mobile" data-caption="Wireframe mobile"><img src="assets/acm-ui-wireframe-mobile.png" alt="Wireframe mobile" onload="slotLoaded(this)" onerror="slotMissing(this)"></figure></div></section>
-<section id="acm-ui-interface" data-cs-section data-cs-media class="cs-section"><p class="cs-num">05</p><h2 class="cs-h2">Interface</h2><p class="cs-lead">Les écrans clés de la plateforme.</p><figure class="img-slot opt zoomable aspect-[16/10]" data-label="Interface" data-caption="Interface"><img src="assets/acm-ui-interface.png" alt="Interface" onload="slotLoaded(this)" onerror="slotMissing(this)"></figure></section>
-<section id="acm-ui-mockups" data-cs-section data-cs-media class="cs-section"><p class="cs-num">06</p><h2 class="cs-h2">Mockups</h2><p class="cs-lead">Le projet en situation, sur ordinateur et sur mobile.</p><figure class="img-slot opt zoomable aspect-[16/10] mb-4" data-label="Mockup desktop" data-caption="Mockup desktop"><img src="assets/acm-ui-mockup-desktop.png" alt="Mockup desktop" onload="slotLoaded(this)" onerror="slotMissing(this)"></figure><div class="cs-grid-3"><figure class="img-slot opt zoomable aspect-[9/16] cs-phone" data-label="Mockup mobile 1" data-caption="Mockup mobile 1"><img src="assets/acm-ui-mockup-mobile-1.png" alt="Mockup mobile 1" onload="slotLoaded(this)" onerror="slotMissing(this)"></figure><figure class="img-slot opt zoomable aspect-[9/16] cs-phone" data-label="Mockup mobile 2" data-caption="Mockup mobile 2"><img src="assets/acm-ui-mockup-mobile-2.png" alt="Mockup mobile 2" onload="slotLoaded(this)" onerror="slotMissing(this)"></figure><figure class="img-slot opt zoomable aspect-[9/16] cs-phone" data-label="Mockup mobile 3" data-caption="Mockup mobile 3"><img src="assets/acm-ui-mockup-mobile-3.png" alt="Mockup mobile 3" onload="slotLoaded(this)" onerror="slotMissing(this)"></figure></div></section>
-<section id="acm-ui-details" data-cs-section data-cs-media class="cs-section"><p class="cs-num">07</p><h2 class="cs-h2">Détails</h2><p class="cs-lead">Zoom sur les choix d'interface.</p><div class="cs-grid-2"><figure class="cs-fig"><figure class="img-slot opt zoomable aspect-[4/3]" data-label="Détail 1" data-caption="Détail 1"><img src="assets/acm-ui-detail-1.png" alt="Détail 1" onload="slotLoaded(this)" onerror="slotMissing(this)"></figure></figure><figure class="cs-fig"><figure class="img-slot opt zoomable aspect-[4/3]" data-label="Détail 2" data-caption="Détail 2"><img src="assets/acm-ui-detail-2.png" alt="Détail 2" onload="slotLoaded(this)" onerror="slotMissing(this)"></figure></figure></div></section>
-                </div>
-            </div>
+<section class="ac-trois">
+  <div><h3>Bénévole</h3><p>Il rejoint une maraude, échange avec son filleul et répond aux annonces.</p></div>
+  <div><h3>Bénéficiaire</h3><p>Il s'inscrit à un cours, lit un guide et écrit à sa marraine.</p></div>
+  <div><h3>Bureau</h3><p>Il crée les maraudes et gère les comptes des membres.</p></div>
+</section>
 
-            <div class="flex justify-center pt-16">
-                <button onclick="showProject('kuriosity')" class="cs-btn cs-btn-dark cs-btn-lg">Projet suivant : Kuriosity Club <i class="fa-solid fa-arrow-right"></i></button>
-            </div>
-        </div>
+<section class="ac-lis"><div class="ac-wrap">
+  <h2>Lisible sans chercher</h2>
+  <ul class="ac-regles">
+    <li><strong>Des mots, pas des icônes seules</strong>Le menu est écrit en toutes lettres et garde le même ordre partout.</li>
+    <li><strong>Une action par bloc</strong>Un titre, une photo, un bouton. L'orange sur fond foncé montre quoi faire.</li>
+    <li><strong>Toujours une autre voie</strong>Le texte s'agrandit d'un clic, et le numéro de l'association reste affiché.</li>
+  </ul>
+  <img class="ac-ecran" src="assets/acm-ui-ordinateur.webp" alt="Accueil bénévole sur ordinateur : trois choix, puis la prochaine maraude" loading="lazy">
+</div></section>
+
+<section class="ac-soir"><div class="ac-wrap ac-deux">
+  <div><h2>Un soir de maraude</h2>
+    <ol class="ac-pas"><li><strong>Dehors, debout, à une main</strong>L'écran du soir n'a que deux boutons, posés en bas, près du pouce.</li><li><strong>Une rencontre en deux étapes</strong>On touche des réponses au lieu d'écrire.</li><li><strong>Jamais de nom de famille</strong>Un prénom ou un surnom suffit. Seuls l'équipe et le bureau lisent la fiche.</li></ol></div>
+  <div class="ac-tels"><div class="ac-tel ac-up"><img src="assets/acm-ui-soir.webp" alt="Écran Maraude de ce soir" loading="lazy"></div><div class="ac-tel ac-up"><img src="assets/acm-ui-fiche.webp" alt="Écran Nouvelle rencontre, étape 1 sur 2" loading="lazy"></div></div>
+</div></section>
+
+<div class="ac-plein"><img src="assets/acm-ui-maraude.webp" alt="Des bénévoles distribuent des boissons et des repas" loading="lazy"></div>
+
+<section class="ac-mob"><div class="ac-wrap ac-deux">
+  <div><h2>Le téléphone n'est pas un petit ordinateur</h2>
+    <div class="ac-txt"><p>En essayant le prototype sur mon téléphone, tout était trop gros. J'ai redessiné chaque écran avec sa propre échelle : les titres passent de 58 à 36 pixels et les longues cartes deviennent des listes.</p><p>Dans les messages, les objectifs du filleul s'ouvrent dans un volet. La conversation reste en place derrière.</p></div></div>
+  <div class="ac-tel ac-up"><img src="assets/acm-ui-objectifs.webp" alt="Conversation avec Jean et volet de ses objectifs" loading="lazy"></div>
+</div></section>
+
+<section class="ac-id"><div class="ac-wrap">
+  <p class="ac-spec">Une voix qui porte</p>
+  <div class="ac-deux"><p class="ac-txt">Big Shoulders pour les titres : une lettre haute et serrée, comme sur une affiche. Hanken Grotesk pour tout le reste, parce qu'elle se lit bien en petit.</p><p class="ac-txt">Le vert porte le site et l'orange appelle à l'action. Le marron revient dès qu'il s'agit de parrainage.</p></div></div>
+  <div class="ac-pal"><div style="background:#0F4D3A;color:#fff"><strong>Vert</strong><span>#0F4D3A</span></div><div style="background:#F3E9D9"><strong>Sable</strong><span>#F3E9D9</span></div><div style="background:#F58A42"><strong>Orange</strong><span>#F58A42</span></div><div style="background:#5E3823;color:#fff"><strong>Marron</strong><span>#5E3823</span></div><div style="background:#C9DFC0"><strong>Vert pâle</strong><span>#C9DFC0</span></div></div>
+</section>
+
+        <div class="ac-endw"><div class="max-w-6xl mx-auto px-6 pb-24">
+            <button onclick="showProject('kuriosity')" class="bh-next" data-cs-section>
+                <span class="bh-label">Projet suivant</span>
+                <span class="bh-next-title">Kuriosity Club <i class="fa-solid fa-arrow-right"></i></span>
+            </button>
+        </div></div>
     </div>
 
     <div id="lightbox" class="fixed inset-0 bg-neutral-950/95 z-[100] hidden flex-col lg:flex-row justify-center items-center p-4 lg:p-0">
@@ -2366,7 +2469,7 @@
     </script>
     <script>
         (function () {
-            var els = document.querySelectorAll('.ppc-drop, .ppc-up, .gde-up, .kq-up, .kq-slam, .by-up, .rj-up');
+            var els = document.querySelectorAll('.ppc-drop, .ppc-up, .gde-up, .kq-up, .kq-slam, .by-up, .rj-up, .ac-up');
             if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
             var io = new IntersectionObserver(function (es) {
                 es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
