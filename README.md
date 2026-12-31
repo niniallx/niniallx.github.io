@@ -23,11 +23,10 @@ Chaque étude de cas prévoit des emplacements facultatifs. Tant que l'image n'e
 | Wireframes | `<id>-wireframe-1.png`, `<id>-wireframe-2.png`, `<id>-wireframe-mobile.png` |
 | Mockups | `<id>-mockup-desktop.png` (16:10), `<id>-mockup-mobile-1.png` à `-3.png` (9:16) |
 | Détails | `<id>-detail-1.png`, `<id>-detail-2.png` |
-| Ike Oluwa (UX) uniquement | `acm-ui-cover.png`, `acm-ui-parcours-utilisateur.png`, `acm-ui-interface.png` |
 
 Identifiants : `planpoitrines-maquette`, `gardeco`, `acm-ui`, `kuriosity`, `bayti`, `rj10`.
 
-Les projets de développement (Plan Poitrines vitrine, Ike Oluwa back-end, WR506D, WR602D) n'ont pas de page dédiée : ils sont présentés en cartes sur l'accueil.
+Les projets de développement (Plan Poitrines vitrine, Asso ACM back-end, WR506D, WR602D) n'ont pas de page dédiée : ils sont présentés en cartes sur l'accueil.
 
 Certains emplacements utilisent déjà une image existante (par exemple `rj10-wireframe.png` à la place de `rj10-wireframe-1.png`) : seuls les emplacements encore libres suivent la règle ci-dessus.
 
