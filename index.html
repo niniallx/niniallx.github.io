@@ -865,6 +865,7 @@
         #page-acm-ui .ac-deux { display:grid; gap:34px; }
         #page-acm-ui .ac-txt { max-width:560px; }
         #page-acm-ui .ac-txt p + p { margin-top:18px; }
+        #page-acm-ui .ac-q { margin-top:clamp(56px,7vw,100px); padding-top:30px; border-top:3px solid var(--nuit); max-width:none; font-size:clamp(27px,3.7vw,50px) !important; font-weight:700; line-height:1.14; letter-spacing:-.02em; text-wrap:balance; }
         #page-acm-ui .ac-trois { display:grid; }
         #page-acm-ui .ac-trois > div { min-height:min(38vw,470px); padding:36px 24px 40px; display:flex; flex-direction:column; justify-content:space-between; gap:40px; color:#fff; }
         #page-acm-ui .ac-trois > div:nth-child(1) { background:var(--vert); }
@@ -886,11 +887,6 @@
         #page-acm-ui .ac-tel img { border-radius:35px; width:100%; }
         #page-acm-ui .ac-tels .ac-tel:nth-child(2) { margin-top:70px; }
         #page-acm-ui .ac-plein > img { width:100%; height:min(60vw,760px); object-fit:cover; object-position:50% 40%; }
-        #page-acm-ui .ac-mob { padding:clamp(80px,10vw,150px) 0; }
-        #page-acm-ui .ac-mob .ac-deux { align-items:center; }
-        #page-acm-ui .ac-mob h2 { font-size:clamp(48px,6.6vw,96px); }
-        #page-acm-ui .ac-mob .ac-txt { margin-top:28px; }
-        #page-acm-ui .ac-mob .ac-tel { width:min(320px,76%); margin:0 auto; }
         #page-acm-ui .ac-id { background:var(--creme); padding:clamp(80px,9vw,130px) 0 0; }
         #page-acm-ui .ac-spec { font-family:'Big Shoulders Display',sans-serif; font-weight:900; text-transform:uppercase; font-size:min(12.6vw,156px) !important; line-height:.84; color:var(--orange); }
         #page-acm-ui .ac-id .ac-deux { margin-top:44px; align-items:start; }
@@ -915,6 +911,7 @@
         }
         @media(max-width:640px) {
             #page-acm-ui { font-size:18px; }
+            #page-acm-ui h2 { line-height:1.04; }
             #page-acm-ui .ac-btn { padding:9px 13px; font-size:14px; gap:6px; }
             #page-acm-ui .ac-photo > img { height:84vw; object-position:62% 30%; }
             #page-acm-ui .ac-tel { border-width:7px; border-radius:30px; } #page-acm-ui .ac-tel img { border-radius:23px; }
@@ -1295,7 +1292,7 @@
                             <span class="text-[10px] font-bold tracking-widest uppercase bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full border border-emerald-200/60">Plateforme associative</span>
                         </div>
                         <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 group-hover:text-emerald-700 transition-colors">Asso ACM</h3>
-                        <p class="text-neutral-500 font-light leading-relaxed mb-6">Maraudes, sorties et parrainage réunis dans un seul outil, pour les bénévoles, les bénéficiaires et le bureau. Une interface pensée pour être lue à tout âge.</p>
+                        <p class="text-neutral-500 font-light leading-relaxed mb-6">Plateforme communautaire de gestion associative pour des actions de solidarité et d'intégration culturelle. Maraudes, événements et parrainage réunis en un seul espace.</p>
                         <dl class="grid grid-cols-3 gap-4 py-5 border-y border-neutral-100 mb-6 text-sm">
                             <div><dt class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-1">Rôle</dt><dd class="font-semibold">UX/UI designer</dd></div>
                             <div><dt class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-1">Support</dt><dd class="font-semibold">Web & mobile</dd></div>
@@ -2097,24 +2094,25 @@
   <div class="ac-wrap"><div class="ac-nav2"><button onclick="showPage('home')" class="ac-btn"><i class="fa-solid fa-arrow-left"></i> Retour aux projets</button><button onclick="showProject('kuriosity')" class="ac-btn ac-n">Projet suivant <i class="fa-solid fa-arrow-right"></i></button></div>
   <h1>Asso ACM</h1></div>
   <div class="ac-photo"><img src="assets/acm-ui-equipe.webp" alt="Deux bénévoles portent des couvertures et des cartons">
-    <div class="ac-bande"><p>La plateforme d'une association de solidarité, pensée pour être lue à tout âge.</p>
+    <div class="ac-bande"><p>Plateforme communautaire de gestion associative pour des actions de solidarité et d'intégration culturelle</p>
     <dl><div><dt>Rôle</dt><dd>UX/UI design</dd></div><div><dt>Support</dt><dd>Web et mobile</dd></div><div><dt>Outil</dt><dd>Figma</dd></div><div><dt>Livrables</dt><dd>Charte, maquettes, prototype</dd></div></dl></div>
   </div>
 </header>
 
 <section class="ac-ctx"><div class="ac-wrap ac-deux">
   <h2>Des tableurs et des messageries</h2>
-  <div class="ac-txt"><p>Les maraudes, les sorties et le parrainage se géraient avec plusieurs outils à la fois. Pendant mon stage, j'ai conçu la base de données et la partie serveur d'une plateforme unique.</p><p>Il lui manquait un visage. J'ai repris le projet pour créer son identité et son interface.</p></div>
-</div></section>
+  <div class="ac-txt"><p>J'ai fait mon stage de neuf semaines à l'association ACM, à Épinay-sur-Seine. Les membres, les maraudes et les événements culturels y étaient suivis dans plusieurs outils séparés. Il était difficile de coordonner les bénévoles et de garder une trace des actions menées.</p><p>J'ai étudié le fonctionnement de l'association, puis construit la base de données et les accès de la plateforme. J'ai ensuite repris le projet pour créer son identité et son interface.</p></div>
+</div>
+<div class="ac-wrap"><p class="ac-q">Comment tout centraliser, en respectant la confidentialité des informations recueillies sur le terrain ?</p></div></section>
 
 <section class="ac-trois">
-  <div><h3>Bénévole</h3><p>Il rejoint une maraude, échange avec son filleul et répond aux annonces.</p></div>
-  <div><h3>Bénéficiaire</h3><p>Il s'inscrit à un cours, lit un guide et écrit à sa marraine.</p></div>
-  <div><h3>Bureau</h3><p>Il crée les maraudes et gère les comptes des membres.</p></div>
+  <div><h3>Bénévole</h3><p>Il s'inscrit aux maraudes, remplit les fiches de suivi et accompagne un nouvel arrivant.</p></div>
+  <div><h3>Bénéficiaire</h3><p>Il s'inscrit aux cours et aux sorties culturelles, consulte les guides et écrit à sa marraine.</p></div>
+  <div><h3>Bureau</h3><p>Il organise les maraudes et gère les membres de l'association.</p></div>
 </section>
 
 <section class="ac-lis"><div class="ac-wrap">
-  <h2>Lisible sans chercher</h2>
+  <h2>Lisible à tout âge</h2>
   <ul class="ac-regles">
     <li><strong>Des mots, pas des icônes seules</strong>Le menu est écrit en toutes lettres et garde le même ordre partout.</li>
     <li><strong>Une action par bloc</strong>Un titre, une photo, un bouton. L'orange sur fond foncé montre quoi faire.</li>
@@ -2125,17 +2123,11 @@
 
 <section class="ac-soir"><div class="ac-wrap ac-deux">
   <div><h2>Un soir de maraude</h2>
-    <ol class="ac-pas"><li><strong>Dehors, debout, à une main</strong>L'écran du soir n'a que deux boutons, posés en bas, près du pouce.</li><li><strong>Une rencontre en deux étapes</strong>On touche des réponses au lieu d'écrire.</li><li><strong>Jamais de nom de famille</strong>Un prénom ou un surnom suffit. Seuls l'équipe et le bureau lisent la fiche.</li></ol></div>
+    <ol class="ac-pas"><li><strong>Dehors, debout, à une main</strong>L'écran du soir n'a que deux boutons, posés en bas, près du pouce.</li><li><strong>Une rencontre en deux étapes</strong>On touche des réponses au lieu d'écrire.</li><li><strong>Des fiches anonymisées</strong>Un prénom ou un surnom suffit, jamais de nom de famille. Seuls l'équipe et le bureau peuvent les lire.</li></ol></div>
   <div class="ac-tels"><div class="ac-tel ac-up"><img src="assets/acm-ui-soir.webp" alt="Écran Maraude de ce soir" loading="lazy"></div><div class="ac-tel ac-up"><img src="assets/acm-ui-fiche.webp" alt="Écran Nouvelle rencontre, étape 1 sur 2" loading="lazy"></div></div>
 </div></section>
 
 <div class="ac-plein"><img src="assets/acm-ui-maraude.webp" alt="Des bénévoles distribuent des boissons et des repas" loading="lazy"></div>
-
-<section class="ac-mob"><div class="ac-wrap ac-deux">
-  <div><h2>Le téléphone n'est pas un petit ordinateur</h2>
-    <div class="ac-txt"><p>En essayant le prototype sur mon téléphone, tout était trop gros. J'ai redessiné chaque écran avec sa propre échelle : les titres passent de 58 à 36 pixels et les longues cartes deviennent des listes.</p><p>Dans les messages, les objectifs du filleul s'ouvrent dans un volet. La conversation reste en place derrière.</p></div></div>
-  <div class="ac-tel ac-up"><img src="assets/acm-ui-objectifs.webp" alt="Conversation avec Jean et volet de ses objectifs" loading="lazy"></div>
-</div></section>
 
 <section class="ac-id"><div class="ac-wrap">
   <p class="ac-spec">Une voix qui porte</p>
