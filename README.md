@@ -11,7 +11,7 @@ Les emplacements d'images s'affichent en pointillés tant que le fichier corresp
 | `photo-profil.jpg` | Photo du hero (4:5) |
 | `photo-about.jpg` | Photo de la section À propos (4:5) |
 | `cv-nimotalah-alli.pdf` | CV téléchargeable |
-| `logo-acm.png`, `logo-rj10.png`, `logo-planpoitrines.png`, `logo-parfumerie.png` | Logos de la section Expérience |
+| `logo-acm.png`, `logo-rj10.png`, `logo-planpoitrines.png` | Logos de la section Expérience |
 | `projet-04-cover.png` | Visuel du 4e projet |
 
 ## Images des études de cas
