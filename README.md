@@ -36,4 +36,4 @@ Certains emplacements utilisent déjà une image existante (par exemple `rj10-wi
 
 ## Crédits photo
 
-Photos des visuels de projet (Unsplash) : Lana Mattice (Plan Poitrines), Amie Roussel (Gard'Éco), Jez Timms (Kuriosity Club), Eldo Rafael (Bayti), Chandler Cruttenden (RJ10 Rappels).
+Photo du visuel RJ10 Rappels (Unsplash) : Chandler Cruttenden.
