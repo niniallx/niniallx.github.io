@@ -325,7 +325,7 @@
         .cs-reveal.in { opacity: 1; transform: none; }
         @media (prefers-reduced-motion: reduce) { .cs-reveal { opacity: 1; transform: none; transition: none; } }
         /* ===== Animations ===== */
-        .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; transform-origin: 0 50%; transform: scaleX(0); background: #db2777; pointer-events: none; }
+        .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #db2777, #ec4899 50%, #fb7185); pointer-events: none; }
         #site-header { transition: padding .3s, box-shadow .3s, background-color .3s; }
         #site-header.scrolled { padding-top: .6rem; padding-bottom: .6rem; background-color: rgba(255,255,255,.88); box-shadow: 0 10px 30px -20px rgba(0,0,0,.25); }
 
@@ -1028,7 +1028,7 @@
                 <p class="font-heading text-sm font-extrabold uppercase tracking-[0.2em] text-neutral-400 mb-4">Nimotalah Alli — UX/UI Designer</p>
 
                 <h1 class="text-5xl md:text-7xl font-black tracking-tight leading-[1.05] mb-8">
-                    Je conçois des <span class="text-pink-600">parcours</span> et des <span class="text-pink-600">interfaces</span> web, de l'arborescence au prototype.
+                    Je conçois des <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-600 via-pink-500 to-rose-400">parcours</span> et des <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-600 via-pink-500 to-rose-400">interfaces</span> web, de l'arborescence au prototype.
                 </h1>
 
                 <p class="text-lg md:text-xl text-neutral-500 font-light max-w-2xl leading-relaxed mb-10">
@@ -1047,7 +1047,7 @@
             </div>
 
             <div class="lg:col-span-5 relative max-w-md mx-auto w-full hero-visual" id="hero-visual">
-                <div class="absolute -inset-4 bg-pink-200 rounded-[2.5rem] rotate-3"></div>
+                <div class="absolute -inset-4 bg-gradient-to-tr from-pink-200 via-rose-100 to-pink-300 rounded-[2.5rem] rotate-3"></div>
                 <figure class="img-slot avatar aspect-[4/5] rounded-[2rem] relative" data-label="Photo de profil" data-initials="NA">
                     <img src="assets/photo-profil.jpg" alt="Portrait de Nimotalah Alli" onload="slotLoaded(this)" onerror="slotMissing(this)">
                 </figure>
@@ -1079,7 +1079,7 @@
                 <article class="group grid lg:grid-cols-12 gap-8 lg:gap-12 items-center cursor-pointer" onclick="showProject('planpoitrines-maquette')">
                     <div class="lg:col-span-7">
                         <figure class="img-slot case-cover aspect-[16/10] border-purple-200 bg-purple-50" data-label="Visuel projet — 1600×1000">
-                            <img src="assets/couverture-planpoitrines.webp" alt="Pages contact, accueil et adhésion du site Plan Poitrines" onload="slotLoaded(this)" onerror="slotMissing(this)">
+                            <img src="assets/couverture-planpoitrines.webp" alt="Une cadreuse derrière sa caméra et la page contact de Plan Poitrines" onload="slotLoaded(this)" onerror="slotMissing(this)">
                         </figure>
                     </div>
                     <div class="lg:col-span-5">
@@ -1101,7 +1101,7 @@
                 <article class="group grid lg:grid-cols-12 gap-8 lg:gap-12 items-center cursor-pointer" onclick="showProject('gardeco')">
                     <div class="lg:col-span-7 lg:order-2">
                         <figure class="img-slot case-cover aspect-[16/10] border-green-200 bg-green-50" data-label="Visuel projet — 1600×1000">
-                            <img src="assets/couverture-gardeco.webp" alt="Quatre écrans mobiles de Gard'Éco, de l'accueil à la réservation validée" onload="slotLoaded(this)" onerror="slotMissing(this)">
+                            <img src="assets/couverture-gardeco.webp" alt="Une jardinière avec sa récolte et l'écran de réservation de Gard'Éco" onload="slotLoaded(this)" onerror="slotMissing(this)">
                         </figure>
                     </div>
                     <div class="lg:col-span-5 lg:order-1">
@@ -1145,7 +1145,7 @@
                 <article class="group grid lg:grid-cols-12 gap-8 lg:gap-12 items-center cursor-pointer" onclick="showProject('kuriosity')">
                     <div class="lg:col-span-7 lg:order-2">
                         <figure class="img-slot case-cover aspect-[16/10] border-amber-200 bg-amber-50" data-label="Visuel projet — 1600×1000">
-                            <img src="assets/couverture-kuriosity.webp" alt="Logo et page Mission K du site Kuriosity Club" onload="slotLoaded(this)" onerror="slotMissing(this)">
+                            <img src="assets/couverture-kuriosity.webp" alt="Un bureau d'enquêteur et la page Mission K de Kuriosity Club" onload="slotLoaded(this)" onerror="slotMissing(this)">
                         </figure>
                     </div>
                     <div class="lg:col-span-5 lg:order-1">
@@ -1167,7 +1167,7 @@
                 <article class="group grid lg:grid-cols-12 gap-8 lg:gap-12 items-center cursor-pointer" onclick="showProject('bayti')">
                     <div class="lg:col-span-7">
                         <figure class="img-slot case-cover aspect-[16/10] border-pink-200 bg-pink-50" data-label="Visuel projet — 1600×1000">
-                            <img src="assets/couverture-bayti.webp" alt="Trois écrans d'accueil de Bayti, un par moment du cycle" onload="slotLoaded(this)" onerror="slotMissing(this)">
+                            <img src="assets/couverture-bayti.webp" alt="Une femme de dos avec un bouquet et l'écran Repos de Bayti" onload="slotLoaded(this)" onerror="slotMissing(this)">
                         </figure>
                     </div>
                     <div class="lg:col-span-5">
@@ -1188,7 +1188,7 @@
                 <article class="group grid lg:grid-cols-12 gap-8 lg:gap-12 items-center cursor-pointer" onclick="showProject('rj10')">
                     <div class="lg:col-span-7 lg:order-2">
                         <figure class="img-slot case-cover aspect-[16/10] border-indigo-200 bg-indigo-50" data-label="Visuel projet — 1600×1000">
-                            <img src="assets/couverture-rj10.webp" alt="Wireframe dessiné à la main et tableau de bord de RJ10 Rappels" onload="slotLoaded(this)" onerror="slotMissing(this)">
+                            <img src="assets/couverture-rj10.webp" alt="Une formation incendie et le tableau de bord de RJ10 Rappels" onload="slotLoaded(this)" onerror="slotMissing(this)">
                         </figure>
                     </div>
                     <div class="lg:col-span-5 lg:order-1">
@@ -1416,7 +1416,7 @@
              CONTACT
              ============================================================ -->
         <section id="contact" class="max-w-6xl mx-auto px-6 py-24">
-            <div class="relative overflow-hidden rounded-[2.5rem] bg-pink-200 text-neutral-950 px-8 py-16 md:px-16 md:py-20">
+            <div class="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-pink-200 via-pink-100 to-rose-50 border-2 border-pink-300 text-neutral-950 px-8 py-16 md:px-16 md:py-20">
 
                 <div class="relative grid lg:grid-cols-12 gap-10 items-end">
                     <div class="lg:col-span-7">

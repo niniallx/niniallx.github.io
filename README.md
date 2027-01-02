@@ -33,3 +33,7 @@ Certains emplacements utilisent déjà une image existante (par exemple `rj10-wi
 
 1. Dupliquer une page `<div id="page-..." class="page cs-page">` dans `index.html`, changer son `id` et les préfixes des identifiants de sections.
 2. Dupliquer un bloc `<article>` de la section Projets UX/UI et pointer `showProject('...')` vers le nouvel identifiant.
+
+## Crédits photo
+
+Photos des visuels de projet (Unsplash) : Lana Mattice (Plan Poitrines), Amie Roussel (Gard'Éco), Jez Timms (Kuriosity Club), Eldo Rafael (Bayti), Chandler Cruttenden (RJ10 Rappels).
