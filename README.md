@@ -8,7 +8,6 @@ Les emplacements d'images s'affichent en pointillés tant que le fichier corresp
 
 | Fichier | Emplacement |
 | --- | --- |
-| `photo-profil.jpg` | Photo du hero (4:5) |
 | `cv-nimotalah-alli.pdf` | CV téléchargeable |
 | `projet-04-cover.png` | Visuel du 4e projet |
 
