@@ -11,7 +11,6 @@ Les emplacements d'images s'affichent en pointillés tant que le fichier corresp
 | `photo-profil.jpg` | Photo du hero (4:5) |
 | `photo-about.jpg` | Photo de la section À propos (4:5) |
 | `cv-nimotalah-alli.pdf` | CV téléchargeable |
-| `logo-acm.png`, `logo-rj10.png`, `logo-planpoitrines.png` | Logos de la section Expérience |
 | `projet-04-cover.png` | Visuel du 4e projet |
 
 ## Images des études de cas
@@ -34,3 +33,7 @@ Certains emplacements utilisent déjà une image existante (par exemple `rj10-wi
 
 1. Dupliquer une page `<div id="page-..." class="page cs-page">` dans `index.html`, changer son `id` et les préfixes des identifiants de sections.
 2. Dupliquer un bloc `<article>` de la section Projets UX/UI et pointer `showProject('...')` vers le nouvel identifiant.
+
+## Crédits photo
+
+Photo du visuel RJ10 Rappels (Unsplash) : Chandler Cruttenden.

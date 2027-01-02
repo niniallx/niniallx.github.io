@@ -71,9 +71,8 @@
                 // Apparition au défilement, échelonnée dans chaque groupe
                 const groups = [
                     '#projets > div:first-child', '#projets article',
-                    '#methode > div:first-child', '.method-card',
-                    '#about .lg\\:col-span-5', '#about .lg\\:col-span-7 > *',
-                    '#experience > div:first-child', '.xp-card', '#experience > div:last-child',
+                    '#about .lg\\:col-span-5', '#about .lg\\:col-span-7 > *', '.savoir > div',
+                    '#experience > div:first-child', '.xp-row',
                     '#dev > div:first-child', '.dev-card', '#contact > div'
                 ];
                 const io = new IntersectionObserver(entries => {
@@ -102,55 +101,6 @@
                 }
             });
         })();
-        // Méthode : cartes déplaçables, sans sortir de la section
-        document.addEventListener('DOMContentLoaded', () => {
-            const section = document.getElementById('methode');
-            const grid = document.getElementById('method-grid');
-            const reset = document.getElementById('method-reset');
-            if (!section || !grid || !window.matchMedia('(pointer: fine)').matches) return;
-            section.classList.add('method-drag');
-            const cards = [...grid.querySelectorAll('.method-card')];
-            const pos = new Map(cards.map(c => [c, { x: 0, y: 0 }]));
-            let topZ = 10;
-            function place(c, x, y) { pos.set(c, { x, y }); c.style.left = x + 'px'; c.style.top = y + 'px'; }
-            cards.forEach(card => {
-                card.classList.add('draggable');
-                card.addEventListener('pointerdown', e => {
-                    if (e.button !== 0) return;
-                    e.preventDefault();
-                    const start = pos.get(card);
-                    const r = card.getBoundingClientRect(), b = section.getBoundingClientRect();
-                    // limites : la carte reste entièrement dans la section
-                    const lim = {
-                        minX: start.x - (r.left - b.left), maxX: start.x + (b.right - r.right),
-                        minY: start.y - (r.top - b.top), maxY: start.y + (b.bottom - r.bottom)
-                    };
-                    const sx = e.clientX, sy = e.clientY;
-                    card.setPointerCapture(e.pointerId);
-                    card.style.zIndex = ++topZ;
-                    card.classList.add('dragging');
-                    const move = ev => {
-                        const x = Math.max(lim.minX, Math.min(lim.maxX, start.x + ev.clientX - sx));
-                        const y = Math.max(lim.minY, Math.min(lim.maxY, start.y + ev.clientY - sy));
-                        place(card, x, y);
-                    };
-                    const up = () => {
-                        card.classList.remove('dragging');
-                        card.removeEventListener('pointermove', move);
-                        card.removeEventListener('pointerup', up);
-                        card.removeEventListener('pointercancel', up);
-                        if (reset) reset.hidden = [...pos.values()].every(p => p.x === 0 && p.y === 0);
-                    };
-                    card.addEventListener('pointermove', move);
-                    card.addEventListener('pointerup', up);
-                    card.addEventListener('pointercancel', up);
-                });
-            });
-            function resetAll() { cards.forEach(c => { place(c, 0, 0); c.style.zIndex = ''; }); topZ = 10; if (reset) reset.hidden = true; }
-            if (reset) reset.addEventListener('click', resetAll);
-            let w = window.innerWidth;
-            window.addEventListener('resize', () => { if (window.innerWidth !== w) { w = window.innerWidth; resetAll(); } });
-        });
         // Apparition douce des sections des études de cas au défilement
         document.addEventListener('DOMContentLoaded', () => {
             if (!('IntersectionObserver' in window)) return;
@@ -221,17 +171,6 @@
         }
 
         /* Animation des arrière-plans floutés pour un rendu fluide et organique */
-        @keyframes drift {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(30px, -40px) scale(1.08); }
-            100% { transform: translate(-15px, 20px) scale(0.95); }
-        }
-        .animate-drift-slow {
-            animation: drift 20s ease-in-out infinite alternate;
-        }
-        .animate-drift-reverse {
-            animation: drift 24s ease-in-out infinite alternate-reverse;
-        }
 
         /* Système de pages fluides sans rechargement */
         .page {
@@ -285,17 +224,8 @@
         .img-slot.logo::before { content: attr(data-initials); font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 1.5rem; letter-spacing: 0; text-transform: none; padding: 0; color: currentColor; }
         .img-slot.filled::before { content: none; }
         .img-slot.zoomable.filled { cursor: zoom-in; }
-        .case-cover > img { transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
-        .group:hover .case-cover > img { transform: scale(1.04); }
         .group:hover .case-cover { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.12); }
         .case-cover { transition: box-shadow 0.5s; }
-
-        .case-number {
-            font-family: 'Outfit', sans-serif;
-            font-size: 3.5rem;
-            font-weight: 900;
-            line-height: 1;
-        }
 
         /* Pastilles autocollantes du hero */
         .sticker {
@@ -311,32 +241,7 @@
         }
         .sticker:hover { transform: rotate(0deg) scale(1.08); }
 
-        /* Bandeau défilant */
-        .marquee { animation: marquee 35s linear infinite; }
-        @keyframes marquee {
-            from { transform: translateX(0); }
-            to { transform: translateX(-50%); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .marquee, .animate-drift-slow, .animate-drift-reverse { animation: none; }
-        }
 
-        /* Méthode */
-        .method-card {
-            border-width: 2px;
-            border-radius: 1.5rem;
-            padding: 1.5rem;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        .method-card:hover { box-shadow: 0 20px 40px -20px rgba(0,0,0,0.15); }
-        .method-num {
-            display: block;
-            font-family: 'Outfit', sans-serif;
-            font-size: 2.25rem;
-            font-weight: 900;
-            line-height: 1;
-            margin-bottom: 1rem;
-        }
         .method-tag {
             font-size: 0.7rem;
             font-weight: 600;
@@ -346,54 +251,36 @@
             border: 1px solid #e5e5e5;
             color: #525252;
         }
-        .skill {
-            font-size: 0.75rem;
-            font-weight: 500;
-            padding: 0.35rem 0.75rem;
-            border-radius: 0.5rem;
-            background: #fff;
-            border: 1px solid #e5e5e5;
-            color: #404040;
+        /* Halo rose de la première page */
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -40px) scale(1.08); }
+            100% { transform: translate(-15px, 20px) scale(0.95); }
         }
+        .animate-drift-slow {
+            animation: drift 20s ease-in-out infinite alternate;
+        }
+        @media (prefers-reduced-motion: reduce) { .animate-drift-slow { animation: none; } }
+
+        .savoir { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.75rem 1.5rem; margin-top: 5rem; }
+        .savoir h3 { font-family: 'Outfit', sans-serif; font-weight: 900; font-size: clamp(1.35rem, 2.4vw, 2rem); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1rem; }
+        .savoir li { color: #404040; line-height: 1.45; margin-bottom: 0.55rem; }
+        @media (min-width: 1024px) { .savoir { grid-template-columns: repeat(4, auto); justify-content: space-between; } }
 
         /* Expérience */
-        .xp-card {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.25rem;
-            background: #fff;
-            border-style: solid;
-            border-width: 2px 2px 2px 6px;
-            border-radius: 1.5rem;
-            padding: 1.75rem;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        :where(.xp-card) { border-color: #e5e5e5; }
-        .xp-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -24px rgba(0,0,0,0.18); }
+        .xp-row { display: grid; gap: 0.9rem; padding: 2rem 0; border-top: 1px solid #e5e5e5; }
+        .xp-date { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.05rem; color: #171717; }
+        .xp-duration { font-size: 0.9rem; color: #737373; }
+        .xp-role { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.375rem; line-height: 1.25; letter-spacing: -0.01em; }
+        .xp-org { font-size: 0.95rem; color: #737373; margin-top: 0.15rem; }
+        .xp-text { color: #404040; line-height: 1.65; margin-top: 0.75rem; max-width: 38rem; }
+        .case-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; transition: text-decoration-thickness 0.2s; }
+        .case-link:hover, .group:hover .case-link { text-decoration-thickness: 3px; }
+        .xp-row .case-link { justify-self: start; }
         @media (min-width: 768px) {
-            .xp-card { grid-template-columns: 200px 1fr; gap: 2.5rem; padding: 2rem 2.25rem; }
+            .xp-row { grid-template-columns: 200px 1fr auto; column-gap: 2.5rem; }
+            .xp-row .case-link { margin-top: 0.3rem; align-self: start; }
         }
-        .xp-date { font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 1.35rem; color: #171717; line-height: 1.2; }
-        .xp-duration { font-size: 0.8rem; color: #737373; margin: 0.25rem 0 0.85rem; }
-        .xp-badge {
-            display: inline-block;
-            font-size: 0.65rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            padding: 0.3rem 0.7rem;
-            border-radius: 9999px;
-            border-width: 1px;
-        }
-        .xp-role { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.01em; }
-        .xp-org { font-size: 0.875rem; color: #737373; margin-top: 0.2rem; }
-        .xp-missions { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; gap: 0.6rem; }
-        .xp-missions li { position: relative; padding-left: 1.4rem; font-size: 0.925rem; color: #404040; line-height: 1.6; }
-        .xp-missions li::before { content: '✦'; position: absolute; left: 0; top: 0; font-size: 0.75rem; color: #d4d4d4; }
-        .xp-card:hover .xp-missions li::before { color: #a3a3a3; }
-        .xp-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding-top: 1.1rem; border-top: 1px solid #f0f0f0; }
-        .xp-link { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.875rem; display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; transition: gap 0.2s; }
-        .xp-link:hover { gap: 0.8rem; }
 
         /* ===== Études de cas (modèle éditorial) ===== */
         .cs-page { background: #fff; }
@@ -449,7 +336,7 @@
         .cs-reveal.in { opacity: 1; transform: none; }
         @media (prefers-reduced-motion: reduce) { .cs-reveal { opacity: 1; transform: none; transition: none; } }
         /* ===== Animations ===== */
-        .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #db2777, #ec4899 50%, #fb7185); pointer-events: none; }
+        .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; transform-origin: 0 50%; transform: scaleX(0); background: #db2777; pointer-events: none; }
         #site-header { transition: padding .3s, box-shadow .3s, background-color .3s; }
         #site-header.scrolled { padding-top: .6rem; padding-bottom: .6rem; background-color: rgba(255,255,255,.88); box-shadow: 0 10px 30px -20px rgba(0,0,0,.25); }
 
@@ -471,7 +358,6 @@
 
         [data-reveal] { opacity: 0; translate: 0 32px; transition: opacity .8s ease, translate .8s cubic-bezier(.16, 1, .3, 1); }
         [data-reveal].in { opacity: 1; translate: 0 0; }
-        .marquee:hover { animation-play-state: paused; }
         #projets .case-cover { transition: box-shadow .5s, transform .6s cubic-bezier(.16, 1, .3, 1); }
         #projets article:hover .case-cover { transform: translateY(-6px) rotate(-.4deg); }
 
@@ -481,14 +367,6 @@
             .scroll-progress { display: none; }
         }
         /* Méthode : cartes déplaçables dans la section */
-        .method-hint { display: none; }
-        .method-drag .method-hint, .method-hint.on { position: relative; z-index: 40; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin: -3rem 0 2.5rem; width: fit-content; font-size: .85rem; color: #737373; }
-        .method-reset { display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .8rem; border-radius: 9999px; border: 1px solid #e5e5e5; background: #fff; font-weight: 600; color: #404040; cursor: pointer; transition: border-color .2s; }
-        .method-reset:hover { border-color: #171717; }
-        .method-reset[hidden] { display: none; }
-        .method-card.draggable { position: relative; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; transition: left .45s cubic-bezier(.16, 1, .3, 1), top .45s cubic-bezier(.16, 1, .3, 1), rotate .3s, scale .3s, box-shadow .3s, opacity .8s ease, translate .8s cubic-bezier(.16, 1, .3, 1); }
-        .method-card.draggable:hover { box-shadow: 0 18px 36px -24px rgba(0,0,0,.3); }
-        .method-card.dragging { cursor: grabbing; z-index: 30; rotate: 2.5deg; scale: 1.05; box-shadow: 0 30px 50px -24px rgba(0,0,0,.35); transition: rotate .2s, scale .2s, box-shadow .2s; }
         /* ===== Étude de cas façon Behance ===== */
         .bh-head { max-width: 52rem; margin-bottom: 3rem; }
         .bh-title { font-family: 'Outfit', sans-serif; font-weight: 900; font-size: clamp(3.5rem, 9vw, 7.5rem); line-height: .95; letter-spacing: -.04em; margin-bottom: 1.25rem; }
@@ -1132,17 +1010,15 @@
 
     <div class="absolute inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
         <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-gradient-to-tr from-pink-200/45 to-rose-100/30 rounded-full blur-3xl pointer-events-none animate-drift-slow z-0"></div>
-        <div class="absolute top-[120vh] right-10 w-[600px] h-[600px] bg-gradient-to-br from-pink-200/25 via-purple-100/20 to-transparent rounded-full blur-3xl pointer-events-none animate-drift-reverse z-0"></div>
     </div>
 
     <header id="site-header" class="sticky top-0 z-40 bg-white/70 backdrop-blur-md border-b border-neutral-100 px-6 py-4">
         <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <a href="#" onclick="showPage('home'); return false;" class="font-heading text-xl font-extrabold tracking-tight hover:opacity-75 transition-opacity lowercase">
-                nimotalah<span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 via-yellow-400 to-pink-500">.</span>
+            <a href="#" onclick="showPage('home'); return false;" class="font-heading text-xl font-extrabold tracking-tight hover:opacity-75 transition-opacity">
+                Nimotalah
             </a>
             <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-neutral-600">
                 <a href="#projets" onclick="goToSection('projets'); return false;" class="hover:text-black transition-colors">Projets</a>
-                <a href="#methode" onclick="goToSection('methode'); return false;" class="hover:text-black transition-colors">Méthode</a>
                 <a href="#about" onclick="goToSection('about'); return false;" class="hover:text-black transition-colors">À propos</a>
                 <a href="#experience" onclick="goToSection('experience'); return false;" class="hover:text-black transition-colors">Expérience</a>
                 <a href="#dev" onclick="goToSection('dev'); return false;" class="hover:text-black transition-colors">Développement</a>
@@ -1171,13 +1047,12 @@
                 </h1>
 
                 <p class="text-lg md:text-xl text-neutral-500 font-light max-w-2xl leading-relaxed mb-10">
-                    Diplômée d'un BUT MMI à l'IUT de Troyes. Je structure l'information, je dessine les écrans dans Figma, et je sais les intégrer : mes maquettes tiennent compte des contraintes techniques.
+                    Je structure l'information, je dessine les écrans dans Figma, et je sais les intégrer&nbsp;: mes maquettes tiennent compte des contraintes techniques.
                 </p>
 
                 <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="#projets" onclick="goToSection('projets'); return false;" class="group px-6 py-3 rounded-full bg-neutral-950 text-white font-medium hover:bg-neutral-900 transition-all flex items-center justify-center gap-2 shadow-lg shadow-neutral-950/10">
+                    <a href="#projets" onclick="goToSection('projets'); return false;" class="group px-6 py-3 rounded-full bg-neutral-950 text-white font-medium hover:bg-neutral-900 transition-all flex items-center justify-center gap-2">
                         Voir les études de cas
-                        <svg class="w-4 h-4 group-hover:translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
                     </a>
                     <!-- CV : déposer assets/cv-nimotalah-alli.pdf -->
                     <a href="assets/cv-nimotalah-alli.pdf" target="_blank" class="px-6 py-3 rounded-full border border-neutral-200 bg-white/80 text-neutral-800 hover:bg-neutral-50 transition-all flex items-center justify-center gap-2 font-medium">
@@ -1198,24 +1073,6 @@
                 <span class="sticker absolute -bottom-4 right-6 bg-neutral-950 text-white border-neutral-950 -rotate-3">&lt;/&gt; et je l'intègre</span>
             </div>
         </main>
-
-        <!-- Bandeau défilant -->
-        <div class="border-y border-neutral-100 bg-neutral-50/60 py-5 overflow-hidden">
-            <div class="marquee flex w-max gap-10 font-heading text-xl md:text-2xl font-extrabold text-neutral-300 whitespace-nowrap">
-                <span>Architecture de l'information</span><span class="text-emerald-400">✦</span>
-                <span>Parcours utilisateurs</span><span class="text-yellow-400">✦</span>
-                <span>Wireframes</span><span class="text-pink-400">✦</span>
-                <span>Maquettes Figma</span><span class="text-purple-400">✦</span>
-                <span>Prototypes</span><span class="text-blue-400">✦</span>
-                <span>Responsive</span><span class="text-emerald-400">✦</span>
-                <span>Architecture de l'information</span><span class="text-emerald-400">✦</span>
-                <span>Parcours utilisateurs</span><span class="text-yellow-400">✦</span>
-                <span>Wireframes</span><span class="text-pink-400">✦</span>
-                <span>Maquettes Figma</span><span class="text-purple-400">✦</span>
-                <span>Prototypes</span><span class="text-blue-400">✦</span>
-                <span>Responsive</span><span class="text-emerald-400">✦</span>
-            </div>
-        </div>
 
         <!-- ============================================================
              ÉTUDES DE CAS UX/UI
@@ -1242,7 +1099,6 @@
                     </div>
                     <div class="lg:col-span-5">
                         <div class="flex items-center gap-4 mb-5">
-                            <span class="case-number text-purple-300">01</span>
                             <span class="text-[10px] font-bold tracking-widest uppercase bg-purple-100 text-purple-800 px-2.5 py-1 rounded-full border border-purple-200/60">Site associatif</span>
                         </div>
                         <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 group-hover:text-purple-600 transition-colors">Plan Poitrines</h3>
@@ -1252,7 +1108,7 @@
                             <div><dt class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-1">Durée</dt><dd class="font-semibold">8 semaines</dd></div>
                             <div><dt class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-1">Outil</dt><dd class="font-semibold">Figma</dd></div>
                         </dl>
-                        <span class="inline-flex items-center gap-2 font-heading font-bold text-sm group-hover:gap-3 transition-all">Voir l'étude de cas <i class="fa-solid fa-arrow-right"></i></span>
+                        <span class="case-link font-heading font-bold text-sm">Voir l'étude de cas</span>
                     </div>
                 </article>
 
@@ -1265,7 +1121,6 @@
                     </div>
                     <div class="lg:col-span-5 lg:order-1">
                         <div class="flex items-center gap-4 mb-5">
-                            <span class="case-number text-green-300">02</span>
                             <span class="text-[10px] font-bold tracking-widest uppercase bg-green-100 text-green-800 px-2.5 py-1 rounded-full border border-green-200/60">Plateforme web</span>
                         </div>
                         <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 group-hover:text-green-700 transition-colors">Gard'Éco</h3>
@@ -1275,7 +1130,7 @@
                             <div><dt class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-1">Outil</dt><dd class="font-semibold">Figma</dd></div>
                             <div><dt class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-1">Livrables</dt><dd class="font-semibold">Maquettes, prototype</dd></div>
                         </dl>
-                        <span class="inline-flex items-center gap-2 font-heading font-bold text-sm group-hover:gap-3 transition-all">Voir l'étude de cas <i class="fa-solid fa-arrow-right"></i></span>
+                        <span class="case-link font-heading font-bold text-sm">Voir l'étude de cas</span>
                     </div>
                 </article>
 
@@ -1283,12 +1138,11 @@
                 <article class="group grid lg:grid-cols-12 gap-8 lg:gap-12 items-center cursor-pointer" onclick="showProject('acm-ui')">
                     <div class="lg:col-span-7">
                         <figure class="img-slot case-cover aspect-[16/10] border-emerald-200 bg-emerald-50" data-label="Visuel projet — 1600×1000">
-                            <img src="assets/acm-ui-cover.webp" alt="Interface de la plateforme Asso ACM, sur ordinateur et sur téléphone" onload="slotLoaded(this)" onerror="slotMissing(this)">
+                            <img src="assets/couverture-acm.webp" alt="Deux bénévoles avec des cartons, et l'écran Maraude de ce soir d'Asso ACM" onload="slotLoaded(this)" onerror="slotMissing(this)">
                         </figure>
                     </div>
                     <div class="lg:col-span-5">
                         <div class="flex items-center gap-4 mb-5">
-                            <span class="case-number text-emerald-300">03</span>
                             <span class="text-[10px] font-bold tracking-widest uppercase bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full border border-emerald-200/60">Plateforme associative</span>
                         </div>
                         <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 group-hover:text-emerald-700 transition-colors">Asso ACM</h3>
@@ -1298,7 +1152,7 @@
                             <div><dt class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-1">Support</dt><dd class="font-semibold">Web & mobile</dd></div>
                             <div><dt class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-1">Outil</dt><dd class="font-semibold">Figma</dd></div>
                         </dl>
-                        <span class="inline-flex items-center gap-2 font-heading font-bold text-sm group-hover:gap-3 transition-all">Voir l'étude de cas <i class="fa-solid fa-arrow-right"></i></span>
+                        <span class="case-link font-heading font-bold text-sm">Voir l'étude de cas</span>
                     </div>
                 </article>
 
@@ -1311,7 +1165,6 @@
                     </div>
                     <div class="lg:col-span-5 lg:order-1">
                         <div class="flex items-center gap-4 mb-5">
-                            <span class="case-number text-amber-300">04</span>
                             <span class="text-[10px] font-bold tracking-widest uppercase bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full border border-amber-200/60">Refonte de site</span>
                         </div>
                         <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 group-hover:text-amber-800 transition-colors">Kuriosity Club</h3>
@@ -1321,7 +1174,7 @@
                             <div><dt class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-1">Outil</dt><dd class="font-semibold">Figma</dd></div>
                             <div><dt class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-1">Équipe</dt><dd class="font-semibold">3 personnes</dd></div>
                         </dl>
-                        <span class="inline-flex items-center gap-2 font-heading font-bold text-sm group-hover:gap-3 transition-all">Voir l'étude de cas <i class="fa-solid fa-arrow-right"></i></span>
+                        <span class="case-link font-heading font-bold text-sm">Voir l'étude de cas</span>
                     </div>
                 </article>
 
@@ -1334,7 +1187,6 @@
                     </div>
                     <div class="lg:col-span-5">
                         <div class="flex items-center gap-4 mb-5">
-                            <span class="case-number text-pink-300">05</span>
                             <span class="text-[10px] font-bold tracking-widest uppercase bg-pink-100 text-pink-800 px-2.5 py-1 rounded-full border border-pink-200/60">Application mobile</span>
                         </div>
                         <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 group-hover:text-pink-600 transition-colors">Bayti</h3>
@@ -1344,19 +1196,18 @@
                             <div><dt class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-1">Support</dt><dd class="font-semibold">Mobile</dd></div>
                             <div><dt class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-1">Livrables</dt><dd class="font-semibold">Charte, prototype Figma</dd></div>
                         </dl>
-                        <span class="inline-flex items-center gap-2 font-heading font-bold text-sm group-hover:gap-3 transition-all">Voir l'étude de cas <i class="fa-solid fa-arrow-right"></i></span>
+                        <span class="case-link font-heading font-bold text-sm">Voir l'étude de cas</span>
                     </div>
                 </article>
 
                 <article class="group grid lg:grid-cols-12 gap-8 lg:gap-12 items-center cursor-pointer" onclick="showProject('rj10')">
                     <div class="lg:col-span-7 lg:order-2">
                         <figure class="img-slot case-cover aspect-[16/10] border-indigo-200 bg-indigo-50" data-label="Visuel projet — 1600×1000">
-                            <img src="assets/rj10-cover.jpg" alt="Tableau de bord de RJ10 Rappels" onload="slotLoaded(this)" onerror="slotMissing(this)">
+                            <img src="assets/couverture-rj10.webp" alt="Exercice d'extinction d'un feu, avec la notification Rappel envoyé de RJ10 Rappels" onload="slotLoaded(this)" onerror="slotMissing(this)">
                         </figure>
                     </div>
                     <div class="lg:col-span-5 lg:order-1">
                         <div class="flex items-center gap-4 mb-5">
-                            <span class="case-number text-indigo-300">06</span>
                             <span class="text-[10px] font-bold tracking-widest uppercase bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full border border-indigo-200/60">Application web</span>
                         </div>
                         <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4 group-hover:text-indigo-600 transition-colors">RJ10 Rappels</h3>
@@ -1366,7 +1217,7 @@
                             <div><dt class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-1">Support</dt><dd class="font-semibold">Web</dd></div>
                             <div><dt class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-1">Outils</dt><dd class="font-semibold">Figma, Vue.js</dd></div>
                         </dl>
-                        <span class="inline-flex items-center gap-2 font-heading font-bold text-sm group-hover:gap-3 transition-all">Voir l'étude de cas <i class="fa-solid fa-arrow-right"></i></span>
+                        <span class="case-link font-heading font-bold text-sm">Voir l'étude de cas</span>
                     </div>
                 </article>
 
@@ -1381,7 +1232,6 @@
                     </div>
                     <div class="lg:col-span-5 lg:order-1">
                         <div class="flex items-center gap-4 mb-5">
-                            <span class="case-number text-yellow-300">04</span>
                             <span class="text-[10px] font-bold tracking-widest uppercase bg-yellow-100 text-yellow-800 px-2.5 py-1 rounded-full border border-yellow-200/60">Type de projet</span>
                         </div>
                         <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-4">Titre du projet</h3>
@@ -1400,217 +1250,109 @@
         </section>
 
         <!-- ============================================================
-             MÉTHODE
-             ============================================================ -->
-        <section id="methode" class="max-w-6xl mx-auto px-6 py-24 border-t border-neutral-100">
-            <div class="mb-16 method-head">
-                <p class="text-xs font-bold uppercase tracking-widest text-yellow-500 mb-2">Méthode</p>
-                <h2 class="text-3xl md:text-5xl font-black tracking-tight max-w-3xl">Comment je travaille sur un projet</h2>
-            </div>
-            <div class="method-hint">
-                <span><i class="fa-regular fa-hand"></i> Attrapez une carte pour la déplacer</span>
-                <button type="button" id="method-reset" class="method-reset" hidden><i class="fa-solid fa-rotate-left"></i> Remettre en place</button>
-            </div>
-
-            <div id="method-grid" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
-                <div class="method-card bg-emerald-50 border-emerald-200">
-                    <span class="method-num text-emerald-500">01</span>
-                    <h3 class="font-heading text-xl font-extrabold mb-2">Comprendre</h3>
-                    <p class="text-sm text-neutral-600 leading-relaxed mb-4">Échanges avec les personnes concernées, analyse de l'existant et des outils déjà utilisés.</p>
-                    <div class="flex flex-wrap gap-1.5"><span class="method-tag">Entretiens</span><span class="method-tag">Benchmark</span></div>
-                </div>
-                <div class="method-card bg-yellow-50 border-yellow-200 lg:translate-y-6">
-                    <span class="method-num text-yellow-500">02</span>
-                    <h3 class="font-heading text-xl font-extrabold mb-2">Définir</h3>
-                    <p class="text-sm text-neutral-600 leading-relaxed mb-4">Identifier les profils d'utilisateurs, leurs besoins et formuler le problème à résoudre.</p>
-                    <div class="flex flex-wrap gap-1.5"><span class="method-tag">Profils</span><span class="method-tag">Problématique</span></div>
-                </div>
-                <div class="method-card bg-pink-50 border-pink-200">
-                    <span class="method-num text-pink-500">03</span>
-                    <h3 class="font-heading text-xl font-extrabold mb-2">Structurer</h3>
-                    <p class="text-sm text-neutral-600 leading-relaxed mb-4">Organiser les contenus et les parcours avant de penser au visuel.</p>
-                    <div class="flex flex-wrap gap-1.5"><span class="method-tag">Arborescence</span><span class="method-tag">Wireframes</span></div>
-                </div>
-                <div class="method-card bg-purple-50 border-purple-200 lg:translate-y-6">
-                    <span class="method-num text-purple-500">04</span>
-                    <h3 class="font-heading text-xl font-extrabold mb-2">Designer</h3>
-                    <p class="text-sm text-neutral-600 leading-relaxed mb-4">Maquettes haute fidélité et prototype cliquable dans Figma, partagés pour validation.</p>
-                    <div class="flex flex-wrap gap-1.5"><span class="method-tag">Maquettes</span><span class="method-tag">Prototype</span></div>
-                </div>
-                <div class="method-card bg-blue-50 border-blue-200">
-                    <span class="method-num text-blue-500">05</span>
-                    <h3 class="font-heading text-xl font-extrabold mb-2">Itérer & livrer</h3>
-                    <p class="text-sm text-neutral-600 leading-relaxed mb-4">Ajuster selon les retours, puis préparer le passage au développement, ou intégrer moi-même.</p>
-                    <div class="flex flex-wrap gap-1.5"><span class="method-tag">Retours</span><span class="method-tag">Intégration</span></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============================================================
              À PROPOS
              Photo secondaire : déposer assets/photo-about.jpg (format 4:5)
              ============================================================ -->
         <section id="about" class="max-w-6xl mx-auto px-6 py-24 mt-6 border-t border-neutral-100">
-            <div class="grid lg:grid-cols-12 gap-12 items-start">
-                <div class="lg:col-span-5 lg:sticky lg:top-28">
-                    <figure class="img-slot avatar aspect-[4/5] mb-6" data-label="Photo" data-initials="NA">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5">
+                    <figure class="img-slot avatar aspect-[4/5]" data-label="Photo" data-initials="NA">
                         <img src="assets/photo-about.jpg" alt="Nimotalah Alli" onload="slotLoaded(this)" onerror="slotMissing(this)">
                     </figure>
-                    <div class="space-y-3 text-sm text-neutral-600">
-                        <div class="flex items-center gap-3 bg-white p-3 rounded-xl border border-neutral-100">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> BUT MMI — IUT de Troyes
-                        </div>
-                        <div class="flex items-center gap-3 bg-white p-3 rounded-xl border border-neutral-100">
-                            <span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span> UX/UI design · Intégration web
-                        </div>
-                    </div>
                 </div>
 
                 <div class="lg:col-span-7">
                     <p class="text-xs font-bold uppercase tracking-widest text-pink-500 mb-2">À propos</p>
                     <h2 class="text-3xl md:text-5xl font-black tracking-tight mb-8">Du développement web vers le design d'interface.</h2>
-                    <div class="space-y-5 text-neutral-500 font-light leading-relaxed text-base md:text-lg mb-12">
-                        <p>Diplômée d'un BUT Métiers du Multimédia et de l'Internet (parcours Développement web et dispositifs interactifs) à l'IUT de Troyes. Pendant mes stages, j'ai pris en charge la conception des interfaces, de l'arborescence aux maquettes Figma, avant leur développement.</p>
+                    <div class="space-y-5 text-neutral-500 font-light leading-relaxed text-base md:text-lg">
+                        <p>Pendant mes stages, j'ai pris en charge la conception des interfaces, de l'arborescence aux maquettes Figma, avant leur développement.</p>
                         <p>Je m'oriente aujourd'hui vers le <strong class="text-neutral-950 font-medium">design UX/UI</strong>. Mon parcours technique me permet de concevoir des écrans réalistes à intégrer et d'échanger facilement avec les équipes de développement.</p>
                     </div>
+                </div>
+            </div>
 
-                    <div class="grid sm:grid-cols-2 gap-5 mb-14">
-                        <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 p-6">
-                            <h3 class="font-heading font-extrabold text-lg mb-3">UX</h3>
-                            <div class="flex flex-wrap gap-2"><span class="skill">Architecture de l'information</span><span class="skill">Parcours utilisateurs</span><span class="skill">Wireframing</span><span class="skill">Benchmark</span></div>
-                        </div>
-                        <div class="rounded-2xl border-2 border-pink-200 bg-pink-50/60 p-6">
-                            <h3 class="font-heading font-extrabold text-lg mb-3">UI</h3>
-                            <div class="flex flex-wrap gap-2"><span class="skill">Maquettes haute fidélité</span><span class="skill">Prototypage</span><span class="skill">Responsive</span><span class="skill">Identité visuelle</span></div>
-                        </div>
-                        <div class="rounded-2xl border-2 border-yellow-200 bg-yellow-50/60 p-6">
-                            <h3 class="font-heading font-extrabold text-lg mb-3">Outils</h3>
-                            <div class="flex flex-wrap gap-2"><span class="skill">Figma</span><span class="skill">FigJam</span><span class="skill">Notion</span></div>
-                        </div>
-                        <div class="rounded-2xl border-2 border-neutral-200 bg-neutral-50 p-6">
-                            <h3 class="font-heading font-extrabold text-lg mb-3">Développement</h3>
-                            <div class="flex flex-wrap gap-2"><span class="skill">HTML / CSS</span><span class="skill">Tailwind CSS</span><span class="skill">Vue.js 3</span><span class="skill">Symfony</span><span class="skill">WordPress</span></div>
-                        </div>
-                    </div>
+            <div class="savoir">
+                <div>
+                    <h3 style="color: #047857">UX</h3>
+                    <ul><li>Architecture de l'information</li><li>Parcours utilisateurs</li><li>Wireframing</li><li>Benchmark</li></ul>
+                </div>
+                <div>
+                    <h3 style="color: #db2777">UI</h3>
+                    <ul><li>Maquettes haute fidélité</li><li>Prototypage</li><li>Responsive</li><li>Identité visuelle</li></ul>
+                </div>
+                <div>
+                    <h3 style="color: #b45309">Outils</h3>
+                    <ul><li>Figma</li><li>FigJam</li><li>Notion</li></ul>
+                </div>
+                <div>
+                    <h3 style="color: #1d4ed8">Développement</h3>
+                    <ul><li>HTML / CSS</li><li>Tailwind CSS</li><li>Vue.js 3</li><li>Symfony</li><li>WordPress</li></ul>
                 </div>
             </div>
         </section>
 
         <!-- ============================================================
              EXPÉRIENCE
-             Une <article class="xp-card"> par poste, du plus récent au plus ancien.
-             Logo : déposer assets/logo-<nom>.png (carré, fond transparent ou blanc).
-             Les textes entre crochets [ ] sont à compléter.
+             Une <article class="xp-row"> par stage, du plus récent au plus ancien.
              ============================================================ -->
         <section id="experience" class="max-w-6xl mx-auto px-6 py-24 border-t border-neutral-100">
             <div class="flex flex-col md:flex-row md:justify-between md:items-end mb-14 gap-6">
                 <div>
                     <p class="text-xs font-bold uppercase tracking-widest text-blue-500 mb-2">Expérience</p>
-                    <h2 class="text-3xl md:text-5xl font-black tracking-tight">Stages et missions</h2>
+                    <h2 class="text-3xl md:text-5xl font-black tracking-tight">Stages et formation</h2>
                 </div>
                 <a href="assets/cv-nimotalah-alli.pdf" target="_blank" class="self-start md:self-end inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-neutral-200 bg-white text-sm font-medium hover:border-neutral-900 transition-colors">
                     <i class="fa-regular fa-file-lines"></i> CV complet (PDF)
                 </a>
             </div>
 
-            <div class="space-y-6">
-
-                <article class="xp-card border-l-blue-400">
-                    <div class="xp-when">
+            <div>
+                <article class="xp-row">
+                    <div>
                         <p class="xp-date">2026</p>
-                        <p class="xp-duration">9 semaines</p>
-                        <span class="xp-badge bg-blue-100 text-blue-800 border-blue-200">Stage · BUT3</span>
+                        <p class="xp-duration">Stage de 9 semaines</p>
                     </div>
-                    <div class="xp-body">
-                        <div class="flex items-start gap-4 mb-5">
-                            <figure class="img-slot logo w-14 h-14 shrink-0 rounded-2xl border-blue-200 bg-blue-50 text-blue-700" data-label=" " data-initials="A">
-                                <img src="assets/logo-acm.png" alt="" onload="slotLoaded(this)" onerror="slotMissing(this)">
-                            </figure>
-                            <div>
-                                <h3 class="xp-role">Conceptrice UX & développeuse web</h3>
-                                <p class="xp-org">Association ACM — action sociale et interculturelle · Épinay-sur-Seine</p>
-                            </div>
-                        </div>
-                        <ul class="xp-missions">
-                            <li>Recueil des besoins pour centraliser la gestion des maraudes, des événements culturels et du parrainage, jusque-là répartie entre tableurs et messageries.</li>
-                            <li>Arborescence organisée autour de trois profils d'accès : bénévole, bénéficiaire, bureau.</li>
-                            <li>Modélisation de la base de données et développement de la partie serveur, en tenant compte de la confidentialité des données de terrain.</li>
-                        </ul>
-                        <div class="xp-footer">
-                            <div class="flex flex-wrap gap-1.5"><span class="method-tag">Arborescence</span><span class="method-tag">Wireframes</span><span class="method-tag">PHP</span><span class="method-tag">SQL</span></div>
-                            <button onclick="showProject('acm-ui')" class="xp-link">Étude de cas <i class="fa-solid fa-arrow-right"></i></button>
-                        </div>
+                    <div>
+                        <h3 class="xp-role">Conceptrice UX et développeuse web</h3>
+                        <p class="xp-org">Association ACM, Épinay-sur-Seine</p>
+                        <p class="xp-text">Recueil des besoins, arborescence pour trois profils (bénévole, bénéficiaire, bureau), puis base de données et partie serveur.</p>
                     </div>
+                    <button onclick="showProject('acm-ui')" class="case-link font-heading font-bold text-sm">Voir l'étude de cas</button>
                 </article>
-
-                <article class="xp-card border-l-emerald-400">
-                    <div class="xp-when">
+                <article class="xp-row">
+                    <div>
                         <p class="xp-date">2026</p>
-                        <p class="xp-duration">9 semaines</p>
-                        <span class="xp-badge bg-emerald-100 text-emerald-800 border-emerald-200">Stage · BUT3</span>
+                        <p class="xp-duration">Stage de 9 semaines</p>
                     </div>
-                    <div class="xp-body">
-                        <div class="flex items-start gap-4 mb-5">
-                            <figure class="img-slot logo w-14 h-14 shrink-0 rounded-2xl border-emerald-200 bg-emerald-50 text-emerald-700" data-label=" " data-initials="R">
-                                <img src="assets/logo-rj10.png" alt="" onload="slotLoaded(this)" onerror="slotMissing(this)">
-                            </figure>
-                            <div>
-                                <h3 class="xp-role">Développeuse web — conception d'interface</h3>
-                                <p class="xp-org">RJ10 — centre de formation</p>
-                            </div>
-                        </div>
-                        <ul class="xp-missions">
-                            <li>Arborescence et wireframes d'un outil de suivi des certifications, pensé pour un administrateur non technique.</li>
-                            <li>Tableau de bord permettant de repérer en un coup d'œil les titres proches de leur expiration.</li>
-                            <li>Développement de l'application et des rappels automatiques par email, adaptés à chaque type de formation.</li>
-                        </ul>
-                        <div class="xp-footer">
-                            <div class="flex flex-wrap gap-1.5"><span class="method-tag">Wireframes</span><span class="method-tag">Dashboard</span><span class="method-tag">Symfony 7</span><span class="method-tag">Vue.js 3</span></div>
-                            <button onclick="showProject('rj10')" class="xp-link">Étude de cas <i class="fa-solid fa-arrow-right"></i></button>
-                        </div>
+                    <div>
+                        <h3 class="xp-role">Développeuse web et conception d'interface</h3>
+                        <p class="xp-org">RJ10, centre de formation</p>
+                        <p class="xp-text">Arborescence, wireframes et tableau de bord pour un administrateur non technique, puis développement des rappels automatiques par email.</p>
+                    </div>
+                    <button onclick="showProject('rj10')" class="case-link font-heading font-bold text-sm">Voir l'étude de cas</button>
+                </article>
+                <article class="xp-row">
+                    <div>
+                        <p class="xp-date">2025</p>
+                        <p class="xp-duration">Stage de 8 semaines</p>
+                    </div>
+                    <div>
+                        <h3 class="xp-role">UX/UI designer et intégratrice web</h3>
+                        <p class="xp-org">Plan Poitrines, collectif audiovisuel</p>
+                        <p class="xp-text">Arborescence et maquette Figma validées avec les deux co-présidentes, puis intégration responsive en HTML et CSS.</p>
+                    </div>
+                    <button onclick="showProject('planpoitrines-maquette')" class="case-link font-heading font-bold text-sm">Voir l'étude de cas</button>
+                </article>
+                <article class="xp-row">
+                    <div>
+                        <p class="xp-date">2023 – 2026</p>
+                        <p class="xp-duration">Formation</p>
+                    </div>
+                    <div>
+                        <h3 class="xp-role">BUT Métiers du Multimédia et de l'Internet</h3>
+                        <p class="xp-org">IUT de Troyes, parcours Développement web et dispositifs interactifs</p>
                     </div>
                 </article>
-
-                <article class="xp-card border-l-purple-400">
-                    <div class="xp-when">
-                        <p class="xp-date">Avr. – juin 2025</p>
-                        <p class="xp-duration">8 semaines · télétravail</p>
-                        <span class="xp-badge bg-purple-100 text-purple-800 border-purple-200">Stage · BUT2</span>
-                    </div>
-                    <div class="xp-body">
-                        <div class="flex items-start gap-4 mb-5">
-                            <figure class="img-slot logo w-14 h-14 shrink-0 rounded-2xl border-purple-200 bg-purple-50 text-purple-700" data-label=" " data-initials="P">
-                                <img src="assets/logo-planpoitrines.png" alt="" onload="slotLoaded(this)" onerror="slotMissing(this)">
-                            </figure>
-                            <div>
-                                <h3 class="xp-role">UX/UI designer & intégratrice web</h3>
-                                <p class="xp-org">Plan Poitrines (ex-Black Sheep) — collectif audiovisuel</p>
-                            </div>
-                        </div>
-                        <ul class="xp-missions">
-                            <li>Arborescence du site en quatre pages, définie et validée avec les deux co-présidentes.</li>
-                            <li>Wireframes puis maquette Figma, dans un contexte de refonte de l'identité visuelle de l'association.</li>
-                            <li>Intégration responsive en HTML/CSS et mise en ligne provisoire pour recueillir les retours de l'équipe.</li>
-                        </ul>
-                        <div class="xp-footer">
-                            <div class="flex flex-wrap gap-1.5"><span class="method-tag">Figma</span><span class="method-tag">Arborescence</span><span class="method-tag">Maquettes</span><span class="method-tag">HTML / CSS</span></div>
-                            <button onclick="showProject('planpoitrines-maquette')" class="xp-link">Étude de cas <i class="fa-solid fa-arrow-right"></i></button>
-                        </div>
-                    </div>
-                </article>
-
-            </div>
-
-            <!-- Formation -->
-            <div class="mt-14 grid md:grid-cols-12 gap-6 items-center rounded-3xl border-2 border-dashed border-neutral-200 p-6 md:p-8">
-                <div class="md:col-span-3">
-                    <p class="text-xs font-bold uppercase tracking-widest text-neutral-400">Formation</p>
-                </div>
-                <div class="md:col-span-6">
-                    <h3 class="font-heading font-extrabold text-xl">BUT Métiers du Multimédia et de l'Internet</h3>
-                    <p class="text-sm text-neutral-500 font-light">IUT de Troyes · Parcours Développement web et dispositifs interactifs</p>
-                </div>
-                <p class="md:col-span-3 md:text-right font-heading font-extrabold text-neutral-400">2023 – 2026</p>
             </div>
         </section>
 
@@ -1634,7 +1376,7 @@
                     <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-600 mb-1">Application web</p>
                     <h3 class="font-heading text-xl font-extrabold mb-2">RJ10 Rappel</h3>
                     <p class="text-sm text-neutral-500 font-light mb-4">Rappels automatiques pour le renouvellement des certifications professionnelles.</p>
-                    <div class="flex justify-between items-center"><div class="flex gap-1.5"><span class="method-tag">Symfony 7</span><span class="method-tag">Vue.js 3</span></div><i class="fa-solid fa-arrow-right text-neutral-400 group-hover:text-black group-hover:translate-x-1 transition-all"></i></div>
+                    <div class="flex justify-between items-center"><div class="flex gap-1.5"><span class="method-tag">Symfony 7</span><span class="method-tag">Vue.js 3</span></div></div>
                 </div>
 
                 <div class="dev-card dev-card-static">
@@ -1689,9 +1431,7 @@
              CONTACT
              ============================================================ -->
         <section id="contact" class="max-w-6xl mx-auto px-6 py-24">
-            <div class="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-pink-200 via-pink-100 to-rose-50 border-2 border-pink-300 text-neutral-950 px-8 py-16 md:px-16 md:py-20">
-                <div class="absolute -top-20 -right-20 w-80 h-80 bg-gradient-to-br from-pink-300/60 to-fuchsia-200/50 rounded-full blur-3xl"></div>
-                <div class="absolute -bottom-24 -left-16 w-80 h-80 bg-gradient-to-tr from-rose-200/70 to-yellow-100/50 rounded-full blur-3xl"></div>
+            <div class="relative overflow-hidden rounded-[2.5rem] bg-pink-200 text-neutral-950 px-8 py-16 md:px-16 md:py-20">
 
                 <div class="relative grid lg:grid-cols-12 gap-10 items-end">
                     <div class="lg:col-span-7">
@@ -1700,7 +1440,7 @@
                         <p class="text-neutral-700 font-light text-lg max-w-md">Je recherche un premier poste en CDI ou CDD. Écrivez-moi, je réponds rapidement.</p>
                     </div>
                     <div class="lg:col-span-5 flex flex-col gap-3">
-                        <a href="mailto:nimotalahalli@gmail.com" class="group flex items-center justify-between gap-4 px-6 py-4 rounded-2xl bg-neutral-950 text-white font-semibold hover:bg-pink-600 transition-colors shadow-lg shadow-pink-500/20">
+                        <a href="mailto:nimotalahalli@gmail.com" class="group flex items-center justify-between gap-4 px-6 py-4 rounded-2xl bg-neutral-950 text-white font-semibold hover:bg-pink-600 transition-colors">
                             <span class="flex items-center gap-3"><i class="fa-regular fa-envelope"></i> nimotalahalli@gmail.com</span>
                             <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
                         </a>
@@ -2147,10 +1887,7 @@
 
     <footer class="border-t border-neutral-100 py-16 mt-24">
         <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-sm text-neutral-400 gap-6">
-            <div>
-                <p class="font-heading font-extrabold text-neutral-950 text-base mb-1 lowercase">nimotalah<span class="text-emerald-500">.</span></p>
-                <p class="text-xs">UX/UI designer · Diplômée BUT MMI, IUT de Troyes</p>
-            </div>
+            <p class="font-heading font-extrabold text-neutral-950 text-base">Nimotalah</p>
             <p class="text-xs">© 2026 — Tous droits réservés.</p>
         </div>
     </footer>
