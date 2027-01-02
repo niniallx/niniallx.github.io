@@ -432,14 +432,15 @@
         .ppc-hero-grid { display: grid; gap: 56px; align-items: center; position: relative; }
         @media (min-width: 960px) { .ppc-hero-grid { grid-template-columns: 1fr 1.1fr; } }
         .ppc-tag { display: inline-block; background: var(--pj); color: var(--pvd); font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 9px 16px; transform: rotate(-3deg); box-shadow: 4px 4px 0 var(--pvd); }
-        .ppc-hero h1 { font-size: clamp(64px, 10vw, 132px); line-height: .88; font-weight: 800; margin: 28px 0 26px; letter-spacing: -.02em; }
-        .ppc-hero h1 em { color: var(--pr); font-style: italic; font-weight: 600; display: block; margin-left: .35em; }
+        .ppc-hero h1 { font-size: clamp(74px, 15.5vw, 236px); line-height: .86; font-weight: 800; margin: 0; letter-spacing: -.02em; }
+        .ppc-hero h1 em { color: var(--pr); font-style: italic; font-weight: 600; display: block; margin-left: .5em; }
         .ppc .ppc-sub { font-size: 19px !important; line-height: 1.55; max-width: 430px; color: #f1e6ff; }
         .ppc-polaroid { background: var(--pcr); padding: 14px 14px 50px; transform: rotate(3deg); box-shadow: 0 40px 70px -30px rgba(20,0,50,.7); position: relative; }
         .ppc-cap { position: absolute; bottom: 14px; left: 18px; font-family: 'Fraunces', serif; font-style: italic; color: var(--pv); font-size: 18px; }
         .ppc-tape { position: absolute; z-index: 2; width: 120px; height: 32px; background: rgba(255,254,161,.78); top: -14px; left: 50%; transform: translateX(-50%) rotate(-4deg); box-shadow: 0 2px 4px rgba(0,0,0,.08); }
         .ppc-kicker { font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--pv); margin-bottom: 16px; }
         .ppc .ppc-txt { font-size: 18px !important; line-height: 1.7; }
+        .ppc .ppc-txt + .ppc-txt { margin-top: 18px; }
         .ppc-drop { opacity: 0; translate: 0 -40px; rotate: 6deg; transition: opacity .6s, translate .8s cubic-bezier(.2,1.6,.4,1), rotate .8s cubic-bezier(.2,1.6,.4,1); }
         .ppc-drop.in { opacity: 1; translate: 0 0; rotate: 0deg; }
         @media (prefers-reduced-motion: reduce) { .ppc-drop { opacity: 1; translate: none; rotate: none; transition: none; } }
@@ -618,10 +619,10 @@
         #page-kuriosity .kq-hero .kq-sub{font-size:19px;line-height:1.55;color:#e0d2bd;max-width:440px}
         #page-kuriosity .kq-stamp{display:inline-block;margin-top:34px;border:3px solid var(--rouge);color:#e07a63;font-family:'Courier Prime';font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:14px;padding:8px 16px;transform:rotate(-6deg);opacity:.9}
         #page-kuriosity .kq-folder{position:relative;background:var(--kraft);padding:22px 22px 26px;border-radius:4px 14px 4px 4px;box-shadow:0 40px 70px -30px rgba(0,0,0,.7);transform:rotate(1.5deg)}
-        #page-kuriosity .kq-folder::before{content:"KURIOSITY · DOSSIER 04";position:absolute;top:-30px;left:0;background:var(--kraft);padding:8px 18px 6px;border-radius:8px 8px 0 0;font-family:'Courier Prime';font-weight:700;font-size:12px;letter-spacing:.14em;color:var(--bouton)}
-        #page-kuriosity .kq-folder 
-.kq-clip{position:absolute;top:-18px;right:60px;width:26px;height:62px;border:4px solid #b9b9b9;border-radius:14px;border-bottom-color:transparent;z-index:2}
-        #page-kuriosity .kq-hero-edge{position:absolute;left:0;right:0;bottom:-1px;height:40px;background:var(--creme);clip-path:polygon(0 60%,4% 35%,8% 55%,12% 30%,17% 60%,21% 40%,26% 58%,31% 28%,36% 55%,41% 38%,46% 62%,51% 30%,56% 52%,61% 35%,66% 60%,71% 32%,76% 57%,81% 38%,86% 60%,91% 30%,96% 55%,100% 40%,100% 100%,0 100%)}
+        #page-kuriosity .kq-folder::before{content:"KURIOSITY CLUB";position:absolute;top:-30px;left:0;background:var(--kraft);padding:8px 18px 6px;border-radius:8px 8px 0 0;font-family:'Courier Prime';font-weight:700;font-size:12px;letter-spacing:.14em;color:var(--bouton)}
+        #page-kuriosity .kq-hero-edge{position:absolute;left:0;right:0;bottom:-1px;height:64px}
+        #page-kuriosity .kq-hero-edge::before,#page-kuriosity .kq-hero-edge::after{content:"";position:absolute;inset:0;background:#fffaf1;clip-path:polygon(0.00% 42.2%,0.67% 35.1%,1.33% 40.2%,2.00% 31.8%,2.67% 34.8%,3.33% 33.7%,4.00% 26.0%,4.67% 29.4%,5.33% 21.9%,6.00% 24.3%,6.67% 18.4%,7.33% 13.9%,8.00% 17.4%,8.67% 29.1%,9.33% 23.6%,10.00% 21.1%,10.67% 27.9%,11.33% 40.6%,12.00% 43.1%,12.67% 41.3%,13.33% 52.5%,14.00% 41.5%,14.67% 50.1%,15.33% 44.8%,16.00% 37.2%,16.67% 30.3%,17.33% 28.6%,18.00% 38.3%,18.67% 32.6%,19.33% 36.5%,20.00% 41.1%,20.67% 39.1%,21.33% 41.2%,22.00% 32.4%,22.67% 25.0%,23.33% 21.9%,24.00% 29.7%,24.67% 30.7%,25.33% 29.1%,26.00% 33.7%,26.67% 34.6%,27.33% 32.1%,28.00% 40.7%,28.67% 45.9%,29.33% 40.3%,30.00% 42.9%,30.67% 43.9%,31.33% 52.5%,32.00% 56.4%,32.67% 50.1%,33.33% 60.0%,34.00% 49.4%,34.67% 47.1%,35.33% 52.5%,36.00% 43.9%,36.67% 44.0%,37.33% 34.2%,38.00% 39.8%,38.67% 46.6%,39.33% 48.1%,40.00% 55.9%,40.67% 50.3%,41.33% 53.9%,42.00% 54.7%,42.67% 55.0%,43.33% 52.6%,44.00% 59.0%,44.67% 66.6%,45.33% 62.8%,46.00% 63.7%,46.67% 51.2%,47.33% 54.8%,48.00% 56.6%,48.67% 65.7%,49.33% 69.6%,50.00% 61.1%,50.67% 56.2%,51.33% 58.2%,52.00% 45.8%,52.67% 45.0%,53.33% 37.9%,54.00% 30.9%,54.67% 23.7%,55.33% 33.1%,56.00% 27.1%,56.67% 24.6%,57.33% 25.6%,58.00% 37.0%,58.67% 29.3%,59.33% 30.8%,60.00% 34.3%,60.67% 44.6%,61.33% 51.8%,62.00% 58.8%,62.67% 51.9%,63.33% 49.1%,64.00% 45.5%,64.67% 54.0%,65.33% 62.7%,66.00% 52.4%,66.67% 44.3%,67.33% 38.7%,68.00% 34.1%,68.67% 35.7%,69.33% 39.3%,70.00% 35.2%,70.67% 26.1%,71.33% 27.5%,72.00% 27.6%,72.67% 32.0%,73.33% 44.1%,74.00% 48.6%,74.67% 48.5%,75.33% 50.7%,76.00% 53.8%,76.67% 42.8%,77.33% 52.0%,78.00% 57.2%,78.67% 63.6%,79.33% 67.3%,80.00% 61.5%,80.67% 56.8%,81.33% 46.4%,82.00% 49.3%,82.67% 39.2%,83.33% 30.8%,84.00% 26.9%,84.67% 22.6%,85.33% 22.8%,86.00% 16.8%,86.67% 10.5%,87.33% 8.6%,88.00% 8.0%,88.67% 9.3%,89.33% 8.0%,90.00% 19.6%,90.67% 26.3%,91.33% 21.8%,92.00% 20.2%,92.67% 21.0%,93.33% 22.1%,94.00% 17.7%,94.67% 29.8%,95.33% 43.2%,96.00% 42.9%,96.67% 43.0%,97.33% 34.5%,98.00% 27.6%,98.67% 27.1%,99.33% 25.0%,100.00% 35.5%,100% 100%,0 100%)}
+        #page-kuriosity .kq-hero-edge::after{background:var(--creme);clip-path:polygon(0.00% 49.1%,0.67% 40.4%,1.33% 56.6%,2.00% 43.1%,2.67% 41.6%,3.33% 45.2%,4.00% 31.3%,4.67% 40.7%,5.33% 38.7%,6.00% 39.7%,6.67% 31.8%,7.33% 22.0%,8.00% 26.8%,8.67% 36.1%,9.33% 37.8%,10.00% 32.5%,10.67% 42.2%,11.33% 49.5%,12.00% 50.8%,12.67% 56.1%,13.33% 69.3%,14.00% 56.8%,14.67% 64.7%,15.33% 59.6%,16.00% 51.1%,16.67% 38.0%,17.33% 39.8%,18.00% 47.6%,18.67% 37.9%,19.33% 41.8%,20.00% 49.4%,20.67% 47.2%,21.33% 54.5%,22.00% 48.9%,22.67% 35.3%,23.33% 38.2%,24.00% 46.6%,24.67% 47.2%,25.33% 38.5%,26.00% 41.3%,26.67% 42.4%,27.33% 39.4%,28.00% 48.2%,28.67% 58.4%,29.33% 56.2%,30.00% 58.0%,30.67% 54.7%,31.33% 65.3%,32.00% 71.0%,32.67% 56.1%,33.33% 72.9%,34.00% 65.3%,34.67% 61.4%,35.33% 66.5%,36.00% 54.6%,36.67% 51.1%,37.33% 48.7%,38.00% 48.8%,38.67% 61.2%,39.33% 64.7%,40.00% 65.7%,40.67% 60.1%,41.33% 70.2%,42.00% 68.4%,42.67% 62.1%,43.33% 59.1%,44.00% 65.8%,44.67% 82.5%,45.33% 77.4%,46.00% 70.4%,46.67% 66.2%,47.33% 71.6%,48.00% 69.5%,48.67% 74.9%,49.33% 81.1%,50.00% 67.7%,50.67% 61.3%,51.33% 74.9%,52.00% 58.6%,52.67% 56.4%,53.33% 54.1%,54.00% 41.1%,54.67% 39.1%,55.33% 48.0%,56.00% 34.6%,56.67% 32.6%,57.33% 34.1%,58.00% 44.9%,58.67% 41.3%,59.33% 39.0%,60.00% 44.4%,60.67% 51.2%,61.33% 67.7%,62.00% 68.1%,62.67% 62.4%,63.33% 61.1%,64.00% 61.4%,64.67% 64.1%,65.33% 78.7%,66.00% 63.4%,66.67% 55.7%,67.33% 50.0%,68.00% 39.3%,68.67% 45.9%,69.33% 46.5%,70.00% 40.2%,70.67% 40.6%,71.33% 34.5%,72.00% 38.3%,72.67% 45.7%,73.33% 55.8%,74.00% 57.5%,74.67% 59.7%,75.33% 62.3%,76.00% 68.2%,76.67% 49.1%,77.33% 63.8%,78.00% 65.2%,78.67% 71.9%,79.33% 81.5%,80.00% 72.6%,80.67% 68.6%,81.33% 60.6%,82.00% 65.2%,82.67% 49.5%,83.33% 43.2%,84.00% 38.0%,84.67% 33.7%,85.33% 36.2%,86.00% 27.2%,86.67% 21.9%,87.33% 19.3%,88.00% 24.3%,88.67% 22.7%,89.33% 23.5%,90.00% 35.9%,90.67% 34.4%,91.33% 33.5%,92.00% 36.6%,92.67% 36.1%,93.33% 28.7%,94.00% 24.1%,94.67% 40.1%,95.33% 49.0%,96.00% 50.8%,96.67% 48.9%,97.33% 47.5%,98.00% 42.0%,98.67% 42.9%,99.33% 31.9%,100.00% 49.1%,100% 100%,0 100%)}
         #page-kuriosity /* rapport */
 .kq-rapport{padding:90px 0}
         #page-kuriosity .kq-rgrid{display:grid;gap:40px}
@@ -686,7 +687,7 @@
         #page-kuriosity .kq-pg .kq-num{position:absolute;bottom:16px;right:22px;font-family:'Courier Prime';font-size:12px;color:#a8916f}
         #page-kuriosity .kq-ttl{font-family:'Special Elite';font-size:clamp(30px,3.6vw,44px);margin-bottom:10px}
         #page-kuriosity /* mur d'enquête */
-.kq-wall{padding:100px 0 120px;background-color:#6b4b33;background-image:radial-gradient(rgba(0,0,0,.18) 1px,transparent 1.4px),radial-gradient(rgba(255,230,190,.12) 1px,transparent 1.4px);background-size:7px 7px,11px 11px;color:var(--creme);position:relative;overflow:hidden}
+.kq-wall{padding:100px 0 120px;background-color:#6b4b33;color:var(--creme);position:relative;overflow:hidden}
         #page-kuriosity .kq-wall .kq-intro-w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:end;margin-bottom:40px}
         #page-kuriosity .kq-wall h2{font-family:'Special Elite';font-weight:400;font-size:clamp(36px,4.6vw,58px)}
         #page-kuriosity .kq-wall .kq-intro-w p{font-family:'Courier Prime';font-size:16px;color:#f0e1c9;max-width:380px}
@@ -700,7 +701,8 @@
         #page-kuriosity .kq-strings line{stroke:#c0392b;stroke-width:2.2;opacity:.9}
         #page-kuriosity .kq-chipsw{display:flex;gap:6px;padding:6px}
         #page-kuriosity .kq-chipsw i{width:46px;height:64px;display:block}
-        @media(min-width:960px){#page-kuriosity .kq-board{height:960px}#page-kuriosity .kq-it{position:absolute;z-index:2;transition:transform .35s}#page-kuriosity .kq-it:hover{transform:rotate(0) scale(1.03)!important;z-index:5}#page-kuriosity .kq-it .kq-note{left:18px;bottom:-34px;transform:rotate(-2deg)}#page-kuriosity .kq-a1{left:0;top:40px;width:28%;transform:rotate(-3deg)}#page-kuriosity .kq-a2{left:34%;top:0;width:64%;transform:rotate(1.5deg)}#page-kuriosity .kq-a3{left:2%;top:540px;width:44%;transform:rotate(2deg)}#page-kuriosity .kq-a4{left:53%;top:560px;width:21%;transform:rotate(-4deg)}#page-kuriosity .kq-a5{left:79%;top:620px;transform:rotate(3deg)}#page-kuriosity .kq-a5 .kq-note{left:-30px;bottom:auto;top:calc(100% + 6px);width:220px}}
+        @media(min-width:960px){#page-kuriosity .kq-board{height:960px}#page-kuriosity .kq-it{position:absolute;z-index:2;transition:transform .35s}#page-kuriosity .kq-it:hover{transform:rotate(0) scale(1.03)!important;z-index:5}#page-kuriosity .kq-it .kq-note{position:static;display:block;max-width:none;margin-top:10px;padding:4px 4px 2px;background:none;box-shadow:none}#page-kuriosity .kq-it.kq-paper2 .kq-note{margin-top:0}#page-kuriosity .kq-a1{left:0;top:40px;width:28%;transform:rotate(-3deg)}#page-kuriosity .kq-a2{left:34%;top:0;width:64%;transform:rotate(1.5deg)}#page-kuriosity .kq-a3{left:2%;top:540px;width:44%;transform:rotate(2deg)}#page-kuriosity .kq-a4{left:58%;top:600px;width:28%;transform:rotate(2deg)}#page-kuriosity .kq-a5{left:79%;top:620px;transform:rotate(3deg)}#page-kuriosity .kq-a5 .kq-note{left:-30px;bottom:auto;top:calc(100% + 6px);width:220px}}
+        @media(max-width:700px){#page-kuriosity .kq-hero-edge{height:34px}}
         @media(max-width:959px){#page-kuriosity .kq-board{display:grid;gap:56px}#page-kuriosity .kq-it .kq-note{position:static;margin-top:10px;max-width:none}#page-kuriosity .kq-strings{display:none}#page-kuriosity .kq-a5{justify-self:start}}
         #page-kuriosity /* loupe */
 .kq-loupe-s{padding:110px 0;background:var(--creme)}
@@ -754,23 +756,20 @@
         #page-acm-ui .ac-lis { padding:clamp(80px,10vw,150px) 0 0; }
         #page-acm-ui .ac-regles { list-style:none; margin:clamp(40px,5vw,72px) 0; padding:0; display:grid; gap:28px 48px; }
         #page-acm-ui .ac-regles strong { display:block; margin-bottom:4px; font-size:23px; line-height:1.25; }
-        #page-acm-ui .ac-ecran { border-radius:18px 18px 0 0; box-shadow:0 0 0 10px var(--nuit); width:100%; }
-        #page-acm-ui .ac-soir { position:relative; background:var(--vert); color:#fff; padding:clamp(80px,10vw,140px) 0; }
+        #page-acm-ui .ac-haut { align-items:start !important; }
+        #page-acm-ui .ac-haut h2 { margin-top:-.06em; }
+        #page-acm-ui :is(.ac-terrain,.ac-parrain,.ac-bureau,.ac-bilan) h2 { font-size:clamp(50px,6.6vw,96px); margin-bottom:28px; }
+        #page-acm-ui .ac-terrain { padding:clamp(80px,10vw,150px) 0; background:var(--creme); }
+        #page-acm-ui .ac-croquis { width:100%; border-radius:6px; }
+        #page-acm-ui .ac-mac { width:min(1240px,100%); margin:0 auto; }
+        #page-acm-ui .ac-large { width:min(1500px,100%); margin:clamp(10px,2vw,30px) auto 0; }
+        #page-acm-ui .ac-parrain { background:var(--marron); color:#fff; padding:clamp(70px,8vw,120px) 0; }
+        #page-acm-ui .ac-bureau { background:var(--orange); padding:clamp(70px,8vw,120px) 0; overflow:hidden; }
+        #page-acm-ui :is(.ac-parrain,.ac-bureau) .ac-deux { align-items:center; }
+        #page-acm-ui .ac-bilan { background:var(--creme); padding:clamp(80px,9vw,130px) 0; }
+        #page-acm-ui .ac-soir { position:relative; background:var(--vert); color:#fff; padding:clamp(80px,10vw,140px) 0 clamp(30px,4vw,60px); overflow:hidden; }
         #page-acm-ui .ac-soir .ac-deux { align-items:center; }
-        #page-acm-ui .ac-pas { list-style:none; margin:34px 0 0; padding:0; max-width:520px; }
-        #page-acm-ui .ac-pas li { padding:20px 0; border-top:1px solid #5E8A7B; }
-        #page-acm-ui .ac-pas strong { display:block; font-size:22px; line-height:1.3; }
-        #page-acm-ui .ac-tels { display:flex; align-items:flex-start; justify-content:center; gap:clamp(14px,2vw,28px); }
-        #page-acm-ui .ac-tel { width:min(290px,46%); border-radius:44px; border:9px solid #17191B; background:#17191B; box-sizing:content-box; }
-        #page-acm-ui .ac-tel img { border-radius:35px; width:100%; }
-        #page-acm-ui .ac-tels .ac-tel:nth-child(2) { margin-top:70px; }
         #page-acm-ui .ac-plein > img { width:100%; height:min(60vw,760px); object-fit:cover; object-position:50% 40%; }
-        #page-acm-ui .ac-id { background:var(--creme); padding:clamp(80px,9vw,130px) 0 0; }
-        #page-acm-ui .ac-spec { font-family:'Big Shoulders Display',sans-serif; font-weight:900; text-transform:uppercase; font-size:min(12.6vw,156px) !important; line-height:.84; color:var(--orange); }
-        #page-acm-ui .ac-id .ac-deux { margin-top:44px; align-items:start; }
-        #page-acm-ui .ac-pal { display:grid; grid-template-columns:3fr 2fr 1.4fr 1fr 1fr; margin-top:clamp(56px,7vw,96px); }
-        #page-acm-ui .ac-pal div { min-height:220px; padding:22px 24px; display:flex; flex-direction:column; justify-content:flex-end; line-height:1.3; }
-        #page-acm-ui .ac-pal strong { font-size:19px; } #page-acm-ui .ac-pal span { font-size:16px; }
         #page-acm-ui .ac-endw { background:#fff; color:#171717; padding-top:1rem; }
         #page-acm-ui .ac-up { opacity:0; translate:0 28px; transition:opacity .7s,translate .7s cubic-bezier(.2,.8,.2,1); }
         #page-acm-ui .ac-up.in { opacity:1; translate:0 0; }
@@ -785,19 +784,24 @@
             #page-acm-ui .ac-trois > div { padding:40px; }
             #page-acm-ui .ac-trois > div:first-child { padding-left:max(24px,calc(50vw - 566px)); }
             #page-acm-ui .ac-regles { grid-template-columns:repeat(3,1fr); }
-            #page-acm-ui .ac-soir .ac-deux { grid-template-columns:1fr 1.15fr; }
+            #page-acm-ui .ac-terrain .ac-deux { grid-template-columns:1fr 1.15fr; align-items:center; }
+            #page-acm-ui .ac-parrain .ac-deux { grid-template-columns:1.25fr 1fr; gap:40px; }
+            #page-acm-ui .ac-parrain img { width:128%; max-width:none; margin:-40px 0 -40px -20%; }
+            #page-acm-ui .ac-bureau .ac-deux { grid-template-columns:1fr 1.5fr; }
+            #page-acm-ui .ac-bureau img { width:136%; max-width:none; margin:-50px 0 -50px -14%; }
         }
         @media(max-width:640px) {
             #page-acm-ui { font-size:18px; }
             #page-acm-ui h2 { line-height:1.04; }
             #page-acm-ui .ac-btn { padding:9px 13px; font-size:14px; gap:6px; }
             #page-acm-ui .ac-photo > img { height:84vw; object-position:62% 30%; }
-            #page-acm-ui .ac-tel { border-width:7px; border-radius:30px; } #page-acm-ui .ac-tel img { border-radius:23px; }
-            #page-acm-ui .ac-tels .ac-tel:nth-child(2) { margin-top:40px; }
-            #page-acm-ui .ac-ecran { width:150%; max-width:none; border-radius:12px 0 0 0; box-shadow:0 0 0 6px var(--nuit); }
-            #page-acm-ui .ac-lis { overflow:hidden; }
-            #page-acm-ui .ac-pal { grid-template-columns:1fr; } #page-acm-ui .ac-pal div { min-height:92px; }
-        }
+                    #page-acm-ui .ac-lis { overflow:hidden; }
+            #page-acm-ui .ac-mac { width:132%; max-width:none; margin-left:-16%; }
+            #page-acm-ui .ac-large { width:170%; max-width:none; margin-left:-35%; }
+            #page-acm-ui .ac-bureau img { width:124%; max-width:none; margin-left:-12%; }
+            #page-acm-ui .ac-parrain .ac-deux > div { order:-1; }
+            #page-acm-ui .ac-parrain img { width:150%; max-width:none; margin-left:-25%; }
+            }
         /* Bayti : les couleurs du cycle se fondent d'une section à l'autre */
         #page-bayti { --encre:#201F20; --prune:#45142F; background:#fff; color:var(--encre); overflow-x:clip; }
         #page-bayti img { display:block; max-width:100%; }
@@ -817,40 +821,47 @@
         #page-bayti .by-meta dt { font-size:14px; color:#6B2B4C; }
         #page-bayti .by-meta dd { font-size:18px; font-weight:600; letter-spacing:-.02em; color:var(--prune); }
         #page-bayti small { display:block; margin-bottom:12px; font-size:16px; font-weight:600; color:#A8315F; }
-        #page-bayti :is(.by-ctx,.by-quatre,.by-pr,.by-choix) h2 { font-size:clamp(36px,4.8vw,62px); font-weight:600; line-height:1.02; letter-spacing:-.05em; color:var(--prune); text-wrap:balance; }
+        #page-bayti :is(.by-ctx,.by-trois,.by-pr,.by-prive,.by-reste,.by-bilan) h2 { font-size:clamp(36px,4.8vw,62px); font-weight:600; line-height:1.02; letter-spacing:-.05em; color:var(--prune); text-wrap:balance; }
         #page-bayti .by-deux { display:grid; gap:32px; align-items:center; }
         #page-bayti .by-txt p { max-width:520px; font-size:19px; line-height:1.55; color:#4B3441; }
         #page-bayti .by-txt :is(p,h2) + p { margin-top:18px; }
         #page-bayti .by-ctx { background:linear-gradient(#FAD9DD,#FDF1F1); padding:clamp(72px,8vw,120px) 0 clamp(80px,9vw,130px); }
         #page-bayti .by-ctx .by-deux { align-items:start; }
-        #page-bayti .by-quatre { background:linear-gradient(#FDF1F1,#FDF1F100 16%,#FDF1F100 80%,#FFF6EF),linear-gradient(90deg,#EE8DB1 4%,#F5AC7B 36%,#A992F0 66%,#C097B1 96%); padding:clamp(70px,8vw,110px) 0 clamp(90px,10vw,140px); }
+        #page-bayti .by-q { margin-top:clamp(56px,7vw,96px); font-family:'Inter Tight','Inter',sans-serif; font-size:clamp(25px,3.1vw,42px) !important; font-weight:600; line-height:1.16; letter-spacing:-.035em; color:var(--prune); text-wrap:balance; }
+        #page-bayti .by-trois { background:linear-gradient(#FDF1F1,#F9D3DF 50%,#FFF6EF); padding:clamp(70px,8vw,110px) 0; overflow:hidden; }
+        #page-bayti .by-trois .by-tete { margin-bottom:0; }
+        #page-bayti .by-trio { width:min(1500px,100%); margin:0 auto; }
+        #page-bayti .by-suite { list-style:none; margin:0; padding:0; display:grid; gap:56px 40px; }
+        #page-bayti .by-suite h3 { display:flex; align-items:center; gap:12px; margin:28px 0 8px; font-size:25px; font-weight:600; letter-spacing:-.035em; color:var(--prune); }
+        #page-bayti .by-suite span { flex:none; display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--prune); color:#fff; font-size:17px; letter-spacing:0; }
+        #page-bayti .by-suite p { font-size:17px; line-height:1.5; color:#4B3441; max-width:330px; }
+        #page-bayti .by-suite .by-iph { margin:0; }
+        #page-bayti .by-prive { background:linear-gradient(#FBF1F7,#F1E6FA); padding:clamp(80px,9vw,130px) 0; }
+        #page-bayti .by-reste { background:linear-gradient(#F1E6FA,#FFF0E6); padding:0 0 clamp(70px,8vw,110px); }
+        #page-bayti .by-file { display:flex; gap:clamp(18px,2.4vw,34px); overflow-x:auto; padding:0 max(24px,calc(50vw - 566px)) 50px; scroll-snap-type:x proximity; scrollbar-width:thin; scrollbar-color:#B58AA6 transparent; }
+        #page-bayti .by-file .by-iph { flex:none; width:min(270px,64vw) !important; scroll-snap-align:center; filter:drop-shadow(0 22px 22px rgba(80,20,50,.24)); }
+        #page-bayti .by-file:focus-visible { outline:3px solid var(--prune); outline-offset:-3px; }
+        #page-bayti .by-bilan { background:#FFF0E6; padding:clamp(70px,8vw,110px) 0 clamp(90px,10vw,140px); }
+        #page-bayti .by-bilan .by-deux { align-items:start; }
+        #page-bayti .by-paire { display:grid; grid-template-columns:1fr 1fr; gap:clamp(16px,2vw,28px); }
         #page-bayti .by-tete { display:grid; gap:20px 72px; align-items:end; margin-bottom:clamp(40px,5vw,72px); }
         #page-bayti .by-tete p { font-size:18px; line-height:1.55; color:#3A1B2C; }
-        #page-bayti .by-rang { display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(18px,2.6vw,36px); }
+        #page-bayti .by-rang { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(24px,5vw,72px); }
         #page-bayti .by-rang .by-iph { width:100% !important; }
-        #page-bayti .by-rang h3 { margin-top:26px; font-size:34px; font-weight:700; letter-spacing:-.05em; line-height:1; color:var(--prune); }
+        #page-bayti .by-rang h3 { margin:28px 0 8px; font-size:25px; font-weight:600; letter-spacing:-.035em; line-height:1.15; color:var(--prune); }
         #page-bayti .by-rang b { display:block; margin:10px 0 6px; font-size:16px; font-weight:600; color:var(--encre); }
-        #page-bayti .by-rang p { font-size:16px; line-height:1.45; color:#33141F; }
+        #page-bayti .by-rang p { font-size:17px; line-height:1.5; color:#4B3441; }
         #page-bayti .by-pr { background:linear-gradient(#FFF6EF,#FFE6CF 50%,#FFF3E8); padding:clamp(70px,8vw,110px) 0; }
         #page-bayti .by-pr .by-iph { margin:0 auto; }
-        #page-bayti .by-choix { background:linear-gradient(#FFF3E8,#F3EAFB 60%,#C3AFDC); padding:clamp(80px,9vw,130px) 0 clamp(100px,11vw,160px); }
-        #page-bayti .by-col { display:grid; gap:34px 56px; margin-top:44px; }
+        #page-bayti .by-col { display:grid; gap:34px 56px; }
         #page-bayti .by-col h3 { font-size:25px; font-weight:600; letter-spacing:-.035em; color:var(--prune); margin-bottom:8px; }
         #page-bayti .by-col p { font-size:17px; line-height:1.55; color:#4B3441; }
         #page-bayti .by-iph { width:min(320px,78%) !important; filter:drop-shadow(0 34px 40px rgba(80,20,50,.32)); }
-        #page-bayti .by-nuit { background:linear-gradient(#C3AFDC,#7A62BF 160px,#5E489F); padding:clamp(90px,10vw,150px) 0 0; overflow:hidden; }
+        #page-bayti .by-nuit { background:#6A54AE; padding:clamp(90px,10vw,150px) 0 0; overflow:hidden; }
         #page-bayti .by-duo { display:grid; gap:48px; }
         #page-bayti .by-duo h2 { font-size:clamp(38px,5.6vw,76px); font-weight:600; line-height:1; letter-spacing:-.055em; color:#fff; text-wrap:balance; }
         #page-bayti .by-duo p { margin-top:20px; max-width:400px; font-size:18px; line-height:1.5; color:#F3EDFF; }
-        #page-bayti .by-duo .by-iph { width:min(360px,80%) !important; margin:0 auto -200px; }
-        #page-bayti .by-id { padding:clamp(80px,9vw,120px) 0 60px; }
-        #page-bayti .by-idg { display:grid; gap:36px; align-items:center; }
-        #page-bayti .by-idg img { width:min(300px,70%); margin:0 auto; }
-        #page-bayti .by-idg small { font-size:16px; font-weight:600; color:#A84673; }
-        #page-bayti .by-idg h2 { margin:8px 0 14px; font-size:clamp(34px,4.6vw,58px); font-weight:600; letter-spacing:-.05em; line-height:1.04; color:var(--prune); }
-        #page-bayti .by-idg p { max-width:480px; font-size:18px; line-height:1.55; color:#62575F; }
-        #page-bayti .by-fondu { display:grid; grid-template-columns:repeat(4,1fr); align-items:end; height:180px; margin-top:64px; padding:20px 0; border-radius:28px; background:linear-gradient(90deg,#EC85AC 5%,#F2A06B 31%,#A48DEF 56%,#BD8EAB 81%); }
-        #page-bayti .by-fondu span { padding-left:22px; font-size:16px; font-weight:600; color:#2B0E1F; }
+        #page-bayti .by-duo .by-iph { width:100% !important; margin:0 0 -130px; } #page-bayti .by-duo .by-iph + .by-iph { margin-top:70px; margin-bottom:-200px; }
         #page-bayti .by-endw { padding-top:1rem; color:#171717; }
         #page-bayti .by-up { opacity:0; translate:0 28px; transition:opacity .8s,translate .8s cubic-bezier(.2,.8,.2,1); }
         #page-bayti .by-up.in { opacity:1; translate:0 0; }
@@ -859,9 +870,9 @@
             #page-bayti .by-deux { grid-template-columns:1fr 1fr; gap:72px; }
             #page-bayti .by-tete { grid-template-columns:1.2fr 1fr; }
             #page-bayti .by-col { grid-template-columns:repeat(3,1fr); }
-            #page-bayti .by-duo { grid-template-columns:1.2fr .8fr; align-items:center; } #page-bayti .by-duo > div { padding-bottom:90px; }
-            #page-bayti .by-idg { grid-template-columns:.7fr 1.3fr; gap:72px; }
-        }
+            #page-bayti .by-duo { grid-template-columns:1fr 1.15fr; align-items:center; } #page-bayti .by-duo > div:first-child { padding-bottom:90px; }
+            #page-bayti .by-suite { grid-template-columns:repeat(3,1fr); } #page-bayti .by-suite .by-iph { width:100% !important; max-width:330px; }
+            }
         @media(min-width:900px) and (max-width:1219px) { #page-bayti .by-sub { bottom:190px; } #page-bayti .by-meta { left:24px; } #page-bayti h1 { font-size:23vw; } }
         @media(max-width:899px) {
             #page-bayti .by-btn { padding:9px 13px; font-size:12px; gap:6px; }
@@ -870,35 +881,54 @@
             #page-bayti .by-scene > img { position:relative; right:auto; top:auto; width:270px; margin:2vw auto 0; }
             #page-bayti :is(.by-sub,.by-meta) { position:static; width:auto; margin-top:32px; }
             #page-bayti .by-meta { flex-wrap:wrap; gap:16px 36px; }
-            #page-bayti .by-pr .by-txt { order:-1; }
-            #page-bayti .by-rang { grid-template-columns:1fr 1fr; gap:40px 18px; }
-            #page-bayti .by-rang h3 { font-size:28px; margin-top:20px; }
-            #page-bayti .by-quatre { background:linear-gradient(#FDF1F1,#FDF1F100 14%,#FDF1F100 88%,#FFF6EF),linear-gradient(#EE8DB1 8%,#F5AC7B 42%,#A992F0 74%,#C097B1); }
-            #page-bayti .by-fondu { height:120px; } #page-bayti .by-fondu span { padding-left:12px; font-size:13px; }
-        }
+            #page-bayti .by-rang { grid-template-columns:1fr; gap:56px; }
+            #page-bayti .by-rang .by-iph { width:min(290px,78%) !important; }
+            #page-bayti .by-duo .by-iph { margin-bottom:-40px; } #page-bayti .by-duo .by-iph + .by-iph { margin-top:40px; margin-bottom:-80px; }
+            #page-bayti .by-trio { width:170%; max-width:none; margin-left:-35%; }
+            }
         @media (prefers-reduced-motion: reduce) { #page-bayti .by-up { opacity:1; translate:none; transition:none; } }
         /* RJ10 : outil web */
         #page-rj10 { --navy:#0f172a; --navy2:#1e293b; --ind:#5b5bf0; --ind2:#7c7cf7; --soft:#eef0ff; --txt:#334155; --mut:#64748b; --line:#e2e8f0; background:#fff; color:var(--txt); overflow-x:clip; }
         #page-rj10 img { display:block; max-width:100%; }
         #page-rj10 p { font-size: inherit; }
         #page-rj10 .rj-wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-        #page-rj10 .rj-logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#6366f1,#a855f7);display:grid;place-items:center;box-shadow:0 14px 30px -12px rgba(99,102,241,.6)}
-        #page-rj10 .rj-logo svg{width:34px}
-        #page-rj10 .rj-hero{padding:36px 0 0;background:linear-gradient(180deg,#fff 0,#f3f4ff 100%)}
+        #page-rj10 .rj-hero{padding:36px 0 30px;background:#EEF0FF;overflow:hidden}
         #page-rj10 .rj-nav2{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-bottom:56px}
         #page-rj10 .rj-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:99px;font-family:'Outfit';font-weight:800;font-size:13px;background:#fff;color:#111;border:1px solid var(--line)}
         #page-rj10 .rj-btn.rj-i{background:var(--navy);color:#fff;border-color:var(--navy)}
         #page-rj10 .rj-hg{display:grid;gap:28px;align-items:end}
         @media(min-width:960px){#page-rj10 .rj-hg{grid-template-columns:1.2fr 1fr}}
-        #page-rj10 .rj-brand{display:flex;align-items:center;gap:18px}
-        #page-rj10 .rj-brand small{display:block;font-size:13px;color:var(--mut);font-weight:500}
         #page-rj10 .rj-hero h1{font-family:'Outfit';font-weight:800;font-size:clamp(52px,7vw,92px);letter-spacing:-.04em;line-height:.95;color:var(--navy);margin-top:26px}
         #page-rj10 .rj-hero .rj-sub{font-size:19px;line-height:1.55;color:#475569;max-width:430px}
         #page-rj10 .rj-meta{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);margin-top:40px}
         #page-rj10 .rj-meta div{padding:18px 32px 18px 0;margin-right:32px}
         #page-rj10 .rj-meta small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8}
         #page-rj10 .rj-meta strong{font-family:'Outfit';font-weight:700;font-size:17px;color:var(--navy)}
-        #page-rj10 .rj-cover{margin-top:10px;border-radius:28px 28px 0 0;overflow:hidden}
+        #page-rj10 .rj-hero-im{width:min(1180px,112%);max-width:none;margin:10px auto 0}
+        #page-rj10 .rj-lead + .rj-lead{margin-top:16px}
+        #page-rj10 .rj-cx .rj-h2{margin-top:0}
+        #page-rj10 .rj-cx + .rj-wrap .rj-q,#page-rj10 .rj-cx ~ .rj-wrap .rj-q{margin-top:clamp(60px,7vw,100px);font-size:clamp(28px,3.8vw,50px);line-height:1.15;letter-spacing:-.03em;max-width:21em;text-wrap:balance}
+        #page-rj10 .rj-durees{display:grid;gap:24px;margin:0}
+        #page-rj10 .rj-dur dt{font-family:'Outfit';font-weight:700;font-size:18px;color:var(--navy);margin-bottom:8px}
+        #page-rj10 .rj-dur dd{display:flex;align-items:center;gap:14px;margin:0}
+        #page-rj10 .rj-dur b{font-weight:600;font-size:16px;white-space:nowrap;color:var(--txt)}
+        #page-rj10 .rj-bar{display:flex;justify-content:flex-end;height:30px;border-radius:8px;overflow:hidden;background:var(--c)}
+        #page-rj10 .rj-dur dd{--max:calc(100% - 60px)} #page-rj10 .rj-dur dd .rj-bar{flex:none;max-width:var(--max)}
+        #page-rj10 .rj-bar i{background:var(--navy)}
+        #page-rj10 .rj-leg{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:16px;color:var(--txt)}
+        #page-rj10 .rj-leg i{flex:none;width:18px;height:18px;border-radius:5px;background:var(--navy)}
+        #page-rj10 .rj-lilas{background:#DDE1FF}
+        #page-rj10 .rj-etapes{list-style:none;margin:56px 0 0;padding:0;display:grid;gap:24px}
+        #page-rj10 .rj-etapes li{display:grid;gap:30px 56px;align-items:center;background:#fff;border-radius:28px;padding:clamp(26px,4vw,52px)}
+        #page-rj10 .rj-etapes h3{display:flex;gap:14px;align-items:baseline;font-family:'Outfit';font-weight:800;font-size:clamp(23px,2.2vw,28px);line-height:1.15;letter-spacing:-.02em;color:var(--navy);margin-bottom:12px}
+        #page-rj10 .rj-etapes h3 span{color:var(--ind)}
+        #page-rj10 .rj-etapes p{font-size:17px;line-height:1.6;max-width:430px}
+        #page-rj10 .rj-carte{width:100%;border-radius:14px}
+        #page-rj10 .rj-mailrow{padding-bottom:0!important;overflow:hidden} #page-rj10 .rj-mailrow img{width:min(330px,80%);margin:0 auto -190px}
+        @media(min-width:960px){#page-rj10 .rj-etapes li{grid-template-columns:.8fr 1.2fr}#page-rj10 .rj-cxl{grid-template-columns:.75fr 1.25fr}#page-rj10 .rj-cxl img{width:138%;max-width:none;margin:-50px 0 -50px -12%}}
+        #page-rj10 .rj-trace{background:var(--navy);overflow:hidden} #page-rj10 .rj-trace .rj-h2{color:#fff} #page-rj10 .rj-trace .rj-lead{color:#cbd5e1}
+        #page-rj10 .rj-stag{width:min(1040px,100%);margin:20px auto 0}
+        @media(max-width:959px){#page-rj10 .rj-stag,#page-rj10 .rj-cxl img{width:126%;max-width:none;margin-left:-13%}#page-rj10 .rj-hero-im{width:128%;margin-left:-18%}}
         #page-rj10 .rj-s{padding:100px 0}
         #page-rj10 .rj-eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ind)}
         #page-rj10 .rj-h2{font-family:'Outfit';font-weight:800;font-size:clamp(32px,4vw,48px);letter-spacing:-.03em;line-height:1.08;color:var(--navy);margin:12px 0 14px}
@@ -913,38 +943,6 @@
         #page-rj10 .rj-ctile{border:1px solid var(--line);border-radius:20px;padding:14px;background:#fff}
         #page-rj10 .rj-ctile img{border-radius:12px}
         #page-rj10 .rj-ctile span{display:block;font-size:13px;color:var(--mut);padding:12px 6px 2px}
-        #page-rj10 .rj-zz{display:grid;gap:80px;margin-top:56px}
-        #page-rj10 .rj-row{display:grid;gap:36px;align-items:center}
-        @media(min-width:960px){#page-rj10 .rj-row{grid-template-columns:.55fr 1.45fr}#page-rj10 .rj-row.rj-r{grid-template-columns:1.45fr .55fr}#page-rj10 .rj-row.rj-r .rj-tx{order:2}}
-        #page-rj10 .rj-row .rj-n{font-family:'Outfit';font-weight:800;font-size:64px;line-height:1;color:#e0e3ff}
-        #page-rj10 .rj-row h3{font-family:'Outfit';font-weight:800;font-size:26px;letter-spacing:-.02em;color:var(--navy);margin:8px 0 10px}
-        #page-rj10 .rj-row p{font-size:16px;line-height:1.6;color:var(--mut)}
-        #page-rj10 .rj-row .rj-pic{border-radius:24px;overflow:hidden}
-        #page-rj10 .rj-iso{background:var(--navy);color:#fff;padding:100px 0 0;overflow:hidden}
-        #page-rj10 .rj-iso .rj-h2{color:#fff}
-        #page-rj10 .rj-iso .rj-lead{color:#94a3b8}
-        #page-rj10 .rj-iso img{margin-top:40px;width:100%}
-        #page-rj10 .rj-full{position:relative;overflow:hidden}
-        #page-rj10 .rj-full img{width:100%}
-        #page-rj10 .rj-ftag{position:absolute;background:rgba(120,124,135,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-family:'Outfit';font-weight:700;font-size:clamp(13px,1.5vw,20px);padding:12px 20px;border-radius:14px;border:1px solid rgba(255,255,255,.18)}
-        #page-rj10 .rj-cover{position:relative}
-        #page-rj10 .rj-toast{position:absolute;right:4%;top:14%;width:290px;background:#fff;color:#0f172a;border-radius:14px;padding:14px 16px;box-shadow:0 24px 50px -16px rgba(15,23,42,.45);display:flex;gap:12px;align-items:center;animation:rj-toast 6s ease-in-out infinite}
-        #page-rj10 .rj-toast i{flex:none;width:38px;height:38px;border-radius:11px;background:#eef0ff;display:grid;place-items:center;font-style:normal;font-size:18px}
-        #page-rj10 .rj-toast b{display:block;font-size:14px}
-        #page-rj10 .rj-toast span{font-size:12.5px;color:#64748b}
-        #page-rj10 .rj-toast.rj-t2{top:auto;bottom:16%;right:auto;left:4%;animation-delay:-3s}
-        @keyframes rj-toast{0%,8%{opacity:0;translate:16px 0}15%,70%{opacity:1;translate:0 0}80%,100%{opacity:0;translate:0 -10px}}
-        @media(max-width:700px){#page-rj10 .rj-toast{width:200px;padding:9px 11px;right:2%;top:6%}#page-rj10 .rj-toast i{width:28px;height:28px;font-size:14px}#page-rj10 .rj-toast b{font-size:12px}#page-rj10 .rj-toast span{font-size:11px}#page-rj10 .rj-toast.rj-t2{bottom:8%;left:2%}}
-        @media(prefers-reduced-motion:reduce){#page-rj10 .rj-toast{animation:rj-none}}
-        #page-rj10 .rj-idg{display:grid;gap:16px;margin-top:36px}
-        @media(min-width:960px){#page-rj10 .rj-idg{grid-template-columns:1fr 1fr}}
-        #page-rj10 .rj-idc{border:1px solid var(--line);border-radius:20px;padding:26px;background:#fff}
-        #page-rj10 .rj-idc small{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-        #page-rj10 .rj-pal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
-        #page-rj10 .rj-pal div{height:84px;border-radius:14px;padding:12px;display:flex;align-items:flex-end;font-size:13px;font-weight:600}
-        #page-rj10 .rj-bdg{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-        #page-rj10 .rj-bdg span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:7px 12px;border-radius:99px}
-        #page-rj10 .rj-bdg .rj-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
         #page-rj10 .rj-up{opacity:0;translate:0 30px;transition:opacity .8s,translate .8s cubic-bezier(.2,.8,.2,1)}
         #page-rj10 .rj-up.in{opacity:1;translate:0 0}
         @media(max-width:700px){#page-rj10 .rj-s{padding:70px 0}#page-rj10 .rj-zz{gap:56px}#page-rj10 .rj-cover{border-radius:18px 18px 0 0}#page-rj10 .rj-meta div{padding-right:0;margin-right:24px}}
@@ -957,8 +955,6 @@
         #page-rj10 .rj-fimg{position:relative;overflow:hidden}
         #page-rj10 .rj-fimg img{width:100%;transform:scale(1.04);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
         #page-rj10 .rj-spot{position:absolute;border-radius:10px;border:2px solid var(--ind);box-shadow:0 0 0 9999px rgba(15,23,42,0);opacity:0;transition:opacity .6s .9s,box-shadow .8s .9s}
-        #page-rj10 .rj-row.in .rj-fimg img{transform:scale(1)}
-        #page-rj10 .rj-row.in .rj-spot{opacity:1;box-shadow:0 0 0 9999px rgba(15,23,42,.38);animation:rj-pulse 2.6s 1.8s ease-in-out infinite}
         @keyframes rj-pulse{50%{border-color:rgba(91,91,240,.35)}}
         @media (prefers-reduced-motion: reduce){#page-rj10 .rj-fimg img{transform:none;transition:none}#page-rj10 .rj-spot{transition:none;animation:none}}
         /* Cartes développement */
@@ -1463,52 +1459,44 @@
 <header class="rj-hero"><div class="rj-wrap">
   <div class="rj-nav2"><button onclick="showPage('home')" class="rj-btn"><i class="fa-solid fa-arrow-left"></i> Retour aux projets</button><button onclick="showProject('planpoitrines-maquette')" class="rj-btn rj-i">Projet suivant <i class="fa-solid fa-arrow-right"></i></button></div>
   <div class="rj-hg">
-    <div>
-      <div class="rj-brand"><span class="rj-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v5"/></svg></span><div><small>Application web</small><b style="font-family:Outfit;font-weight:700;color:#0f172a">Centre de formation</b></div></div>
-      <h1>RJ10 Rappels</h1>
-    </div>
-    <p class="rj-sub">Un outil qui prévient les anciens stagiaires avant l'expiration de leur certification.</p>
+    <h1>RJ10 Rappels</h1>
+    <p class="rj-sub">Un outil qui prévient les anciens stagiaires d'un centre de formation par e-mail, trois mois avant l'expiration de leur certification.</p>
   </div>
   <div class="rj-meta"><div><small>Rôle</small><strong>Conception et développement</strong></div><div><small>Durée</small><strong>9 semaines</strong></div><div><small>Outil</small><strong>Figma</strong></div><div><small>Support</small><strong>Web</strong></div></div>
-  <div class="rj-cover rj-up"><img src="assets/rj10-mk-hero.jpg" alt="Tableau de bord RJ10 Rappels sur ordinateur" loading="lazy"><div class="rj-toast"><i>✉️</i><div><b>Rappel envoyé</b><span>SSIAP 1 · expire dans 3 mois</span></div></div><div class="rj-toast rj-t2"><i>⏰</i><div><b>2 titres en alerte</b><span>Dans les 90 prochains jours</span></div></div></div>
+  <img class="rj-hero-im rj-up" src="assets/rj10-mockup-hero.webp" alt="Le tableau de bord de RJ10 Rappels sur un MacBook, et l'e-mail de rappel reçu par un stagiaire sur son iPhone">
 </div></header>
 
 <section class="rj-s"><div class="rj-wrap rj-cx">
-  <div><span class="rj-eyebrow">Le contexte</span><h2 class="rj-h2">Des titres qui expirent sans prévenir</h2><p class="rj-lead">RJ10 Formation forme aux métiers de la sécurité. Ses stagiaires doivent renouveler leur certification tous les 2 à 5 ans, mais rien ne les prévenait à temps.</p></div>
-  <p class="rj-q rj-up">Comment relancer <span>automatiquement</span> les stagiaires avant l'expiration de leur titre ?</p>
+  <div><h2 class="rj-h2">Des certifications à renouveler</h2><p class="rj-lead">RJ10 Formation est un centre de formation aux métiers de la sécurité, à La Chapelle-Saint-Luc, dans l'Aube. Chaque certification qu'il prépare a une durée de validité. Passé ce délai, elle expire et il faut la renouveler.</p><p class="rj-lead">Le logiciel du centre gérait les formations, mais n'envoyait aucun rappel. Le suivi se faisait à la main, et des stagiaires oubliaient la date.</p></div>
+  <div class="rj-up"><dl class="rj-durees"><div class="rj-dur"><dt>APS, sécurité privée</dt><dd><span class="rj-bar" style="width:100%;--c:#3b82f6"><i style="width:5.0%"></i></span><b>5 ans</b></dd></div><div class="rj-dur"><dt>SSIAP, sécurité incendie</dt><dd><span class="rj-bar" style="width:60%;--c:#f59e0b"><i style="width:8.3%"></i></span><b>3 ans</b></dd></div><div class="rj-dur"><dt>SST, secourisme</dt><dd><span class="rj-bar" style="width:40%;--c:#16a34a"><i style="width:12.5%"></i></span><b>2 ans</b></dd></div><div class="rj-dur"><dt>Habilitation électrique</dt><dd><span class="rj-bar" style="width:40%;--c:#8b5cf6"><i style="width:12.5%"></i></span><b>2 ans</b></dd></div></dl><p class="rj-leg"><i></i>Les trois derniers mois&nbsp;: le rappel est envoyé</p></div>
+</div>
+<div class="rj-wrap"><p class="rj-q">Comment prévenir chaque stagiaire au bon moment, sans que le centre ait à y penser&nbsp;?</p></div></section>
+
+<section class="rj-s rj-lilas"><div class="rj-wrap">
+  <h2 class="rj-h2">De l'inscription au rappel</h2><p class="rj-lead">Le centre saisit une date une seule fois. L'outil s'occupe du reste.</p>
+  <ol class="rj-etapes">
+    <li class="rj-up"><div><h3><span>1</span>Le centre inscrit un stagiaire</h3><p>Il indique la date d'obtention du titre. La date d'expiration et le nombre de jours restants se calculent seuls, selon la formation.</p></div><img class="rj-carte" src="assets/rj10-carte-pro.webp" alt="Formulaire : carte professionnelle obtenue le 21 septembre 2021, expiration calculée au 21 septembre 2026, 92 jours restants" loading="lazy"></li>
+    <li class="rj-up"><div><h3><span>2</span>L'outil vérifie chaque nuit</h3><p>Il repère les titres qui expirent dans trois mois. Ceux qui demandent une attention remontent sur le tableau de bord.</p></div><img class="rj-carte" src="assets/rj10-alerte.webp" alt="Tableau Titres en alerte : deux stagiaires, leur formation et le statut de leur titre" loading="lazy"></li>
+    <li class="rj-up rj-mailrow"><div><h3><span>3</span>Le stagiaire reçoit un e&#8209;mail</h3><p>Le message contient son nom, sa formation et la date à retenir. Le centre peut modifier le texte lui-même, sans toucher au code.</p></div><img src="assets/rj10-mockup-courriel.webp" alt="L'e-mail de rappel sur un iPhone : le titre APS de Lucas Martin expire le 8 septembre 2026" loading="lazy"></li>
+  </ol>
+</div></section>
+
+<section class="rj-s rj-trace"><div class="rj-wrap rj-cx rj-cxl">
+  <div><h2 class="rj-h2">Chaque envoi laisse une trace</h2><p class="rj-lead">Le centre retrouve tous les rappels envoyés, avec la date et le statut. Il filtre par formation, relit le message, et relance un stagiaire si besoin.</p></div>
+  <img class="rj-up" src="assets/rj10-mockup-rappels.webp" alt="L'historique des rappels envoyés sur un MacBook" loading="lazy">
 </div></section>
 
 <section class="rj-s rj-gray"><div class="rj-wrap">
-  <span class="rj-eyebrow">Conception</span><h2 class="rj-h2">Du papier à l'écran</h2><p class="rj-lead">Une arborescence autour du tableau de bord, puis des wireframes dessinés à la main.</p>
+  <h2 class="rj-h2">Du papier à l'écran</h2><p class="rj-lead">L'outil est utilisé par une seule personne, qui n'a pas de formation technique. J'ai donc placé le tableau de bord au centre de l'arborescence&nbsp;: il montre en premier qui il faut prévenir. J'ai ensuite dessiné les pages à la main avant de passer sur Figma.</p>
   <div class="rj-cbento">
-    <div class="rj-ctile rj-up"><img src="assets/rj10-w-arbo.jpg" alt="Arborescence de l'outil" loading="lazy"><span>Arborescence de l'outil</span></div>
+    <div class="rj-ctile rj-up"><img src="assets/rj10-w-arbo.jpg" alt="Arborescence de l'outil" loading="lazy"><span>Arborescence</span></div>
     <div class="rj-ctile rj-up"><img src="assets/rj10-w-wire.jpg" alt="Wireframes dessinés à la main" loading="lazy"><span>Wireframes</span></div>
   </div>
 </div></section>
 
 <section class="rj-s"><div class="rj-wrap">
-  <span class="rj-eyebrow">Le parcours d'un rappel</span><h2 class="rj-h2">De la formation à l'e-mail, sans oubli</h2>
-  <div class="rj-zz">
-    <div class="rj-row rj-up"><div class="rj-tx"><span class="rj-n">01</span><h3>Chaque formation a ses règles</h3><p>Durée de validité et délai de rappel, réglables sans toucher au code. Une couleur par formation.</p></div><div class="rj-pic rj-flat"><div class="rj-fbar"><i></i><i></i><i></i></div><div class="rj-fimg"><img src="assets/rj10-flat-formations.jpg" alt="Écran Formations" loading="lazy"><span class="rj-spot" style="left:20.3%;top:21.5%;width:74.3%;height:71.6%"></span></div></div></div>
-    <div class="rj-row rj-r rj-up"><div class="rj-tx"><span class="rj-n">02</span><h3>Les titres en alerte ressortent</h3><p>Les certifications proches de l'expiration s'affichent dès la connexion.</p></div><div class="rj-pic rj-flat"><div class="rj-fbar"><i></i><i></i><i></i></div><div class="rj-fimg"><img src="assets/rj10-flat-dashboard.jpg" alt="Écran Tableau de bord" loading="lazy"><span class="rj-spot" style="left:21.2%;top:54.2%;width:77.2%;height:45.4%"></span></div></div></div>
-    <div class="rj-row rj-up"><div class="rj-tx"><span class="rj-n">03</span><h3>Un e-mail personnalisé part tout seul</h3><p>Un modèle modifiable, rempli avec le nom et la formation du stagiaire.</p></div><div class="rj-pic rj-flat"><div class="rj-fbar"><i></i><i></i><i></i></div><div class="rj-fimg"><img src="assets/rj10-flat-parametre.jpg" alt="Écran Paramètres" loading="lazy"><span class="rj-spot" style="left:22.1%;top:13.9%;width:76.4%;height:85.2%"></span></div></div></div>
-    <div class="rj-row rj-r rj-up"><div class="rj-tx"><span class="rj-n">04</span><h3>Tout est tracé</h3><p>L'historique des rappels, filtrable par formation et par statut.</p></div><div class="rj-pic rj-flat"><div class="rj-fbar"><i></i><i></i><i></i></div><div class="rj-fimg"><img src="assets/rj10-flat-rappels.jpg" alt="Écran Rappels" loading="lazy"><span class="rj-spot" style="left:21.2%;top:51.9%;width:76.8%;height:47.7%"></span></div></div></div>
-  </div>
-</div></section>
-
-<section class="rj-iso"><div class="rj-wrap">
-  <span class="rj-eyebrow" style="color:#a5b4fc">Les écrans</span><h2 class="rj-h2">Une interface, quatre espaces</h2><p class="rj-lead">Tableau de bord, formations, rappels et paramètres, avec la même navigation.</p>
-</div><img class="rj-up" src="assets/rj10-mk-m5.jpg" alt="Les quatre écrans de RJ10 Rappels" loading="lazy"></section>
-
-<section class="rj-s rj-gray"><div class="rj-wrap">
-  <span class="rj-eyebrow">Identité</span><h2 class="rj-h2">Un code couleur lisible</h2>
-  <div class="rj-idg">
-    <div class="rj-idc rj-up"><small>Palette</small><div class="rj-pal"><div style="background:#0f172a;color:#fff">Bleu nuit</div><div style="background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff">Indigo violet</div><div style="background:#f1f5f9">Gris clair</div><div style="background:#fff;border:1px solid #e2e8f0">Blanc</div></div></div>
-    <div class="rj-idc rj-up"><small>Statuts et formations</small>
-      <div class="rj-bdg"><span style="background:#fee2e2;color:#dc2626">Expiré</span><span style="background:#ffedd5;color:#ea580c">En alerte</span><span style="background:#dcfce7;color:#16a34a">Envoyé</span><span style="background:#f1f5f9;color:#64748b">Non contacté</span></div>
-      <div class="rj-bdg"><span class="rj-dot" style="background:#f0fdf4;color:#16a34a">SST</span><span class="rj-dot" style="background:#fff7ed;color:#f59e0b">SSIAP 1</span><span class="rj-dot" style="background:#fef2f2;color:#dc2626">SSIAP 2</span><span class="rj-dot" style="background:#eff6ff;color:#3b82f6">APS</span><span class="rj-dot" style="background:#f5f3ff;color:#8b5cf6">Habilitation électrique</span></div>
-    </div>
-  </div>
+  <div class="rj-cx"><h2 class="rj-h2">Retrouver un stagiaire</h2><p class="rj-lead">La liste se filtre par statut&nbsp;: actif, en alerte ou expiré. Les mêmes mots et les mêmes couleurs reviennent sur toutes les pages, pour que le centre repère une urgence sans ouvrir chaque fiche.</p></div>
+  <img class="rj-stag rj-up" src="assets/rj10-mockup-stagiaires.webp" alt="La liste des stagiaires sur un MacBook" loading="lazy">
 </div></section>
 
         <div class="rj-endw"><div class="max-w-6xl mx-auto px-6 pb-24">
@@ -1523,12 +1511,11 @@
   <div class="kq-nav2"><button onclick="showPage('home')" class="kq-btn"><i class="fa-solid fa-arrow-left"></i> Retour aux projets</button><button onclick="showProject('bayti')" class="kq-btn kq-o">Projet suivant <i class="fa-solid fa-arrow-right"></i></button></div>
   <div class="kq-hgrid">
     <div>
-      <div class="kq-file">Dossier n°04 · Refonte de site · Identité visuelle</div>
+      <div class="kq-file">Refonte de site</div>
       <h1 id="kq-tt" data-text="Kuriosity Club">Kuriosity Club<span class="kq-car" aria-hidden="true"></span></h1>
       <p class="kq-sub">La refonte du site d'un escape game, pensée comme un dossier d'enquête.</p>
-      <span class="kq-stamp kq-slam">Affaire résolue</span>
     </div>
-    <div class="kq-folder kq-up"><span class="kq-clip"></span><img src="assets/kuriosity-mockup-m1.jpg" alt="Site Kuriosity Club sur ordinateur"></div>
+    <div class="kq-folder kq-up"><img src="assets/kuriosity-mockup-m1.jpg" alt="Site Kuriosity Club sur ordinateur"></div>
   </div>
 </div><div class="kq-hero-edge"></div></header>
 
@@ -1538,8 +1525,7 @@
     <div class="kq-pg">
       <h3>Rapport · Le projet</h3>
       <p>Kuriosity Club propose des missions d'escape game à Troyes. La refonte devait plonger le visiteur dans l'univers du lieu dès la page d'accueil, tout en rendant les informations pratiques et la réservation faciles à trouver.</p>
-      <p class="kq-q">Comment créer une ambiance immersive sans perdre en clarté ?</p>
-      <span class="kq-num">p. 1</span>
+      <p class="kq-q">Comment créer une ambiance immersive sans perdre en clarté&nbsp;?</p>
     </div>
     <div class="kq-pg">
       <h3>Fiche technique</h3>
@@ -1548,22 +1534,19 @@
         <div><small>Outil</small><span>Figma</span></div>
         <div><small>Livrables</small><span>Identité, arborescence, maquettes, prototype</span></div>
         <div><small>Équipe</small><span>3 personnes</span></div>
-        <div class="kq-st kq-slam">Classé</div>
       </div>
-      <span class="kq-num">p. 2</span>
     </div>
   </div>
 </div></section>
 
 <section class="kq-wall"><div class="kq-wrap">
-  <div class="kq-intro-w"><h2>Le mur d'enquête</h2><p>Toutes les pièces du projet, reliées entre elles : de la structure du site à son identité.</p></div>
+  <div class="kq-intro-w"><h2>Le mur d'enquête</h2><p>Les pièces du projet, reliées entre elles&nbsp;: la structure du site, ses pages et son logo.</p></div>
   <div class="kq-board" id="kq-board">
     <svg class="kq-strings" id="kq-strings"></svg>
-    <div class="kq-it kq-a1 kq-up"><span class="kq-pin"></span><img src="assets/kuriosity-arborescence.jpg" alt="Arborescence du site"><span class="kq-note"><b>Pièce n°1 · Arborescence</b>Quatre pages : accueil, mission, réservation, contact.</span></div>
-    <div class="kq-it kq-a2 kq-up"><span class="kq-pin"></span><img src="assets/kuriosity-mockup-m2.jpg" alt="Pages Accueil, Contact et Réservation"><span class="kq-note"><b>Pièce n°2 · Les pages</b>Papier vieilli, bords déchirés et machine à écrire.</span></div>
-    <div class="kq-it kq-a3 kq-up"><span class="kq-pin"></span><img src="assets/kuriosity-mockup-m1.jpg" alt="Site Kuriosity Club sur ordinateur"><span class="kq-note"><b>Pièce n°3 · L'ambiance</b>Le lieu en plein écran dès l'accueil.</span></div>
-    <div class="kq-it kq-a4 kq-paper2 kq-up"><span class="kq-pin"></span><img src="assets/kuriosity-logo.jpg" alt="Logo Kuriosity Club"><span class="kq-note"><b>Pièce n°4 · Le logo</b>Une horloge romaine et un K pour la curiosité.</span></div>
-    <div class="kq-it kq-a5 kq-up"><span class="kq-pin"></span><div class="kq-chipsw"><i style="background:#3D2C20"></i><i style="background:#624332"></i><i style="background:#C1A264"></i><i style="background:#F5EFE6;outline:1px solid #e6dccb"></i></div><span class="kq-note"><b>Pièce n°5 · Les couleurs</b>Bruns profonds et or patiné : #3D2C20, #624332, #C1A264, #F5EFE6.</span></div>
+    <div class="kq-it kq-a1 kq-up"><img src="assets/kuriosity-arborescence.jpg" alt="Arborescence du site"><span class="kq-note"><b>Pièce n°1 · Arborescence</b>Quatre pages&nbsp;: accueil, mission, réservation, contact.</span></div>
+    <div class="kq-it kq-a2 kq-up"><img src="assets/kuriosity-mockup-m2.jpg" alt="Pages Accueil, Contact et Réservation"><span class="kq-note"><b>Pièce n°2 · Les pages</b>Papier vieilli, bords déchirés et machine à écrire.</span></div>
+    <div class="kq-it kq-a3 kq-up"><img src="assets/kuriosity-mockup-m1.jpg" alt="Site Kuriosity Club sur ordinateur"><span class="kq-note"><b>Pièce n°3 · L'ambiance</b>Le lieu en plein écran dès l'accueil.</span></div>
+    <div class="kq-it kq-a4 kq-paper2 kq-up"><img src="assets/kuriosity-logo.jpg" alt="Logo Kuriosity Club"><span class="kq-note"><b>Pièce n°4 · Le logo</b>Une horloge romaine et un K pour la curiosité.</span></div>
   </div>
 </div></section>
 
@@ -1593,59 +1576,68 @@
   <div class="by-scene">
     <h1>Bayti</h1>
     <img src="assets/bayti-cycle.webp" alt="Page Mon cycle de Bayti">
-    <p class="by-sub">Le cycle, la prière et le journal dans une même application.</p>
-    <dl class="by-meta"><div><dt>Support</dt><dd>Mobile</dd></div><div><dt>Outil</dt><dd>Figma</dd></div><div><dt>Livrables</dt><dd>Charte, maquettes, prototype</dd></div></dl>
+    <p class="by-sub">Une application qui relie le suivi du cycle à la prière et au jeûne.</p>
+    <dl class="by-meta"><div><dt>Projet</dt><dd>Personnel</dd></div><div><dt>Support</dt><dd>Mobile</dd></div><div><dt>Livrables</dt><dd>Maquettes, prototype Figma</dd></div></dl>
   </div>
 </header>
 
 <section class="by-ctx"><div class="by-wrap by-deux">
   <div><small>Le contexte</small><h2>Deux suivis qui ne se parlent pas</h2></div>
-  <div class="by-txt"><p>Les applications de cycle oublient la prière, celles de prière oublient les règles. Pourtant, l'un change l'autre : pendant les règles, la prière s'arrête et les jours de jeûne manqués se rattrapent plus tard.</p><p>Bayti réunit les deux, avec un journal, dans un espace intime et simple à suivre.</p></div>
-</div></section>
+  <div class="by-txt"><p>L'idée vient d'un constat personnel. Les applications de suivi du cycle ignorent la pratique religieuse, et celles qui accompagnent la prière ne tiennent pas compte du cycle. Pourtant l'un change l'autre&nbsp;: pendant les règles, la prière s'arrête et les jours de jeûne manqués se rattrapent plus tard.</p><p>J'ai comparé Flo et Clue pour le cycle, et Taahirah pour l'accompagnement spirituel, afin de repérer ce qui manquait à chacune.</p><p>J'ai conçu et développé une première version, Noor. Bayti, «&nbsp;ma maison&nbsp;» en arabe, en est la refonte&nbsp;: un nouveau nom, moins de pages et une interface entièrement redessinée.</p></div>
+</div>
+<div class="by-wrap"><p class="by-q">Comment concevoir une application de santé féminine qui tient compte du corps et de la pratique spirituelle, et qui s'adapte à la situation du moment&nbsp;?</p></div></section>
 
-<section class="by-quatre"><div class="by-wrap">
-  <div class="by-tete"><h2>Un accueil pour chaque moment du cycle</h2><p>Les phases portent des mots simples plutôt que des noms médicaux. À chacune sa couleur, sa fleur et sa calligraphie : on sait où l'on en est avant même de lire.</p></div>
-  <div class="by-rang">
-    <figure class="by-up"><img class="by-iph" src="assets/bayti-repos.webp" alt="Accueil Repos" loading="lazy"><figcaption><h3>Repos</h3><b>Pendant les règles</b><p>Les prières sont en pause. L'accueil rappelle combien de jours il reste.</p></figcaption></figure>
-    <figure class="by-up"><img class="by-iph" src="assets/bayti-souffle.webp" alt="Accueil Souffle" loading="lazy"><figcaption><h3>Souffle</h3><b>Après les règles</b><p>L'énergie remonte et les prières reprennent, en douceur.</p></figcaption></figure>
-    <figure class="by-up"><img class="by-iph" src="assets/bayti-lumiere.webp" alt="Accueil Lumière" loading="lazy"><figcaption><h3>Lumière</h3><b>Période fertile</b><p>L'ovulation estimée apparaît sur la semaine.</p></figcaption></figure>
-    <figure class="by-up"><img class="by-iph" src="assets/bayti-douceur.webp" alt="Accueil Douceur" loading="lazy"><figcaption><h3>Douceur</h3><b>Avant les règles</b><p>Le ton ralentit et la date des prochaines règles s'affiche.</p></figcaption></figure>
+<section class="by-trois"><div class="by-wrap"><div class="by-tete"><h2>Le cycle, la prière et le journal</h2><p>Trois suivis réunis dans une même application, avec une barre de navigation qui mène à chacun d'un geste.</p></div></div>
+  <img class="by-trio by-up" src="assets/bayti-mockup-trio.webp" alt="Trois iPhone côte à côte : Mon cycle, Ma prière et Mon journal" loading="lazy">
+  <div class="by-wrap by-col">
+    <div><h3>Le cycle</h3><p>Le calendrier montre les règles, la période fertile et l'ovulation estimée. Les prochaines dates sont écrites en dessous.</p></div>
+    <div><h3>La prière</h3><p>Les horaires suivent la ville de l'utilisatrice. Elle coche ses prières et voit combien de jeûnes il lui reste à rattraper.</p></div>
+    <div><h3>Le journal</h3><p>Une question par jour, et trois mots suffisent pour répondre. Elle retrouve aussi ce qu'elle avait écrit au cycle précédent.</p></div>
   </div>
-</div></section>
+</section>
 
-<section class="by-pr"><div class="by-wrap by-deux">
-  <img class="by-iph by-up" src="assets/bayti-priere-pause.webp" alt="Page prière pendant les règles" loading="lazy">
-  <div class="by-txt"><small>Parcours clé</small><h2>Quand les règles arrivent, la prière s'adapte</h2>
-    <p>Une liste de prières non cochées pourrait culpabiliser. Pendant les règles, elle disparaît : l'écran propose un dhikr et une invocation.</p>
-    <p>Un seul bouton suffit pour reprendre. Les cinq prières reviennent, et les jeûnes à rattraper sont déjà comptés.</p></div>
-</div></section>
-
-<section class="by-choix"><div class="by-wrap">
-  <h2>Des choix pour rester discrète</h2>
-  <div class="by-col">
-    <div><h3>Peu d'éléments</h3><p>Un dégradé, un grand titre et l'essentiel. Aucune carte empilée, pour que l'écran respire.</p></div>
-    <div><h3>Un ton calme</h3><p>L'application tutoie et ne presse jamais. Quand les règles tardent, l'accueil s'appelle « Patience ».</p></div>
-    <div><h3>Un espace privé</h3><p>Un code protège l'ouverture, et le journal n'est jamais partagé avec le partenaire.</p></div>
-  </div>
+<section class="by-pr"><div class="by-wrap"><div class="by-tete"><h2>Une seule date à noter, le reste suit</h2><p>C'est le cœur du projet. Quand elle note ses règles, l'application met à jour la prière et le jeûne sans rien lui demander de plus.</p></div>
+  <ol class="by-suite">
+    <li class="by-up"><img class="by-iph" src="assets/bayti-regles.webp" alt="Page Mes règles : premier jour le 27 décembre" loading="lazy"><div><h3><span>1</span> Elle note ses règles</h3><p>Un premier jour, une fin prévue. Les cycles passés restent visibles.</p></div></li>
+    <li class="by-up"><img class="by-iph" src="assets/bayti-priere-pause.webp" alt="Page Ma prière en pause : rien à cocher, rien à rattraper" loading="lazy"><div><h3><span>2</span> La prière se met en pause</h3><p>La liste à cocher disparaît, pour ne pas culpabiliser. L'écran propose une invocation.</p></div></li>
+    <li class="by-up"><img class="by-iph" src="assets/bayti-jeunes.webp" alt="Page Mes jeûnes : trois à rattraper, un prévu" loading="lazy"><div><h3><span>3</span> Les jeûnes se comptent seuls</h3><p>L'application calcule les jours à rattraper et propose des dates en dehors des règles.</p></div></li>
+  </ol>
 </div></section>
 
 <section class="by-nuit"><div class="by-wrap by-duo">
-  <div><h2>Et une fois par an, le Ramadan</h2><p>L'accueil passe à l'heure de l'iftar. Les jours manqués s'ajoutent aux jeûnes à rattraper.</p></div>
-  <img class="by-iph by-up" src="assets/bayti-ramadan.webp" alt="Accueil pendant le Ramadan" loading="lazy">
+  <div><h2>Pendant le Ramadan</h2><p>L'accueil passe à l'heure de l'iftar et affiche les horaires du jour. Si les règles arrivent, les jours manqués rejoignent les jeûnes à rattraper.</p></div>
+  <div class="by-paire"><img class="by-iph by-up" src="assets/bayti-ramadan.webp" alt="Accueil pendant le Ramadan" loading="lazy"><img class="by-iph by-up" src="assets/bayti-mois.webp" alt="Page Mon mois : les jours jeûnés et les règles prévues" loading="lazy"></div>
 </div></section>
 
-<section class="by-id"><div class="by-wrap">
-  <div class="by-idg">
-    <img src="assets/bayti-fleur.webp" alt="Logo de Bayti" class="by-up" loading="lazy">
-    <div><small>Identité</small><h2>« Ma maison », en arabe</h2><p>Le logo réunit les quatre couleurs du cycle. Les titres sont en Inter Tight, la calligraphie en Aref Ruqaa.</p></div>
+<section class="by-prive"><div class="by-wrap"><div class="by-tete"><h2>Elle choisit ce qu'elle montre</h2><p>Ces sujets sont rarement abordés ouvertement. L'application devait donc rester discrète, et laisser chacune décider de ce qu'elle partage.</p></div>
+  <div class="by-rang">
+    <figure class="by-up"><img class="by-iph" src="assets/bayti-verrou.webp" alt="Écran de verrouillage par code" loading="lazy"><figcaption><h3>Un code à l'ouverture</h3><p>Et aucun détail n'apparaît sur l'écran verrouillé du téléphone.</p></figcaption></figure>
+    <figure class="by-up"><img class="by-iph" src="assets/bayti-adeux.webp" alt="Page À deux : ce que je partage" loading="lazy"><figcaption><h3>Un partage au choix</h3><p>Elle coche ce que son partenaire peut voir. Le journal n'est jamais partagé.</p></figcaption></figure>
+    <figure class="by-up"><img class="by-iph" src="assets/bayti-partenaire.webp" alt="Ce que voit le partenaire : des idées pour aider" loading="lazy"><figcaption><h3>Ce qu'il voit</h3><p>Des idées simples pour l'aider, plutôt que des données.</p></figcaption></figure>
   </div>
-  <div class="by-fondu" role="img" aria-label="Palette : rose, orange, violet, mauve"><span>Repos</span><span>Souffle</span><span>Lumière</span><span>Douceur</span></div>
+</div></section>
+
+<section class="by-reste"><div class="by-wrap"><div class="by-tete"><h2>Au quotidien</h2><p>Les mots sont simples et l'application tutoie. Chaque page garde le même dessin&nbsp;: un grand titre, un dégradé, et seulement l'essentiel.</p></div></div>
+  <div class="by-file" tabindex="0" role="group" aria-label="Autres écrans de Bayti, à faire défiler">
+    <img class="by-iph" src="assets/bayti-bienvenue.webp" alt="Page d'ouverture" loading="lazy">
+    <img class="by-iph" src="assets/bayti-repos.webp" alt="Accueil pendant les règles" loading="lazy">
+    <img class="by-iph" src="assets/bayti-journee.webp" alt="Page Ma journée : humeur, flux, corps, énergie, sommeil" loading="lazy">
+    <img class="by-iph" src="assets/bayti-reperes.webp" alt="Page Mes repères : ce qui revient cycle après cycle" loading="lazy">
+    <img class="by-iph" src="assets/bayti-dhikr.webp" alt="Page du dhikr" loading="lazy">
+    <img class="by-iph" src="assets/bayti-rappels.webp" alt="Page Rappels" loading="lazy">
+    <img class="by-iph" src="assets/bayti-lire.webp" alt="Page À lire" loading="lazy">
+  </div>
+</section>
+
+<section class="by-bilan"><div class="by-wrap by-deux">
+  <h2>Ce que j'en retiens</h2>
+  <div class="by-txt"><p>C'est le projet qui m'a le plus appris à travailler seule, d'un besoin observé autour de moi jusqu'à une application complète.</p><p>La première version comptait trop de fonctionnalités. Pour Bayti, j'ai regroupé les pages et gardé ce qui sert chaque jour.</p></div>
 </div></section>
 
         <div class="by-endw"><div class="max-w-6xl mx-auto px-6 pb-24">
             <button onclick="showProject('rj10')" class="bh-next" data-cs-section>
                 <span class="bh-label">Projet suivant</span>
-                <span class="bh-next-title">RJ10 Rappel <i class="fa-solid fa-arrow-right"></i></span>
+                <span class="bh-next-title">RJ10 Rappels <i class="fa-solid fa-arrow-right"></i></span>
             </button>
         </div></div>
     </div>
@@ -1656,14 +1648,7 @@
                     <button onclick="showPage('home')" class="cs-btn"><i class="fa-solid fa-arrow-left"></i> Retour aux projets</button>
                     <button onclick="showProject('gardeco')" class="cs-btn ppc-btn-y">Projet suivant <i class="fa-solid fa-arrow-right"></i></button>
                 </div>
-                <div class="ppc-hero-grid">
-                    <div>
-                        <span class="ppc-tag">Site associatif · UX/UI et intégration</span>
-                        <h1 class="ppc-serif">Plan<em>Poitrines</em></h1>
-                        <p class="ppc-sub">Le site vitrine d'un collectif de jeunes cinéastes, de l'arborescence au site en ligne.</p>
-                    </div>
-                    <div class="ppc-polaroid ppc-drop"><span class="ppc-tape"></span><img src="assets/planpoitrines-mockup-m1.jpg" alt="Pages du site Plan Poitrines sur ordinateur"><span class="ppc-cap">le site, version ordinateur</span></div>
-                </div>
+                <h1 class="ppc-serif">Plan<em>Poitrines</em></h1>
             </div>
         </header>
 
@@ -1671,9 +1656,10 @@
             <div class="ppc-intro-grid">
                 <div>
                     <div class="ppc-kicker">Le projet</div>
-                    <p class="ppc-txt">Plan Poitrines accompagne de jeunes cinéastes autour de valeurs féministes, queer et inclusives. Pendant mon stage, j'ai conçu puis intégré son site vitrine, alors que l'association changeait de nom et d'identité visuelle.</p>
+                    <p class="ppc-txt">Plan Poitrines (ex-Black Sheep) est un collectif audiovisuel qui accompagne de jeunes cinéastes autour de valeurs féministes, queer et inclusives. L'association produit des films et organise des ateliers, des projections et des résidences d'écriture.</p>
+                    <p class="ppc-txt">Pendant mon stage de huit semaines, j'ai conçu puis intégré son site vitrine. Au même moment, le collectif changeait de nom et d'identité visuelle. J'ai donc commencé par la structure des pages, avant les couleurs.</p>
                 </div>
-                <p class="ppc-q ppc-serif">Comment concevoir le site d'une association dont la charte graphique est encore en construction ?</p>
+                <p class="ppc-q ppc-serif">Comment concevoir le site d'une association dont la charte graphique est encore en construction&nbsp;?</p>
             </div>
             <div class="ppc-meta">
                 <div class="ppc-up" style="background:#3939FF;color:#fff"><small>Rôle</small><span>UX/UI designer et intégratrice</span></div>
@@ -1684,44 +1670,26 @@
         </div></div>
 
         <section class="ppc-s ppc-white" style="padding-top:20px"><div class="ppc-wrap">
-            <div class="ppc-head"><span class="ppc-num">01 · Recherche</span><h2 class="ppc-serif">D'abord sur papier</h2><p>Avant les couleurs, j'ai posé la structure du site et la hiérarchie de chaque page à la main.</p></div>
+            <div class="ppc-head"><span class="ppc-num">01 · Recherche</span><h2 class="ppc-serif">D'abord sur papier</h2><p>Le site s'adresse à trois publics&nbsp;: les membres, les partenaires et les personnes qui découvrent le collectif. J'ai dessiné l'arborescence à la main à partir de ce que chacun vient y chercher, puis je l'ai validée avec les deux co-présidentes.</p></div>
             <div class="ppc-bento">
-                <div class="ppc-card ppc-up"><h3 class="ppc-serif">Arborescence</h3><p>Quatre pages, pour un membre, un partenaire et quelqu'un qui découvre l'association.</p><div class="ppc-im"><img src="assets/planpoitrines-arborescence.jpg" alt="Arborescence dessinée à la main" loading="lazy"></div></div>
-                <div class="ppc-card ppc-card-y ppc-up"><h3 class="ppc-serif">Wireframes</h3><p>Accueil, Productions et Contact, dessinés pour fixer les blocs de chaque page.</p><div class="ppc-im"><img src="assets/planpoitrines-wireframe1.jpg" alt="Wireframes des pages Accueil, Productions et Contact" loading="lazy"></div></div>
+                <div class="ppc-card ppc-up"><h3 class="ppc-serif">Arborescence</h3><p>Quatre pages&nbsp;: Accueil, Productions, Adhésion et Contact. On passe de l'une à l'autre sans repasser par l'accueil.</p><div class="ppc-im"><img src="assets/planpoitrines-arborescence.jpg" alt="Arborescence dessinée à la main" loading="lazy"></div></div>
+                <div class="ppc-card ppc-card-y ppc-up"><h3 class="ppc-serif">Wireframes</h3><p>Les blocs de chaque page et leur ordre, avant toute mise en forme. Ces dessins ont servi de base à la maquette Figma.</p><div class="ppc-im"><img src="assets/planpoitrines-wireframe1.jpg" alt="Wireframes des pages Accueil, Productions et Contact" loading="lazy"></div></div>
             </div>
         </div></section>
 
         <section class="ppc-s ppc-dark"><div class="ppc-wrap">
-            <div class="ppc-head"><span class="ppc-num">02 · Design</span><h2 class="ppc-serif">Les pages</h2><p>Un violet affirmé, des roses et des touches de jaune et d'orange, à l'image d'un collectif engagé et joyeux.</p></div>
+            <div class="ppc-head"><span class="ppc-num">02 · Design</span><h2 class="ppc-serif">Les pages</h2><p>L'accueil présente le collectif, puis le bilan de l'année en étiquettes colorées. La page Adhésion explique pourquoi rejoindre l'équipe et ce que fait chaque pôle. La page Contact tient en un formulaire de quatre champs.</p></div>
             <p class="ppc-hint">Survole une page pour la faire défiler.</p>
             <div class="ppc-frames">
-                <figure class="ppc-frame ppc-up"><div class="ppc-bar"><i></i><i></i><i></i></div><div class="ppc-view"><img src="assets/planpoitrines-page-accueil.jpg" alt="Page d'accueil" loading="lazy"></div><figcaption class="ppc-serif">Accueil <small>01</small></figcaption></figure>
-                <figure class="ppc-frame ppc-up"><div class="ppc-bar"><i></i><i></i><i></i></div><div class="ppc-view"><img src="assets/planpoitrines-page-adhesion.jpg" alt="Page Adhésion" loading="lazy"></div><figcaption class="ppc-serif">Adhésion <small>02</small></figcaption></figure>
-                <figure class="ppc-frame ppc-up"><div class="ppc-bar"><i></i><i></i><i></i></div><div class="ppc-view"><img src="assets/planpoitrines-page-contact.jpg" alt="Page Contact" loading="lazy"></div><figcaption class="ppc-serif">Contact <small>03</small></figcaption></figure>
+                <figure class="ppc-frame ppc-up"><div class="ppc-bar"><i></i><i></i><i></i></div><div class="ppc-view"><img src="assets/planpoitrines-page-accueil.jpg" alt="Page d'accueil" loading="lazy"></div><figcaption class="ppc-serif">Accueil</figcaption></figure>
+                <figure class="ppc-frame ppc-up"><div class="ppc-bar"><i></i><i></i><i></i></div><div class="ppc-view"><img src="assets/planpoitrines-page-adhesion.jpg" alt="Page Adhésion" loading="lazy"></div><figcaption class="ppc-serif">Adhésion</figcaption></figure>
+                <figure class="ppc-frame ppc-up"><div class="ppc-bar"><i></i><i></i><i></i></div><div class="ppc-view"><img src="assets/planpoitrines-page-contact.jpg" alt="Page Contact" loading="lazy"></div><figcaption class="ppc-serif">Contact</figcaption></figure>
             </div>
-        </div></section>
-
-        <section class="ppc-s ppc-yellow"><div class="ppc-wrap ppc-split">
-            <div class="ppc-head"><span class="ppc-num">03 · Zoom</span><h2 class="ppc-serif">Une page d'accueil vivante</h2><p>Le bilan de l'année sous forme d'étiquettes colorées, dans l'esprit des rétrospectives annuelles des applications.</p></div>
-            <div class="ppc-wrapped ppc-up"><img src="assets/planpoitrines-wrapped.jpg" alt="Bloc Wrapped 2024 de la page d'accueil" loading="lazy"></div>
         </div></section>
 
         <section class="ppc-s ppc-rose"><div class="ppc-wrap ppc-split">
-            <div class="ppc-head"><span class="ppc-num">04 · Intégration</span><h2 class="ppc-serif">Le site, une fois codé</h2><p>Après la maquette, j'ai codé le site moi-même en HTML et CSS.</p>
-                <ul class="ppc-check"><li>Fidèle à la maquette Figma</li><li>Adapté au mobile</li><li>En ligne pour l'association</li></ul></div>
+            <div class="ppc-head"><span class="ppc-num">03 · Intégration</span><h2 class="ppc-serif">Le site, une fois codé</h2><p>Une fois la maquette validée, j'ai intégré le site en HTML et CSS, pour ordinateur et pour téléphone.</p><p>Une mise en ligne provisoire a permis à l'équipe de le parcourir et de me faire ses retours.</p></div>
             <div class="ppc-video ppc-up"><div class="ppc-bar"><i style="background:#FD5806"></i><i style="background:#f5d33f"></i><i style="background:#d9c2ea"></i></div><video src="assets/planpoitrines-site.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
-        </div></section>
-
-        <section class="ppc-s ppc-white"><div class="ppc-wrap">
-            <div class="ppc-head"><span class="ppc-num">05 · Identité</span><h2 class="ppc-serif">Couleurs</h2><p>Une palette vive, choisie avec l'équipe pendant la refonte de l'identité.</p></div>
-            <div class="ppc-pal ppc-up">
-                <div style="background:#6E3FAB;color:#fff"><span>Violet</span><code>#6E3FAB</code></div>
-                <div style="background:#FFDDF6"><span>Rose clair</span><code>#FFDDF6</code></div>
-                <div style="background:#FCB7EE"><span>Rose</span><code>#FCB7EE</code></div>
-                <div style="background:#FFFEA1"><span>Jaune</span><code>#FFFEA1</code></div>
-                <div style="background:#3939FF;color:#fff"><span>Bleu</span><code>#3939FF</code></div>
-                <div style="background:#FD5806;color:#fff"><span>Orange</span><code>#FD5806</code></div>
-            </div>
         </div></section>
 
         <div class="ppc-end"><div class="max-w-6xl mx-auto px-6 pb-24">
@@ -1756,7 +1724,7 @@
 <div class="gde-intro"><div class="gde-wrap gde-grid">
   <div class="gde-box gde-up"><small>Le constat</small><h3>Des jardins partagés, mais introuvables</h3><p>Il en existe près de chez soi, mais ils sont difficiles à trouver et à réserver.</p></div>
   <div class="gde-box gde-up"><small>La réponse</small><h3>Toute l'offre au même endroit</h3><p>Gard'Éco réunit les jardins pour les jardiniers novices comme confirmés.</p></div>
-  <div class="gde-box gde-dark gde-up"><small>Le défi</small><h3>Réserver une parcelle en quelques étapes</h3><p>Trois profils à servir : visiteur, membre et admin.</p></div>
+  <div class="gde-box gde-dark gde-up"><small>Le défi</small><h3>Réserver une parcelle en quelques étapes</h3><p>Trois profils à servir&nbsp;: visiteur, membre et admin.</p></div>
 </div></div>
 
 <section class="gde-s gde-mint"><div class="gde-wrap">
@@ -1782,20 +1750,6 @@
   </div>
 </div></section>
 
-<section class="gde-s"><div class="gde-wrap">
-  <div class="gde-h"><small>Identité visuelle</small><h2>Des verts tirés du jardin</h2><p>Un fond menthe clair et des photos de jardiniers.</p></div>
-  <div class="gde-ident">
-    <div class="gde-sw">
-      <div class="gde-up" style="background:#03543F;color:#fff;border:0"><span>Forêt</span>#03543F</div>
-      <div class="gde-up" style="background:#5ED368;border:0"><span>Vif</span>#5ED368</div>
-      <div class="gde-up" style="background:#59CD90;border:0"><span>Menthe</span>#59CD90</div>
-      <div class="gde-up" style="background:#F2FFF7"><span>Fond</span>#F2FFF7</div>
-      <div class="gde-up" style="background:#202020;color:#fff;border:0"><span>Texte</span>#202020</div>
-    </div>
-    <div class="gde-logo gde-up"><svg viewBox="0 0 60 60"><path d="M8 6l44 24-44 24 10-24z" fill="#5ED368"/><path d="M8 6l10 24-10 24z" fill="#03543F"/></svg><b>Gard'Éco</b></div>
-  </div>
-</div></section>
-
         <div class="max-w-6xl mx-auto px-6 pb-24">
             <button onclick="showProject('acm-ui')" class="bh-next" data-cs-section>
                 <span class="bh-label">Projet suivant</span>
@@ -1809,45 +1763,59 @@
   <h1>Asso ACM</h1></div>
   <div class="ac-photo"><img src="assets/acm-ui-equipe.webp" alt="Deux bénévoles portent des couvertures et des cartons">
     <div class="ac-bande"><p>Plateforme communautaire de gestion associative pour des actions de solidarité et d'intégration culturelle</p>
-    <dl><div><dt>Rôle</dt><dd>UX/UI design</dd></div><div><dt>Support</dt><dd>Web et mobile</dd></div><div><dt>Outil</dt><dd>Figma</dd></div><div><dt>Livrables</dt><dd>Charte, maquettes, prototype</dd></div></dl></div>
+    <dl><div><dt>Rôle</dt><dd>UX/UI design</dd></div><div><dt>Support</dt><dd>Web et mobile</dd></div><div><dt>Outil</dt><dd>Figma</dd></div><div><dt>Livrables</dt><dd>Wireframes, maquettes, prototype</dd></div></dl></div>
   </div>
 </header>
 
-<section class="ac-ctx"><div class="ac-wrap ac-deux">
-  <h2>Des tableurs et des messageries</h2>
-  <div class="ac-txt"><p>J'ai fait mon stage de neuf semaines à l'association ACM, à Épinay-sur-Seine. Les membres, les maraudes et les événements culturels y étaient suivis dans plusieurs outils séparés. Il était difficile de coordonner les bénévoles et de garder une trace des actions menées.</p><p>J'ai étudié le fonctionnement de l'association, puis construit la base de données et les accès de la plateforme. J'ai ensuite repris le projet pour créer son identité et son interface.</p></div>
+<section class="ac-ctx"><div class="ac-wrap ac-deux ac-haut">
+  <h2>Une association, plusieurs outils</h2>
+  <div class="ac-txt"><p>L'association ACM, à Épinay-sur-Seine, agit pour la solidarité interculturelle et l'accompagnement social. Elle organise des maraudes, des événements culturels et du parrainage entre de nouveaux arrivants et des référents déjà installés.</p><p>Les membres, les tournées et les inscriptions étaient suivis dans des tableurs, des messageries et des échanges informels. Il était difficile de coordonner les bénévoles, de garder une trace des actions et d'en montrer l'impact, par exemple pour une demande de subvention.</p><p>Pendant mon stage de neuf semaines, j'ai étudié le fonctionnement de l'association et construit la base de données et les trois niveaux d'accès de la plateforme. J'ai ensuite dessiné toute son interface, sur ordinateur et sur téléphone.</p></div>
 </div>
-<div class="ac-wrap"><p class="ac-q">Comment tout centraliser, en respectant la confidentialité des informations recueillies sur le terrain ?</p></div></section>
+<div class="ac-wrap"><p class="ac-q">Comment centraliser la gestion des membres, des maraudes et des événements, en respectant la confidentialité des informations recueillies sur le terrain&nbsp;?</p></div></section>
 
 <section class="ac-trois">
-  <div><h3>Bénévole</h3><p>Il s'inscrit aux maraudes, remplit les fiches de suivi et accompagne un nouvel arrivant.</p></div>
-  <div><h3>Bénéficiaire</h3><p>Il s'inscrit aux cours et aux sorties culturelles, consulte les guides et écrit à sa marraine.</p></div>
-  <div><h3>Bureau</h3><p>Il organise les maraudes et gère les membres de l'association.</p></div>
+  <div><h3>Bénévole</h3><p>Il voit sa prochaine maraude, s'inscrit à une tournée, remplit les fiches de suivi et accompagne un filleul.</p></div>
+  <div><h3>Bénéficiaire</h3><p>Il s'inscrit aux cours et aux sorties, consulte les guides pratiques et écrit à sa marraine ou à son parrain.</p></div>
+  <div><h3>Bureau</h3><p>Il crée les maraudes, voit où il manque des bénévoles et gère les comptes des membres.</p></div>
 </section>
 
-<section class="ac-lis"><div class="ac-wrap">
-  <h2>Lisible à tout âge</h2>
-  <ul class="ac-regles">
-    <li><strong>Des mots, pas des icônes seules</strong>Le menu est écrit en toutes lettres et garde le même ordre partout.</li>
-    <li><strong>Une action par bloc</strong>Un titre, une photo, un bouton. L'orange sur fond foncé montre quoi faire.</li>
-    <li><strong>Toujours une autre voie</strong>Le texte s'agrandit d'un clic, et le numéro de l'association reste affiché.</li>
-  </ul>
-  <img class="ac-ecran" src="assets/acm-ui-ordinateur.webp" alt="Accueil bénévole sur ordinateur : trois choix, puis la prochaine maraude" loading="lazy">
+<section class="ac-terrain"><div class="ac-wrap ac-deux">
+  <div><h2>Partir du terrain</h2><div class="ac-txt"><p>Avant de dessiner, j'ai cherché à comprendre qui allait utiliser la plateforme, comment se déroule une maraude et quelles informations devaient rester protégées.</p><p>Trois profils en sont sortis. J'ai esquissé un espace pour chacun, puis les pages qu'ils partagent&nbsp;: missions, annonces, guides et notifications.</p></div></div>
+  <img class="ac-croquis ac-up" src="assets/acm-croquis.webp" alt="Wireframes dessinés à la main : connexion, espaces bénévole, bénéficiaire et bureau, missions, annonces, ressources, notifications" loading="lazy">
 </div></section>
 
-<section class="ac-soir"><div class="ac-wrap ac-deux">
-  <div><h2>Un soir de maraude</h2>
-    <ol class="ac-pas"><li><strong>Dehors, debout, à une main</strong>L'écran du soir n'a que deux boutons, posés en bas, près du pouce.</li><li><strong>Une rencontre en deux étapes</strong>On touche des réponses au lieu d'écrire.</li><li><strong>Des fiches anonymisées</strong>Un prénom ou un surnom suffit, jamais de nom de famille. Seuls l'équipe et le bureau peuvent les lire.</li></ol></div>
-  <div class="ac-tels"><div class="ac-tel ac-up"><img src="assets/acm-ui-soir.webp" alt="Écran Maraude de ce soir" loading="lazy"></div><div class="ac-tel ac-up"><img src="assets/acm-ui-fiche.webp" alt="Écran Nouvelle rencontre, étape 1 sur 2" loading="lazy"></div></div>
+<section class="ac-lis"><div class="ac-wrap">
+  <h2>Un accueil qui dit quoi faire</h2>
+  <ul class="ac-regles">
+    <li><strong>Trois choix pour commencer</strong>Marie se connecte et voit tout de suite sa maraude, son message et les prochaines sorties.</li>
+    <li><strong>Lisible à tout âge</strong>Le menu est écrit en toutes lettres, et le texte s'agrandit d'un clic.</li>
+    <li><strong>Quelqu'un à appeler</strong>Le numéro de l'association reste affiché en haut de chaque page.</li>
+  </ul></div>
+  <img class="ac-mac ac-up" src="assets/acm-mockup-mac.webp" alt="L'accueil bénévole d'Asso ACM sur un MacBook : Bonjour Marie, trois choix, puis la prochaine maraude" loading="lazy">
+</section>
+
+<section class="ac-soir"><div class="ac-wrap ac-deux ac-haut">
+  <h2>Pendant la maraude</h2>
+  <div class="ac-txt"><p>Le soir, le bénévole est dehors, debout, et n'a souvent qu'une main libre. Les boutons sont en bas de l'écran, près du pouce, et il touche des réponses au lieu de les écrire.</p><p>Les fiches sont anonymisées&nbsp;: un prénom ou un surnom suffit, jamais de nom de famille. Seuls l'équipe et le bureau peuvent les lire.</p></div></div>
+  <img class="ac-large ac-up" src="assets/acm-mockup-maraude.webp" alt="Trois iPhone : Maraude de ce soir, Nouvelle rencontre et Les rencontres" loading="lazy">
+</section>
+
+<section class="ac-parrain"><div class="ac-wrap ac-deux">
+  <img class="ac-up" src="assets/acm-mockup-parrainage.webp" alt="Deux iPhone face à face : la même conversation vue par Jean et par Marie" loading="lazy">
+  <div><h2>Le parrainage</h2><div class="ac-txt"><p>Jean vient d'arriver, Marie l'accompagne. Ils s'écrivent dans une messagerie intégrée à la plateforme, que chacun retrouve dans son espace.</p><p>Au-dessus de la conversation, ils retrouvent les mêmes objectifs&nbsp;: les papiers, la langue et l'emploi.</p></div></div>
+</div></section>
+
+<section class="ac-bureau"><div class="ac-wrap ac-deux">
+  <div><h2>Le bureau</h2><div class="ac-txt"><p>L'accueil du bureau s'ouvre sur les maraudes à compléter, avec le nombre de bénévoles manquants.</p><p>De là, il crée une maraude avec un seul formulaire, ou retrouve un membre pour gérer son compte.</p></div></div>
+  <img class="ac-up" src="assets/acm-mockup-bureau.webp" alt="L'accueil du bureau sur un MacBook : L'association en janvier, il manque des bénévoles" loading="lazy">
 </div></section>
 
 <div class="ac-plein"><img src="assets/acm-ui-maraude.webp" alt="Des bénévoles distribuent des boissons et des repas" loading="lazy"></div>
 
-<section class="ac-id"><div class="ac-wrap">
-  <p class="ac-spec">Une voix qui porte</p>
-  <div class="ac-deux"><p class="ac-txt">Big Shoulders pour les titres : une lettre haute et serrée, comme sur une affiche. Hanken Grotesk pour tout le reste, parce qu'elle se lit bien en petit.</p><p class="ac-txt">Le vert porte le site et l'orange appelle à l'action. Le marron revient dès qu'il s'agit de parrainage.</p></div></div>
-  <div class="ac-pal"><div style="background:#0F4D3A;color:#fff"><strong>Vert</strong><span>#0F4D3A</span></div><div style="background:#F3E9D9"><strong>Sable</strong><span>#F3E9D9</span></div><div style="background:#F58A42"><strong>Orange</strong><span>#F58A42</span></div><div style="background:#5E3823;color:#fff"><strong>Marron</strong><span>#5E3823</span></div><div style="background:#C9DFC0"><strong>Vert pâle</strong><span>#C9DFC0</span></div></div>
-</section>
+<section class="ac-bilan"><div class="ac-wrap ac-deux ac-haut">
+  <h2>Ce que j'en retiens</h2>
+  <div class="ac-txt"><p>Ce projet m'a appris à comprendre un fonctionnement réel avant de penser aux écrans. Avec le recul, je définirais encore plus tôt qui a accès à quoi, car c'est ce qui organise toute l'interface.</p><p>Il reste à la faire essayer aux bénévoles et au bureau, pour vérifier qu'elle tient face aux situations du terrain.</p></div>
+</div></section>
 
         <div class="ac-endw"><div class="max-w-6xl mx-auto px-6 pb-24">
             <button onclick="showProject('kuriosity')" class="bh-next" data-cs-section>
@@ -2194,9 +2162,9 @@
                 var b = document.getElementById('kq-board'), sv = document.getElementById('kq-strings');
                 if (!b || getComputedStyle(sv).display === 'none' || !b.offsetParent) return;
                 var r = b.getBoundingClientRect();
-                var p = [].map.call(b.querySelectorAll('.kq-pin'), function (x) { var q = x.getBoundingClientRect(); return [q.left - r.left + q.width / 2, q.top - r.top + q.height / 2]; });
+                var p = [].map.call(b.querySelectorAll('.kq-it'), function (x) { var q = x.getBoundingClientRect(); return [q.left - r.left + q.width / 2, q.top - r.top + q.height / 2]; });
                 sv.setAttribute('viewBox', '0 0 ' + r.width + ' ' + r.height);
-                sv.innerHTML = [[0,1],[0,2],[1,3],[2,3],[3,4]].map(function (a) { return '<line x1="' + p[a[0]][0] + '" y1="' + p[a[0]][1] + '" x2="' + p[a[1]][0] + '" y2="' + p[a[1]][1] + '"/>'; }).join('');
+                sv.innerHTML = [[0,1],[0,2],[1,3],[2,3]].map(function (a) { return '<line x1="' + p[a[0]][0] + '" y1="' + p[a[0]][1] + '" x2="' + p[a[1]][0] + '" y2="' + p[a[1]][1] + '"/>'; }).join('');
             }
             if ('IntersectionObserver' in window) {
                 new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) type(); }); }).observe(tt);
