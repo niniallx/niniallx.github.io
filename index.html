@@ -265,6 +265,10 @@
         .savoir { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.75rem 1.5rem; margin-top: 5rem; }
         .savoir h3 { font-family: 'Outfit', sans-serif; font-weight: 900; font-size: clamp(1.35rem, 2.4vw, 2rem); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1rem; }
         .savoir li { color: #404040; line-height: 1.45; margin-bottom: 0.55rem; }
+        .savoir .logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.75rem; padding-top: 0.25rem; }
+        .savoir .logos li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; margin: 0; font-size: 0.8125rem; line-height: 1.3; white-space: nowrap; }
+        .savoir .logos i, .savoir .logos svg { display: block; height: 2.25rem; width: auto; font-size: 2.25rem; line-height: 1; }
+        @media (min-width: 640px) { .savoir .logos { grid-template-columns: repeat(3, 4.25rem); } }
         @media (min-width: 1024px) { .savoir { grid-template-columns: repeat(4, auto); justify-content: space-between; } }
 
         /* Expérience */
@@ -1029,14 +1033,12 @@
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Disponible pour un premier poste UX/UI
                 </div>
 
-                <p class="font-heading text-sm font-extrabold uppercase tracking-[0.2em] text-neutral-400 mb-4">Nimotalah Alli — UX/UI Designer</p>
-
                 <h1 class="text-5xl md:text-7xl font-black tracking-tight leading-[1.05] mb-8">
-                    Je conçois des <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-600 via-pink-500 to-rose-400">parcours</span> et des <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-600 via-pink-500 to-rose-400">interfaces</span> web, de l'arborescence au prototype.
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-600 via-pink-500 to-rose-400">Nimotalah ALLI,</span> UX/UI designer.
                 </h1>
 
                 <p class="text-lg md:text-xl text-neutral-500 font-light max-w-2xl leading-relaxed mb-10">
-                    Je structure l'information, je dessine les écrans dans Figma, et je sais les intégrer&nbsp;: mes maquettes tiennent compte des contraintes techniques.
+                    Je structure l'information, je dessine les écrans dans Figma et je sais les intégrer.
                 </p>
 
                 <div class="flex flex-col sm:flex-row gap-4">
@@ -1271,11 +1273,22 @@
                 </div>
                 <div>
                     <h3 style="color: #b45309">Outils</h3>
-                    <ul><li>Figma</li><li>FigJam</li><li>Notion</li></ul>
+                    <ul class="logos">
+                        <li><svg viewBox="0 0 38 57" aria-hidden="true"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>Figma</li>
+                        <li><i class="fa-solid fa-note-sticky" style="color: #8b5cf6" aria-hidden="true"></i>FigJam</li>
+                        <li><svg viewBox="0 0 24 24" fill="#171717" aria-hidden="true"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></svg>Notion</li>
+                    </ul>
                 </div>
                 <div>
                     <h3 style="color: #1d4ed8">Développement</h3>
-                    <ul><li>HTML / CSS</li><li>Tailwind CSS</li><li>Vue.js 3</li><li>Symfony</li><li>WordPress</li></ul>
+                    <ul class="logos">
+                        <li><i class="fa-brands fa-html5" style="color: #e34f26" aria-hidden="true"></i>HTML</li>
+                        <li><i class="fa-brands fa-css3-alt" style="color: #1572b6" aria-hidden="true"></i>CSS</li>
+                        <li><svg viewBox="0 0 24 24" fill="#06b6d4" aria-hidden="true"><path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zM6.001 12c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z"/></svg>Tailwind</li>
+                        <li><i class="fa-brands fa-vuejs" style="color: #42b883" aria-hidden="true"></i>Vue.js 3</li>
+                        <li><i class="fa-brands fa-symfony" style="color: #171717" aria-hidden="true"></i>Symfony</li>
+                        <li><i class="fa-brands fa-wordpress" style="color: #21759b" aria-hidden="true"></i>WordPress</li>
+                    </ul>
                 </div>
             </div>
         </section>
