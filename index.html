@@ -431,7 +431,7 @@
         .ppc .ppc-serif { font-family: 'Fraunces', serif; font-variation-settings: "SOFT" 100, "WONK" 1; }
         .ppc-wrap { display: block; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
         .ppc-hero { background: var(--pv); color: var(--pcr); padding: 40px 0 110px; position: relative; overflow: hidden; }
-        .ppc-nav { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; margin-bottom: 70px; position: relative; z-index: 2; }
+        .ppc-nav { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; margin-bottom: 52px; position: relative; z-index: 2; }
         .ppc .ppc-btn-y { background: var(--pj); border-color: var(--pj); color: var(--pvd); }
         .ppc-hero-grid { display: grid; gap: 56px; align-items: center; position: relative; }
         @media (min-width: 960px) { .ppc-hero-grid { grid-template-columns: 1fr 1.1fr; } }
@@ -452,11 +452,16 @@
         .ppc-dark { background: var(--pv); color: var(--pcr); }
         .ppc-yellow { background: var(--pj); }
         .ppc-rose { background: var(--prc); }
-        .ppc-intro { background: #fff; padding: 100px 0 80px; }
-        .ppc-intro-grid { display: grid; gap: 40px; }
+        .ppc-intro { background: #fff; padding: 0 0 90px; display: flow-root; }
+        .ppc-intro-grid { display: grid; gap: 40px; margin-top: 72px; }
         @media (min-width: 960px) { .ppc-intro-grid { grid-template-columns: 1fr 1fr; align-items: end; } }
         .ppc .ppc-q { font-size: clamp(24px, 2.6vw, 32px) !important; line-height: 1.25; font-style: italic; color: var(--pvd); }
-        .ppc-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 40px; }
+        .ppc-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: -56px; position: relative; z-index: 1; }
+        .ppc-publics { display: grid; gap: 20px; }
+        @media (min-width: 900px) { .ppc-publics { grid-template-columns: repeat(3, 1fr); } }
+        .ppc-publics .ppc-card { background: #fff; }
+        .ppc .ppc-publics .ppc-card p { font-size: 16px !important; }
+        .ppc-publics .ppc-va { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--pr); font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; font-size: 18px; color: var(--pv); }
         @media (min-width: 900px) { .ppc-meta { grid-template-columns: repeat(4, 1fr); } }
         .ppc-meta div { border-radius: 18px; padding: 20px 22px; }
         .ppc-meta small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .75; margin-bottom: 8px; }
@@ -681,7 +686,7 @@
         #page-kuriosity .kq-slam.in{opacity:.9;scale:1}
         @media(max-width:700px){#page-kuriosity .kq-paper{padding:28px 22px}#page-kuriosity .kq-chips{grid-template-columns:repeat(2,1fr)}#page-kuriosity .kq-s{padding:80px 0}#page-kuriosity .kq-form div{grid-template-columns:90px 1fr}}
         #page-kuriosity /* dossier ouvert */
-.kq-open{padding:100px 0 110px}
+.kq-open{padding:72px 0 84px}
         #page-kuriosity .kq-spread{display:grid;background:var(--kraft);border-radius:10px;box-shadow:0 50px 90px -50px rgba(61,44,32,.8);position:relative;padding:18px}
         @media(min-width:960px){#page-kuriosity .kq-spread{grid-template-columns:1fr 1fr}#page-kuriosity .kq-spread::after{content:"";position:absolute;top:18px;bottom:18px;left:50%;width:2px;background:linear-gradient(#cdb895,#a88d66,#cdb895);box-shadow:0 0 18px rgba(80,50,20,.35)}}
         #page-kuriosity .kq-pg{background:#fbf7f0;padding:48px 44px;position:relative}
@@ -708,6 +713,19 @@
         @media(min-width:960px){#page-kuriosity .kq-board{height:960px}#page-kuriosity .kq-it{position:absolute;z-index:2;transition:transform .35s}#page-kuriosity .kq-it:hover{transform:rotate(0) scale(1.03)!important;z-index:5}#page-kuriosity .kq-it .kq-note{position:static;display:block;max-width:none;margin-top:10px;padding:4px 4px 2px;background:none;box-shadow:none}#page-kuriosity .kq-it.kq-paper2 .kq-note{margin-top:0}#page-kuriosity .kq-a1{left:0;top:40px;width:28%;transform:rotate(-3deg)}#page-kuriosity .kq-a2{left:34%;top:0;width:64%;transform:rotate(1.5deg)}#page-kuriosity .kq-a3{left:2%;top:540px;width:44%;transform:rotate(2deg)}#page-kuriosity .kq-a4{left:58%;top:600px;width:28%;transform:rotate(2deg)}#page-kuriosity .kq-a5{left:79%;top:620px;transform:rotate(3deg)}#page-kuriosity .kq-a5 .kq-note{left:-30px;bottom:auto;top:calc(100% + 6px);width:220px}}
         @media(max-width:700px){#page-kuriosity .kq-hero-edge{height:34px}}
         @media(max-width:959px){#page-kuriosity .kq-board{display:grid;gap:56px}#page-kuriosity .kq-it .kq-note{position:static;margin-top:10px;max-width:none}#page-kuriosity .kq-strings{display:none}#page-kuriosity .kq-a5{justify-self:start}}
+        #page-kuriosity .kq-roles{padding:90px 0;background:var(--kraft);color:var(--brun)}
+        #page-kuriosity .kq-tete{display:grid;gap:16px 60px;margin-bottom:44px}
+        #page-kuriosity :is(.kq-roles,.kq-reponse) h2{font-family:'Special Elite';font-weight:400;font-size:clamp(34px,4.4vw,54px);line-height:1.05;text-wrap:balance}
+        #page-kuriosity .kq-tete p{font-size:17px;line-height:1.6;max-width:520px}
+        #page-kuriosity .kq-fiches{display:grid;gap:18px}
+        #page-kuriosity .kq-fiche{background:#fbf7f0;padding:12px 12px 26px;box-shadow:0 30px 50px -35px rgba(61,44,32,.7)}
+        #page-kuriosity .kq-fiche h3{font-family:'Special Elite';font-weight:400;font-size:26px;line-height:1.15;padding:20px 0 12px;margin:0 10px 14px;border-bottom:1px dashed #c9b593}
+        #page-kuriosity .kq-fiche p{font-family:'Courier Prime';font-size:16px;line-height:1.55;padding:0 10px} #page-kuriosity .kq-fiche img{display:block;width:100%;aspect-ratio:7/5;object-fit:cover;object-position:50% 0}
+        #page-kuriosity .kq-reponse{padding:90px 0;background:var(--brun);color:var(--creme)}
+        #page-kuriosity .kq-reponse h2{margin-bottom:22px} #page-kuriosity .kq-resa{display:grid;gap:40px 64px;align-items:center} #page-kuriosity .kq-resa p{font-size:17px;line-height:1.6;color:#e6d8c3;max-width:460px} #page-kuriosity .kq-resa img{display:block;width:100%} #page-kuriosity .kq-infos{padding:100px 0;background:var(--creme);color:var(--brun)} #page-kuriosity .kq-igrid{display:grid;gap:40px 64px;align-items:center} #page-kuriosity .kq-infos h2{font-family:'Special Elite';font-weight:400;font-size:clamp(34px,4.4vw,54px);line-height:1.05;margin-bottom:22px;text-wrap:balance} #page-kuriosity .kq-infos p{font-size:17px;line-height:1.6;color:#6b5440;max-width:460px} #page-kuriosity .kq-hor{display:block;width:100%;border:12px solid #fff;box-shadow:0 40px 80px -40px rgba(61,44,32,.8)}
+        @media(min-width:640px){#page-kuriosity .kq-fiches{grid-template-columns:1fr 1fr}}
+        @media(min-width:800px){#page-kuriosity .kq-tete{grid-template-columns:1fr 1fr;align-items:end}} @media(min-width:960px){#page-kuriosity .kq-resa{grid-template-columns:.75fr 1.25fr}#page-kuriosity .kq-igrid{grid-template-columns:1.25fr .75fr}}
+        @media(min-width:1000px){#page-kuriosity .kq-fiches{grid-template-columns:repeat(4,1fr)}}
         #page-kuriosity /* loupe */
 .kq-loupe-s{padding:110px 0;background:var(--creme)}
         #page-kuriosity .kq-lgrid{display:grid;gap:44px;align-items:center}
@@ -815,7 +833,7 @@
         #page-bayti .by-btn { display:inline-flex; align-items:center; gap:8px; padding:9px 18px; min-height:42px; border:0; border-radius:99px; background:#fff; color:#111; font-family:'Outfit'; font-weight:800; font-size:13px; cursor:pointer; }
         #page-bayti .by-btn.by-n { background:var(--prune); color:#fff; }
         #page-bayti .by-scene { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:clamp(36px,5vw,64px) 56px; max-width:1180px; margin:0 auto; padding:clamp(36px,5vw,60px) 24px clamp(56px,7vw,96px); }
-        #page-bayti h1 { flex:0 0 100%; margin-left:-.03em; font-weight:700; font-size:min(44vw,460px); line-height:.9; letter-spacing:-.065em; color:#fff; }
+        #page-bayti h1 { flex:0 0 100%; margin-left:-.03em; font-weight:700; font-size:min(41vw,460px); line-height:.9; letter-spacing:-.025em; color:#fff; }
         #page-bayti .by-sub { max-width:380px; font-size:20px !important; line-height:1.4; font-weight:500; color:var(--prune); }
         #page-bayti .by-meta { display:flex; flex-wrap:wrap; gap:16px 36px; }
         #page-bayti .by-meta dt { font-size:14px; color:#6B2B4C; }
@@ -1552,8 +1570,18 @@
     <svg class="kq-strings" id="kq-strings"></svg>
     <div class="kq-it kq-a1 kq-up"><img src="assets/kuriosity-arborescence.jpg" alt="Arborescence du site"><span class="kq-note"><b>Pièce n°1 · Arborescence</b>Quatre pages&nbsp;: accueil, mission, réservation, contact.</span></div>
     <div class="kq-it kq-a2 kq-up"><img src="assets/kuriosity-mockup-m2.jpg" alt="Pages Accueil, Contact et Réservation"><span class="kq-note"><b>Pièce n°2 · Les pages</b>Papier vieilli, bords déchirés et machine à écrire.</span></div>
-    <div class="kq-it kq-a3 kq-up"><img src="assets/kuriosity-mockup-m1.jpg" alt="Site Kuriosity Club sur ordinateur"><span class="kq-note"><b>Pièce n°3 · L'ambiance</b>Le lieu en plein écran dès l'accueil.</span></div>
+    <div class="kq-it kq-a3 kq-up"><img src="assets/kuriosity-salle.webp" alt="Un bureau d'époque : fauteuil rouge, horloge et machine à écrire"><span class="kq-note"><b>Pièce n°3 · La salle</b>Le décor des Amants Maudits, la seconde mission.</span></div>
     <div class="kq-it kq-a4 kq-paper2 kq-up"><img src="assets/kuriosity-logo.jpg" alt="Logo Kuriosity Club"><span class="kq-note"><b>Pièce n°4 · Le logo</b>Une horloge romaine et un K pour la curiosité.</span></div>
+  </div>
+</div></section>
+
+<section class="kq-roles"><div class="kq-wrap">
+  <div class="kq-tete"><h2>De la curiosité à la réservation</h2><p>Le visiteur découvre l'univers, choisit sa mission, puis réserve. Chaque page a un rôle précis, pour garder l'ambiance sans cacher l'information.</p></div>
+  <div class="kq-fiches">
+    <div class="kq-fiche kq-up"><img src="assets/kuriosity-fiche-accueil.webp" alt="Page d'accueil : le salon du Kuriosity Club en plein écran" loading="lazy"><h3>Accueil</h3><p>Le lieu s'affiche en plein écran. On entre dans l'univers avant de lire.</p></div>
+    <div class="kq-fiche kq-up"><img src="assets/kuriosity-fiche-mission.webp" alt="Page Mission K : le scénario et la fusée" loading="lazy"><h3>Mission</h3><p>Chaque mission a sa page et son histoire. Le visiteur sait dans quelle aventure il s'engage.</p></div>
+    <div class="kq-fiche kq-up"><img src="assets/kuriosity-fiche-reservation.webp" alt="Page Réservation : deux missions et leurs créneaux" loading="lazy"><h3>Réservation</h3><p>Elle a sa propre page, pour se trouver facilement quand on est décidé.</p></div>
+    <div class="kq-fiche kq-up"><img src="assets/kuriosity-fiche-contact.webp" alt="Page Contact : un mot d'accueil et le formulaire" loading="lazy"><h3>Contact</h3><p>Un formulaire, l'adresse, les horaires et les questions fréquentes.</p></div>
   </div>
 </div></section>
 
@@ -1569,6 +1597,17 @@
     <p class="kq-hintl">Passe la loupe sur la page pour l'examiner.</p>
   </div>
 </div></section>
+
+<section class="kq-reponse"><div class="kq-wrap kq-resa">
+  <div class="kq-resa-t"><h2>Réserver sans changer de page</h2><p>Les deux missions sont côte à côte, avec leur durée et les créneaux du jour. On choisit une heure, on réserve, et la confirmation s'affiche sous le bouton.</p></div>
+  <img class="kq-up" src="assets/kuriosity-reservation.webp" alt="Réservation : Mission K et Les Amants Maudits, avec la date, les heures et le bouton Réserver" loading="lazy">
+</div></section>
+
+<section class="kq-infos"><div class="kq-wrap kq-igrid">
+  <img class="kq-hor kq-up" src="assets/kuriosity-horaires.webp" alt="Horaires d'ouverture, du mardi au dimanche, sur un papier déchiré" loading="lazy">
+  <div><h2>Les horaires sur le même papier</h2><p>Les horaires et les tarifs reprennent le papier déchiré des scénarios, avec un ruban brun pour le titre. Tout se lit d'un coup d'œil avant de venir.</p></div>
+</div></section>
+
 
         <div class="kq-endw"><div class="max-w-6xl mx-auto px-6 pb-24">
             <button onclick="showProject('bayti')" class="bh-next" data-cs-section>
@@ -1659,6 +1698,12 @@
         </header>
 
         <div class="ppc-intro"><div class="ppc-wrap">
+            <div class="ppc-meta">
+                <div class="ppc-up" style="background:#3939FF;color:#fff"><small>Rôle</small><span>UX/UI designer et intégratrice</span></div>
+                <div class="ppc-up" style="background:#FFFEA1"><small>Durée</small><span>8 semaines · 2025</span></div>
+                <div class="ppc-up" style="background:#FCB7EE"><small>Outils</small><span>Figma, HTML, CSS</span></div>
+                <div class="ppc-up" style="background:#FD5806;color:#fff"><small>Équipe</small><span>Avec les deux co-présidentes</span></div>
+            </div>
             <div class="ppc-intro-grid">
                 <div>
                     <div class="ppc-kicker">Le projet</div>
@@ -1667,16 +1712,19 @@
                 </div>
                 <p class="ppc-q ppc-serif">Comment concevoir le site d'une association dont la charte graphique est encore en construction&nbsp;?</p>
             </div>
-            <div class="ppc-meta">
-                <div class="ppc-up" style="background:#3939FF;color:#fff"><small>Rôle</small><span>UX/UI designer et intégratrice</span></div>
-                <div class="ppc-up" style="background:#FFFEA1"><small>Durée</small><span>8 semaines · 2025</span></div>
-                <div class="ppc-up" style="background:#FCB7EE"><small>Outils</small><span>Figma, HTML, CSS</span></div>
-                <div class="ppc-up" style="background:#FD5806;color:#fff"><small>Équipe</small><span>Avec les deux co-présidentes</span></div>
-            </div>
         </div></div>
 
-        <section class="ppc-s ppc-white" style="padding-top:20px"><div class="ppc-wrap">
-            <div class="ppc-head"><span class="ppc-num">01 · Recherche</span><h2 class="ppc-serif">D'abord sur papier</h2><p>Le site s'adresse à trois publics&nbsp;: les membres, les partenaires et les personnes qui découvrent le collectif. J'ai dessiné l'arborescence à la main à partir de ce que chacun vient y chercher, puis je l'ai validée avec les deux co-présidentes.</p></div>
+        <section class="ppc-s ppc-yellow"><div class="ppc-wrap">
+            <div class="ppc-head"><span class="ppc-num">01 · Publics</span><h2 class="ppc-serif">Trois publics, un seul site</h2><p>Chacun arrive avec une question différente. Le menu devait l'amener à la bonne page sans détour.</p></div>
+            <div class="ppc-publics">
+                <div class="ppc-card ppc-up"><h3 class="ppc-serif">Les membres</h3><p>Ils veulent savoir pourquoi rejoindre l'équipe, et ce que fait chaque pôle.</p><div class="ppc-va">Adhésion</div></div>
+                <div class="ppc-card ppc-up"><h3 class="ppc-serif">Les partenaires</h3><p>Ils regardent le bilan de l'année, puis cherchent comment écrire au collectif.</p><div class="ppc-va">Accueil et Contact</div></div>
+                <div class="ppc-card ppc-up"><h3 class="ppc-serif">Les curieux</h3><p>Ils découvrent le collectif, ses valeurs et les films qu'il produit.</p><div class="ppc-va">Accueil et Productions</div></div>
+            </div>
+        </div></section>
+
+        <section class="ppc-s ppc-white"><div class="ppc-wrap">
+            <div class="ppc-head"><span class="ppc-num">02 · Recherche</span><h2 class="ppc-serif">D'abord sur papier</h2><p>J'ai dessiné l'arborescence à la main à partir de ce que chaque public vient chercher sur le site, puis je l'ai validée avec les deux co-présidentes.</p></div>
             <div class="ppc-bento">
                 <div class="ppc-card ppc-up"><h3 class="ppc-serif">Arborescence</h3><p>Quatre pages&nbsp;: Accueil, Productions, Adhésion et Contact. On passe de l'une à l'autre sans repasser par l'accueil.</p><div class="ppc-im"><img src="assets/planpoitrines-arborescence.jpg" alt="Arborescence dessinée à la main" loading="lazy"></div></div>
                 <div class="ppc-card ppc-card-y ppc-up"><h3 class="ppc-serif">Wireframes</h3><p>Les blocs de chaque page et leur ordre, avant toute mise en forme. Ces dessins ont servi de base à la maquette Figma.</p><div class="ppc-im"><img src="assets/planpoitrines-wireframe1.jpg" alt="Wireframes des pages Accueil, Productions et Contact" loading="lazy"></div></div>
@@ -1684,7 +1732,7 @@
         </div></section>
 
         <section class="ppc-s ppc-dark"><div class="ppc-wrap">
-            <div class="ppc-head"><span class="ppc-num">02 · Design</span><h2 class="ppc-serif">Les pages</h2><p>L'accueil présente le collectif, puis le bilan de l'année en étiquettes colorées. La page Adhésion explique pourquoi rejoindre l'équipe et ce que fait chaque pôle. La page Contact tient en un formulaire de quatre champs.</p></div>
+            <div class="ppc-head"><span class="ppc-num">03 · Design</span><h2 class="ppc-serif">Les pages</h2><p>L'accueil présente le collectif, puis le bilan de l'année en étiquettes colorées. La page Adhésion explique pourquoi rejoindre l'équipe et ce que fait chaque pôle. La page Contact tient en un formulaire de quatre champs.</p></div>
             <p class="ppc-hint">Survole une page pour la faire défiler.</p>
             <div class="ppc-frames">
                 <figure class="ppc-frame ppc-up"><div class="ppc-bar"><i></i><i></i><i></i></div><div class="ppc-view"><img src="assets/planpoitrines-page-accueil.jpg" alt="Page d'accueil" loading="lazy"></div><figcaption class="ppc-serif">Accueil</figcaption></figure>
@@ -1694,7 +1742,7 @@
         </div></section>
 
         <section class="ppc-s ppc-rose"><div class="ppc-wrap ppc-split">
-            <div class="ppc-head"><span class="ppc-num">03 · Intégration</span><h2 class="ppc-serif">Le site, une fois codé</h2><p>Une fois la maquette validée, j'ai intégré le site en HTML et CSS, pour ordinateur et pour téléphone.</p><p>Une mise en ligne provisoire a permis à l'équipe de le parcourir et de me faire ses retours.</p></div>
+            <div class="ppc-head"><span class="ppc-num">04 · Intégration</span><h2 class="ppc-serif">Le site, une fois codé</h2><p>Une fois la maquette validée, j'ai intégré le site en HTML et CSS, pour ordinateur et pour téléphone.</p><p>Une mise en ligne provisoire a permis à l'équipe de le parcourir et de me faire ses retours.</p></div>
             <div class="ppc-video ppc-up"><div class="ppc-bar"><i style="background:#FD5806"></i><i style="background:#f5d33f"></i><i style="background:#d9c2ea"></i></div><video src="assets/planpoitrines-site.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
         </div></section>
 
