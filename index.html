@@ -813,11 +813,10 @@
         #page-bayti .by-nav2 { display:flex; justify-content:space-between; gap:10px; }
         #page-bayti .by-btn { display:inline-flex; align-items:center; gap:8px; padding:9px 18px; min-height:42px; border:0; border-radius:99px; background:#fff; color:#111; font-family:'Outfit'; font-weight:800; font-size:13px; cursor:pointer; }
         #page-bayti .by-btn.by-n { background:var(--prune); color:#fff; }
-        #page-bayti .by-scene { position:relative; max-width:1400px; margin:0 auto; height:800px; }
-        #page-bayti h1 { position:absolute; left:max(24px,calc(50% - 578px)); top:70px; font-weight:700; font-size:clamp(130px,24.6vw,354px); line-height:.9; letter-spacing:-.065em; color:#fff; }
-        #page-bayti .by-scene > img { position:absolute; right:max(24px,calc(50% - 566px)); top:40px; width:366px; filter:drop-shadow(0 34px 40px rgba(90,20,60,.35)); }
-        #page-bayti .by-sub { position:absolute; left:max(24px,calc(50% - 566px)); bottom:110px; width:290px; font-size:20px !important; line-height:1.4; font-weight:500; color:var(--prune); }
-        #page-bayti .by-meta { position:absolute; left:max(360px,calc(50% - 230px)); bottom:110px; display:flex; gap:32px; }
+        #page-bayti .by-scene { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:clamp(36px,5vw,64px) 56px; max-width:1180px; margin:0 auto; padding:clamp(36px,5vw,60px) 24px clamp(56px,7vw,96px); }
+        #page-bayti h1 { flex:0 0 100%; margin-left:-.03em; font-weight:700; font-size:min(44vw,460px); line-height:.9; letter-spacing:-.065em; color:#fff; }
+        #page-bayti .by-sub { max-width:380px; font-size:20px !important; line-height:1.4; font-weight:500; color:var(--prune); }
+        #page-bayti .by-meta { display:flex; flex-wrap:wrap; gap:16px 36px; }
         #page-bayti .by-meta dt { font-size:14px; color:#6B2B4C; }
         #page-bayti .by-meta dd { font-size:18px; font-weight:600; letter-spacing:-.02em; color:var(--prune); }
         #page-bayti small { display:block; margin-bottom:12px; font-size:16px; font-weight:600; color:#A8315F; }
@@ -830,7 +829,7 @@
         #page-bayti .by-q { margin-top:clamp(56px,7vw,96px); font-family:'Inter Tight','Inter',sans-serif; font-size:clamp(25px,3.1vw,42px) !important; font-weight:600; line-height:1.16; letter-spacing:-.035em; color:var(--prune); text-wrap:balance; }
         #page-bayti .by-trois { background:linear-gradient(#FDF1F1,#F9D3DF 50%,#FFF6EF); padding:clamp(70px,8vw,110px) 0; overflow:hidden; }
         #page-bayti .by-trois .by-tete { margin-bottom:0; }
-        #page-bayti .by-trio { width:min(1500px,100%); margin:0 auto; }
+        #page-bayti .by-trio { width:100%; max-width:none; height:auto; max-height:880px; object-fit:cover; margin:clamp(40px,4.5vw,64px) 0 clamp(44px,5vw,72px); }
         #page-bayti .by-suite { list-style:none; margin:0; padding:0; display:grid; gap:56px 40px; }
         #page-bayti .by-suite h3 { display:flex; align-items:center; gap:12px; margin:28px 0 8px; font-size:25px; font-weight:600; letter-spacing:-.035em; color:var(--prune); }
         #page-bayti .by-suite span { flex:none; display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--prune); color:#fff; font-size:17px; letter-spacing:0; }
@@ -839,7 +838,7 @@
         #page-bayti .by-prive { background:linear-gradient(#FBF1F7,#F1E6FA); padding:clamp(80px,9vw,130px) 0; }
         #page-bayti .by-reste { background:linear-gradient(#F1E6FA,#FFF0E6); padding:0 0 clamp(70px,8vw,110px); }
         #page-bayti .by-file { display:flex; gap:clamp(18px,2.4vw,34px); overflow-x:auto; padding:0 max(24px,calc(50vw - 566px)) 50px; scroll-snap-type:x proximity; scrollbar-width:thin; scrollbar-color:#B58AA6 transparent; }
-        #page-bayti .by-file .by-iph { flex:none; width:min(270px,64vw) !important; scroll-snap-align:center; filter:drop-shadow(0 22px 22px rgba(80,20,50,.24)); }
+        #page-bayti .by-file .by-iph { flex:none; width:min(270px,64vw) !important; scroll-snap-align:center; filter:drop-shadow(0 2px 3px rgba(80,20,50,.12)) drop-shadow(0 12px 18px rgba(80,20,50,.09)); }
         #page-bayti .by-file:focus-visible { outline:3px solid var(--prune); outline-offset:-3px; }
         #page-bayti .by-bilan { background:#FFF0E6; padding:clamp(70px,8vw,110px) 0 clamp(90px,10vw,140px); }
         #page-bayti .by-bilan .by-deux { align-items:start; }
@@ -856,7 +855,7 @@
         #page-bayti .by-col { display:grid; gap:34px 56px; }
         #page-bayti .by-col h3 { font-size:25px; font-weight:600; letter-spacing:-.035em; color:var(--prune); margin-bottom:8px; }
         #page-bayti .by-col p { font-size:17px; line-height:1.55; color:#4B3441; }
-        #page-bayti .by-iph { width:min(320px,78%) !important; filter:drop-shadow(0 34px 40px rgba(80,20,50,.32)); }
+        #page-bayti .by-iph { width:min(320px,78%) !important; filter:drop-shadow(0 2px 3px rgba(80,20,50,.12)) drop-shadow(0 14px 22px rgba(80,20,50,.1)); }
         #page-bayti .by-nuit { background:#6A54AE; padding:clamp(90px,10vw,150px) 0 0; overflow:hidden; }
         #page-bayti .by-duo { display:grid; gap:48px; }
         #page-bayti .by-duo h2 { font-size:clamp(38px,5.6vw,76px); font-weight:600; line-height:1; letter-spacing:-.055em; color:#fff; text-wrap:balance; }
@@ -873,18 +872,12 @@
             #page-bayti .by-duo { grid-template-columns:1fr 1.15fr; align-items:center; } #page-bayti .by-duo > div:first-child { padding-bottom:90px; }
             #page-bayti .by-suite { grid-template-columns:repeat(3,1fr); } #page-bayti .by-suite .by-iph { width:100% !important; max-width:330px; }
             }
-        @media(min-width:900px) and (max-width:1219px) { #page-bayti .by-sub { bottom:190px; } #page-bayti .by-meta { left:24px; } #page-bayti h1 { font-size:23vw; } }
         @media(max-width:899px) {
             #page-bayti .by-btn { padding:9px 13px; font-size:12px; gap:6px; }
-            #page-bayti .by-scene { height:auto; padding:0 24px 48px; }
-            #page-bayti h1 { position:static; font-size:44vw; margin-top:28px; }
-            #page-bayti .by-scene > img { position:relative; right:auto; top:auto; width:270px; margin:2vw auto 0; }
-            #page-bayti :is(.by-sub,.by-meta) { position:static; width:auto; margin-top:32px; }
-            #page-bayti .by-meta { flex-wrap:wrap; gap:16px 36px; }
             #page-bayti .by-rang { grid-template-columns:1fr; gap:56px; }
             #page-bayti .by-rang .by-iph { width:min(290px,78%) !important; }
             #page-bayti .by-duo .by-iph { margin-bottom:-40px; } #page-bayti .by-duo .by-iph + .by-iph { margin-top:40px; margin-bottom:-80px; }
-            #page-bayti .by-trio { width:170%; max-width:none; margin-left:-35%; }
+            #page-bayti .by-trio { height:300px; }
             }
         @media (prefers-reduced-motion: reduce) { #page-bayti .by-up { opacity:1; translate:none; transition:none; } }
         /* RJ10 : outil web */
@@ -892,19 +885,19 @@
         #page-rj10 img { display:block; max-width:100%; }
         #page-rj10 p { font-size: inherit; }
         #page-rj10 .rj-wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-        #page-rj10 .rj-hero{padding:36px 0 30px;background:#EEF0FF;overflow:hidden}
+        #page-rj10 .rj-hero{padding:0 0 30px;background:#EEF0FF;overflow:hidden}
+        #page-rj10 .rj-tete{padding:36px 0 clamp(44px,5vw,68px);margin-bottom:clamp(28px,4vw,52px);background:var(--ind)}
         #page-rj10 .rj-nav2{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-bottom:56px}
         #page-rj10 .rj-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:99px;font-family:'Outfit';font-weight:800;font-size:13px;background:#fff;color:#111;border:1px solid var(--line)}
         #page-rj10 .rj-btn.rj-i{background:var(--navy);color:#fff;border-color:var(--navy)}
-        #page-rj10 .rj-hg{display:grid;gap:28px;align-items:end}
-        @media(min-width:960px){#page-rj10 .rj-hg{grid-template-columns:1.2fr 1fr}}
-        #page-rj10 .rj-hero h1{font-family:'Outfit';font-weight:800;font-size:clamp(52px,7vw,92px);letter-spacing:-.04em;line-height:.95;color:var(--navy);margin-top:26px}
-        #page-rj10 .rj-hero .rj-sub{font-size:19px;line-height:1.55;color:#475569;max-width:430px}
-        #page-rj10 .rj-meta{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);margin-top:40px}
-        #page-rj10 .rj-meta div{padding:18px 32px 18px 0;margin-right:32px}
-        #page-rj10 .rj-meta small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8}
-        #page-rj10 .rj-meta strong{font-family:'Outfit';font-weight:700;font-size:17px;color:var(--navy)}
-        #page-rj10 .rj-hero-im{width:min(1180px,112%);max-width:none;margin:10px auto 0}
+        #page-rj10 .rj-hg{display:grid;gap:clamp(28px,4vw,48px) 72px;align-items:start}
+        @media(min-width:960px){#page-rj10 .rj-hg{grid-template-columns:1fr 1.1fr}}
+        #page-rj10 .rj-hero h1{font-family:'Outfit';font-weight:800;grid-column:1/-1;font-size:min(13.4vw,168px);letter-spacing:-.045em;line-height:.95;color:#fff;margin-left:-.04em}
+        #page-rj10 .rj-hero .rj-sub{font-size:20px;line-height:1.5;color:#fff;max-width:460px}
+        #page-rj10 .rj-meta{display:grid;grid-template-columns:1.5fr 1fr;gap:22px 28px}
+        #page-rj10 .rj-meta small{display:block;margin-bottom:2px;font-size:15px;color:#fff}
+        #page-rj10 .rj-meta strong{display:block;font-family:'Outfit';font-weight:700;font-size:19px;line-height:1.25;color:#fff}
+        #page-rj10 .rj-hero-im{width:100%;max-width:none;margin:0 auto}
         #page-rj10 .rj-lead + .rj-lead{margin-top:16px}
         #page-rj10 .rj-cx .rj-h2{margin-top:0}
         #page-rj10 .rj-cx + .rj-wrap .rj-q,#page-rj10 .rj-cx ~ .rj-wrap .rj-q{margin-top:clamp(60px,7vw,100px);font-size:clamp(28px,3.8vw,50px);line-height:1.15;letter-spacing:-.03em;max-width:21em;text-wrap:balance}
@@ -924,11 +917,11 @@
         #page-rj10 .rj-etapes h3 span{color:var(--ind)}
         #page-rj10 .rj-etapes p{font-size:17px;line-height:1.6;max-width:430px}
         #page-rj10 .rj-carte{width:100%;border-radius:14px}
-        #page-rj10 .rj-mailrow{padding-bottom:0!important;overflow:hidden} #page-rj10 .rj-mailrow img{width:min(330px,80%);margin:0 auto -190px}
-        @media(min-width:960px){#page-rj10 .rj-etapes li{grid-template-columns:.8fr 1.2fr}#page-rj10 .rj-cxl{grid-template-columns:.75fr 1.25fr}#page-rj10 .rj-cxl img{width:138%;max-width:none;margin:-50px 0 -50px -12%}}
+        #page-rj10 .rj-mailrow{padding-bottom:0!important;overflow:hidden} #page-rj10 .rj-mailrow img{width:min(330px,80%);height:auto;aspect-ratio:330/480;object-fit:cover;object-position:top;margin:0 auto}
+        @media(min-width:960px){#page-rj10 .rj-etapes li{grid-template-columns:.8fr 1.2fr}#page-rj10 .rj-mailrow>div{margin-bottom:clamp(26px,4vw,52px)}#page-rj10 .rj-cxl{grid-template-columns:.75fr 1.25fr}#page-rj10 .rj-cxl img{width:138%;max-width:none;margin:-50px 0 -50px -12%}}
         #page-rj10 .rj-trace{background:var(--navy);overflow:hidden} #page-rj10 .rj-trace .rj-h2{color:#fff} #page-rj10 .rj-trace .rj-lead{color:#cbd5e1}
         #page-rj10 .rj-stag{width:min(1040px,100%);margin:20px auto 0}
-        @media(max-width:959px){#page-rj10 .rj-stag,#page-rj10 .rj-cxl img{width:126%;max-width:none;margin-left:-13%}#page-rj10 .rj-hero-im{width:128%;margin-left:-18%}}
+        @media(max-width:959px){#page-rj10 .rj-stag,#page-rj10 .rj-cxl img{width:126%;max-width:none;margin-left:-13%}#page-rj10 .rj-hero-im{width:112%;margin-left:-6%}}
         #page-rj10 .rj-s{padding:100px 0}
         #page-rj10 .rj-eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ind)}
         #page-rj10 .rj-h2{font-family:'Outfit';font-weight:800;font-size:clamp(32px,4vw,48px);letter-spacing:-.03em;line-height:1.08;color:var(--navy);margin:12px 0 14px}
@@ -945,7 +938,7 @@
         #page-rj10 .rj-ctile span{display:block;font-size:13px;color:var(--mut);padding:12px 6px 2px}
         #page-rj10 .rj-up{opacity:0;translate:0 30px;transition:opacity .8s,translate .8s cubic-bezier(.2,.8,.2,1)}
         #page-rj10 .rj-up.in{opacity:1;translate:0 0}
-        @media(max-width:700px){#page-rj10 .rj-s{padding:70px 0}#page-rj10 .rj-zz{gap:56px}#page-rj10 .rj-cover{border-radius:18px 18px 0 0}#page-rj10 .rj-meta div{padding-right:0;margin-right:24px}}
+        @media(max-width:700px){#page-rj10 .rj-s{padding:70px 0}#page-rj10 .rj-zz{gap:56px}#page-rj10 .rj-cover{border-radius:18px 18px 0 0}}
         #page-rj10 .rj-btn { cursor:pointer; }
         #page-rj10 .rj-endw { background:#fff; color:#171717; padding-top:1rem; }
         @media (prefers-reduced-motion: reduce) { #page-rj10 .rj-up { opacity:1; translate:none; transition:none; } #page-rj10 .rj-toast { animation:none; } }
@@ -1456,13 +1449,15 @@
     </div>
     
     <div id="page-rj10" class="page cs-page relative z-10">
-<header class="rj-hero"><div class="rj-wrap">
+<header class="rj-hero"><div class="rj-tete"><div class="rj-wrap">
   <div class="rj-nav2"><button onclick="showPage('home')" class="rj-btn"><i class="fa-solid fa-arrow-left"></i> Retour aux projets</button><button onclick="showProject('planpoitrines-maquette')" class="rj-btn rj-i">Projet suivant <i class="fa-solid fa-arrow-right"></i></button></div>
   <div class="rj-hg">
     <h1>RJ10 Rappels</h1>
     <p class="rj-sub">Un outil qui prévient les anciens stagiaires d'un centre de formation par e-mail, trois mois avant l'expiration de leur certification.</p>
-  </div>
   <div class="rj-meta"><div><small>Rôle</small><strong>Conception et développement</strong></div><div><small>Durée</small><strong>9 semaines</strong></div><div><small>Outil</small><strong>Figma</strong></div><div><small>Support</small><strong>Web</strong></div></div>
+  </div>
+</div></div>
+<div class="rj-wrap">
   <img class="rj-hero-im rj-up" src="assets/rj10-mockup-hero.webp" alt="Le tableau de bord de RJ10 Rappels sur un MacBook, et l'e-mail de rappel reçu par un stagiaire sur son iPhone">
 </div></header>
 
@@ -1552,7 +1547,7 @@
 
 <section class="kq-loupe-s"><div class="kq-wrap kq-lgrid">
   <div>
-    <span class="kq-tab">Pièce à conviction</span>
+    
     <h2>Une page par mission</h2>
     <p>Le scénario est tapé à la machine sur papier vieilli, avec une illustration rétro et un seul bouton pour réserver.</p>
     <div class="kq-typeb"><div>Elegant Typewriter</div><small>Typographie du site</small></div>
@@ -1575,7 +1570,6 @@
   <div class="by-wrap by-nav2"><button onclick="showPage('home')" class="by-btn"><i class="fa-solid fa-arrow-left"></i> Retour aux projets</button><button onclick="showProject('rj10')" class="by-btn by-n">Projet suivant <i class="fa-solid fa-arrow-right"></i></button></div>
   <div class="by-scene">
     <h1>Bayti</h1>
-    <img src="assets/bayti-cycle.webp" alt="Page Mon cycle de Bayti">
     <p class="by-sub">Une application qui relie le suivi du cycle à la prière et au jeûne.</p>
     <dl class="by-meta"><div><dt>Projet</dt><dd>Personnel</dd></div><div><dt>Support</dt><dd>Mobile</dd></div><div><dt>Livrables</dt><dd>Maquettes, prototype Figma</dd></div></dl>
   </div>
@@ -1583,12 +1577,12 @@
 
 <section class="by-ctx"><div class="by-wrap by-deux">
   <div><small>Le contexte</small><h2>Deux suivis qui ne se parlent pas</h2></div>
-  <div class="by-txt"><p>L'idée vient d'un constat personnel. Les applications de suivi du cycle ignorent la pratique religieuse, et celles qui accompagnent la prière ne tiennent pas compte du cycle. Pourtant l'un change l'autre&nbsp;: pendant les règles, la prière s'arrête et les jours de jeûne manqués se rattrapent plus tard.</p><p>J'ai comparé Flo et Clue pour le cycle, et Taahirah pour l'accompagnement spirituel, afin de repérer ce qui manquait à chacune.</p><p>J'ai conçu et développé une première version, Noor. Bayti, «&nbsp;ma maison&nbsp;» en arabe, en est la refonte&nbsp;: un nouveau nom, moins de pages et une interface entièrement redessinée.</p></div>
+  <div class="by-txt"><p>L'idée vient d'un constat personnel. Les applications de suivi du cycle ignorent la pratique religieuse, et celles qui accompagnent la prière ne tiennent pas compte du cycle. Pourtant l'un change l'autre&nbsp;: pendant les règles, la prière s'arrête et les jours de jeûne manqués se rattrapent plus tard.</p><p>J'ai comparé Flo et Clue pour le cycle, et Taahirah pour l'accompagnement spirituel, afin de repérer ce qui manquait à chacune.</p><p>Bayti veut dire «&nbsp;ma maison&nbsp;» en arabe.</p></div>
 </div>
 <div class="by-wrap"><p class="by-q">Comment concevoir une application de santé féminine qui tient compte du corps et de la pratique spirituelle, et qui s'adapte à la situation du moment&nbsp;?</p></div></section>
 
 <section class="by-trois"><div class="by-wrap"><div class="by-tete"><h2>Le cycle, la prière et le journal</h2><p>Trois suivis réunis dans une même application, avec une barre de navigation qui mène à chacun d'un geste.</p></div></div>
-  <img class="by-trio by-up" src="assets/bayti-mockup-trio.webp" alt="Trois iPhone côte à côte : Mon cycle, Ma prière et Mon journal" loading="lazy">
+  <img class="by-trio by-up" src="assets/bayti-mockup-trio.webp" alt="Trois iPhone posés sur un drap rose : Mon cycle, Ma prière et Mon journal" loading="lazy">
   <div class="by-wrap by-col">
     <div><h3>Le cycle</h3><p>Le calendrier montre les règles, la période fertile et l'ovulation estimée. Les prochaines dates sont écrites en dessous.</p></div>
     <div><h3>La prière</h3><p>Les horaires suivent la ville de l'utilisatrice. Elle coche ses prières et voit combien de jeûnes il lui reste à rattraper.</p></div>
@@ -1631,7 +1625,7 @@
 
 <section class="by-bilan"><div class="by-wrap by-deux">
   <h2>Ce que j'en retiens</h2>
-  <div class="by-txt"><p>C'est le projet qui m'a le plus appris à travailler seule, d'un besoin observé autour de moi jusqu'à une application complète.</p><p>La première version comptait trop de fonctionnalités. Pour Bayti, j'ai regroupé les pages et gardé ce qui sert chaque jour.</p></div>
+  <div class="by-txt"><p>C'est le projet qui m'a le plus appris à travailler seule, d'un besoin observé autour de moi jusqu'à une application presque complète.</p><p>J'ai aussi appris à faire le tri&nbsp;: regrouper les pages et garder ce qui sert chaque jour.</p><p>Je songe maintenant à travailler sur d'éventuelles nouvelles fonctionnalités.</p></div>
 </div></section>
 
         <div class="by-endw"><div class="max-w-6xl mx-auto px-6 pb-24">
