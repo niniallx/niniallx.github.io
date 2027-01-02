@@ -801,9 +801,10 @@
             #page-acm-ui .ac-bande p { padding:44px 40px 46px max(24px,calc(50vw - 566px)); }
             #page-acm-ui .ac-bande dl { padding-left:40px; }
             #page-acm-ui .ac-deux { grid-template-columns:1.25fr 1fr; gap:72px; align-items:end; }
-            #page-acm-ui .ac-trois { grid-template-columns:repeat(3,1fr); }
-            #page-acm-ui .ac-trois > div { padding:40px; }
-            #page-acm-ui .ac-trois > div:first-child { padding-left:max(24px,calc(50vw - 566px)); }
+            #page-acm-ui .ac-trois { grid-template-columns:repeat(3,1fr); grid-template-rows:1fr auto; }
+            #page-acm-ui .ac-trois > div { display:grid; grid-row:span 2; grid-template-rows:subgrid; align-items:start; padding:40px 32px; }
+            #page-acm-ui .ac-trois p { max-width:280px; }
+            #page-acm-ui .ac-trois > div:first-child { padding-left:max(24px,min(50vw - 566px,33.33vw - 320px)); padding-right:40px; }
             #page-acm-ui .ac-regles { grid-template-columns:repeat(3,1fr); }
             #page-acm-ui .ac-terrain .ac-deux { grid-template-columns:1fr 1.15fr; align-items:center; }
             #page-acm-ui .ac-parrain .ac-deux { grid-template-columns:1.25fr 1fr; gap:40px; }
@@ -1335,7 +1336,7 @@
                     <div>
                         <h3 class="xp-role">Conceptrice UX et développeuse web</h3>
                         <p class="xp-org">Association ACM, Épinay-sur-Seine</p>
-                        <p class="xp-text">Recueil des besoins, arborescence pour trois profils (bénévole, bénéficiaire, bureau), puis base de données et partie serveur.</p>
+                        <p class="xp-text">Recueil des besoins, arborescence pour trois profils (bénévole, bénéficiaire, bureau), puis base de données et partie serveur, validées par l'association.</p>
                     </div>
                     <button onclick="showProject('acm-ui')" class="case-link font-heading font-bold text-sm">Voir l'étude de cas</button>
                 </article>
@@ -1347,7 +1348,7 @@
                     <div>
                         <h3 class="xp-role">Développeuse web et conception d'interface</h3>
                         <p class="xp-org">RJ10, centre de formation</p>
-                        <p class="xp-text">Arborescence, wireframes et tableau de bord pour un administrateur non technique, puis développement des rappels automatiques par email.</p>
+                        <p class="xp-text">Arborescence, wireframes et tableau de bord pour un administrateur non technique, puis développement des rappels automatiques par email. Outil validé par le centre.</p>
                     </div>
                     <button onclick="showProject('rj10')" class="case-link font-heading font-bold text-sm">Voir l'étude de cas</button>
                 </article>
@@ -1512,7 +1513,7 @@
 </div></section>
 
 <section class="rj-s rj-gray"><div class="rj-wrap">
-  <h2 class="rj-h2">Du papier à l'écran</h2><p class="rj-lead">L'outil est utilisé par une seule personne, qui n'a pas de formation technique. J'ai donc placé le tableau de bord au centre de l'arborescence&nbsp;: il montre en premier qui il faut prévenir. J'ai ensuite dessiné les pages à la main avant de passer sur Figma.</p>
+  <h2 class="rj-h2">Du papier à l'écran</h2><p class="rj-lead">L'outil est utilisé par une seule personne, qui n'a pas de formation technique. J'ai donc placé le tableau de bord au centre de l'arborescence&nbsp;: il montre en premier qui il faut prévenir. J'ai ensuite dessiné les pages à la main avant de passer sur Figma. Le centre a validé l'outil.</p>
   <div class="rj-cbento">
     <div class="rj-ctile rj-up"><img src="assets/rj10-w-arbo.jpg" alt="Arborescence de l'outil" loading="lazy"><span>Arborescence</span></div>
     <div class="rj-ctile rj-up"><img src="assets/rj10-w-wire.jpg" alt="Wireframes dessinés à la main" loading="lazy"><span>Wireframes</span></div>
@@ -1818,7 +1819,7 @@
 
 <section class="ac-ctx"><div class="ac-wrap ac-deux ac-haut">
   <h2>Une association, plusieurs outils</h2>
-  <div class="ac-txt"><p>L'association ACM, à Épinay-sur-Seine, agit pour la solidarité interculturelle et l'accompagnement social. Elle organise des maraudes, des événements culturels et du parrainage entre de nouveaux arrivants et des référents déjà installés.</p><p>Les membres, les tournées et les inscriptions étaient suivis dans des tableurs, des messageries et des échanges informels. Il était difficile de coordonner les bénévoles, de garder une trace des actions et d'en montrer l'impact, par exemple pour une demande de subvention.</p><p>Pendant mon stage de neuf semaines, j'ai étudié le fonctionnement de l'association et construit la base de données et les trois niveaux d'accès de la plateforme. J'ai ensuite dessiné toute son interface, sur ordinateur et sur téléphone.</p></div>
+  <div class="ac-txt"><p>L'association ACM, à Épinay-sur-Seine, agit pour la solidarité interculturelle et l'accompagnement social. Elle organise des maraudes, des événements culturels et du parrainage entre de nouveaux arrivants et des référents déjà installés.</p><p>Les membres, les tournées et les inscriptions étaient suivis dans des tableurs, des messageries et des échanges informels. Il était difficile de coordonner les bénévoles, de garder une trace des actions et d'en montrer l'impact, par exemple pour une demande de subvention.</p><p>Pendant mon stage de neuf semaines, j'ai étudié le fonctionnement de l'association et construit la base de données et les trois niveaux d'accès de la plateforme. J'ai ensuite dessiné toute l'interface, sur ordinateur et sur téléphone. L'association a validé l'ensemble.</p></div>
 </div>
 <div class="ac-wrap"><p class="ac-q">Comment centraliser la gestion des membres, des maraudes et des événements, en respectant la confidentialité des informations recueillies sur le terrain&nbsp;?</p></div></section>
 
@@ -1863,7 +1864,7 @@
 
 <section class="ac-bilan"><div class="ac-wrap ac-deux ac-haut">
   <h2>Ce que j'en retiens</h2>
-  <div class="ac-txt"><p>Ce projet m'a appris à comprendre un fonctionnement réel avant de penser aux écrans. Avec le recul, je définirais encore plus tôt qui a accès à quoi, car c'est ce qui organise toute l'interface.</p><p>Il reste à la faire essayer aux bénévoles et au bureau, pour vérifier qu'elle tient face aux situations du terrain.</p></div>
+  <div class="ac-txt"><p>Ce projet m'a appris à comprendre un fonctionnement réel avant de penser aux écrans. Avec le recul, je définirais encore plus tôt qui a accès à quoi, car c'est ce qui organise toute l'interface.</p><p>L'association a validé les écrans. La suite serait de les tester avec des bénévoles, pendant une maraude.</p></div>
 </div></section>
 
         <div class="ac-endw"><div class="max-w-6xl mx-auto px-6 pb-24">
