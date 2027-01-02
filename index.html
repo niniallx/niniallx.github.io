@@ -761,11 +761,11 @@
         #page-acm-ui :is(.ac-terrain,.ac-parrain,.ac-bureau,.ac-bilan) h2 { font-size:clamp(50px,6.6vw,96px); margin-bottom:28px; }
         #page-acm-ui .ac-terrain { padding:clamp(80px,10vw,150px) 0; background:var(--creme); }
         #page-acm-ui .ac-croquis { width:100%; border-radius:6px; }
-        #page-acm-ui .ac-mac { width:min(1240px,100%); margin:0 auto; }
+        #page-acm-ui .ac-mac { width:min(1180px,100% - 48px); margin:0 auto; } #page-acm-ui section.ac-lis, #page-acm-ui section.ac-bureau { padding-bottom:0; } #page-acm-ui .ac-bureau .ac-mac { margin-top:clamp(36px,4.5vw,64px); }
         #page-acm-ui .ac-large { width:min(1500px,100%); margin:clamp(10px,2vw,30px) auto 0; }
         #page-acm-ui .ac-parrain { background:var(--marron); color:#fff; padding:clamp(70px,8vw,120px) 0; }
         #page-acm-ui .ac-bureau { background:var(--orange); padding:clamp(70px,8vw,120px) 0; overflow:hidden; }
-        #page-acm-ui :is(.ac-parrain,.ac-bureau) .ac-deux { align-items:center; }
+        #page-acm-ui .ac-parrain .ac-deux { align-items:center; }
         #page-acm-ui .ac-bilan { background:var(--creme); padding:clamp(80px,9vw,130px) 0; }
         #page-acm-ui .ac-soir { position:relative; background:var(--vert); color:#fff; padding:clamp(80px,10vw,140px) 0 clamp(30px,4vw,60px); overflow:hidden; }
         #page-acm-ui .ac-soir .ac-deux { align-items:center; }
@@ -787,8 +787,6 @@
             #page-acm-ui .ac-terrain .ac-deux { grid-template-columns:1fr 1.15fr; align-items:center; }
             #page-acm-ui .ac-parrain .ac-deux { grid-template-columns:1.25fr 1fr; gap:40px; }
             #page-acm-ui .ac-parrain img { width:128%; max-width:none; margin:-40px 0 -40px -20%; }
-            #page-acm-ui .ac-bureau .ac-deux { grid-template-columns:1fr 1.5fr; }
-            #page-acm-ui .ac-bureau img { width:136%; max-width:none; margin:-50px 0 -50px -14%; }
         }
         @media(max-width:640px) {
             #page-acm-ui { font-size:18px; }
@@ -796,9 +794,8 @@
             #page-acm-ui .ac-btn { padding:9px 13px; font-size:14px; gap:6px; }
             #page-acm-ui .ac-photo > img { height:84vw; object-position:62% 30%; }
                     #page-acm-ui .ac-lis { overflow:hidden; }
-            #page-acm-ui .ac-mac { width:132%; max-width:none; margin-left:-16%; }
+            #page-acm-ui .ac-mac { width:calc(100% - 24px); height:360px; margin-left:24px; object-fit:cover; object-position:0 0; }
             #page-acm-ui .ac-large { width:170%; max-width:none; margin-left:-35%; }
-            #page-acm-ui .ac-bureau img { width:124%; max-width:none; margin-left:-12%; }
             #page-acm-ui .ac-parrain .ac-deux > div { order:-1; }
             #page-acm-ui .ac-parrain img { width:150%; max-width:none; margin-left:-25%; }
             }
@@ -1798,10 +1795,10 @@
   <div><h2>Le parrainage</h2><div class="ac-txt"><p>Wassil vient d'arriver, Médinat l'accompagne. Ils s'écrivent dans une messagerie intégrée à la plateforme, que chacun retrouve dans son espace.</p><p>Au-dessus de la conversation, ils retrouvent les mêmes objectifs&nbsp;: les papiers, la langue et l'emploi.</p></div></div>
 </div></section>
 
-<section class="ac-bureau"><div class="ac-wrap ac-deux">
-  <div><h2>Le bureau</h2><div class="ac-txt"><p>L'accueil du bureau s'ouvre sur les maraudes à compléter, avec le nombre de bénévoles manquants.</p><p>De là, il crée une maraude avec un seul formulaire, ou retrouve un membre pour gérer son compte.</p></div></div>
-  <img class="ac-up" src="assets/acm-mockup-bureau.webp" alt="L'accueil du bureau sur un MacBook : L'association en janvier, il manque des bénévoles" loading="lazy">
-</div></section>
+<section class="ac-bureau"><div class="ac-wrap ac-deux ac-haut">
+  <h2>Le bureau</h2><div class="ac-txt"><p>L'accueil du bureau s'ouvre sur les maraudes à compléter, avec le nombre de bénévoles manquants.</p><p>De là, il crée une maraude avec un seul formulaire, ou retrouve un membre pour gérer son compte.</p></div></div>
+  <img class="ac-mac ac-up" src="assets/acm-mockup-bureau.webp" alt="L'accueil du bureau sur un MacBook : L'association en janvier, il manque des bénévoles" loading="lazy">
+</section>
 
 <div class="ac-plein"><img src="assets/acm-ui-maraude.webp" alt="Des bénévoles distribuent des boissons et des repas" loading="lazy"></div>
 
