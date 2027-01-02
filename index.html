@@ -828,10 +828,11 @@
         #page-bayti .by-trois .by-tete { margin-bottom:0; }
         #page-bayti .by-trio { width:100%; max-width:none; height:auto; max-height:880px; object-fit:cover; margin:clamp(40px,4.5vw,64px) 0 clamp(44px,5vw,72px); }
         #page-bayti .by-suite { list-style:none; margin:0; padding:0; display:grid; gap:56px 40px; }
-        #page-bayti .by-suite h3 { display:flex; align-items:center; gap:12px; margin:28px 0 8px; font-size:25px; font-weight:600; letter-spacing:-.035em; color:var(--prune); }
-        #page-bayti .by-suite span { flex:none; display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--prune); color:#fff; font-size:17px; letter-spacing:0; }
+        #page-bayti .by-suite li { width:min(320px,78%); margin:0 auto; }
+        #page-bayti .by-suite h3 { display:flex; align-items:flex-start; gap:12px; margin:28px 0 10px; line-height:1.2; text-wrap:balance; font-size:25px; font-weight:600; letter-spacing:-.035em; color:var(--prune); }
+        #page-bayti .by-suite span { flex:none; margin-top:-3px; display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--prune); color:#fff; font-size:17px; letter-spacing:0; }
         #page-bayti .by-suite p { font-size:17px; line-height:1.5; color:#4B3441; max-width:330px; }
-        #page-bayti .by-suite .by-iph { margin:0; }
+        #page-bayti .by-suite .by-iph { width:100% !important; margin:0; }
         #page-bayti .by-prive { background:linear-gradient(#FBF1F7,#F1E6FA); padding:clamp(80px,9vw,130px) 0; }
         #page-bayti .by-reste { background:linear-gradient(#F1E6FA,#FFF0E6); padding:0 0 clamp(70px,8vw,110px); }
         #page-bayti .by-file { display:flex; gap:clamp(18px,2.4vw,34px); overflow-x:auto; padding:0 max(24px,calc(50vw - 566px)) 50px; scroll-snap-type:x proximity; scrollbar-width:thin; scrollbar-color:#B58AA6 transparent; }
@@ -853,11 +854,11 @@
         #page-bayti .by-col h3 { font-size:25px; font-weight:600; letter-spacing:-.035em; color:var(--prune); margin-bottom:8px; }
         #page-bayti .by-col p { font-size:17px; line-height:1.55; color:#4B3441; }
         #page-bayti .by-iph { width:min(320px,78%) !important; filter:drop-shadow(0 2px 3px rgba(80,20,50,.12)) drop-shadow(0 14px 22px rgba(80,20,50,.1)); }
-        #page-bayti .by-nuit { background:#6A54AE; padding:clamp(90px,10vw,150px) 0 0; overflow:hidden; }
+        #page-bayti .by-nuit { background:#6A54AE; padding:clamp(80px,9vw,130px) 0; overflow:hidden; }
         #page-bayti .by-duo { display:grid; gap:48px; }
-        #page-bayti .by-duo h2 { font-size:clamp(38px,5.6vw,76px); font-weight:600; line-height:1; letter-spacing:-.055em; color:#fff; text-wrap:balance; }
-        #page-bayti .by-duo p { margin-top:20px; max-width:400px; font-size:18px; line-height:1.5; color:#F3EDFF; }
-        #page-bayti .by-duo .by-iph { width:100% !important; margin:0 0 -130px; } #page-bayti .by-duo .by-iph + .by-iph { margin-top:70px; margin-bottom:-200px; }
+        #page-bayti .by-duo h2 { font-size:clamp(42px,6.4vw,88px); font-weight:600; line-height:1; letter-spacing:-.055em; color:#fff; text-wrap:balance; }
+        #page-bayti .by-duo p { margin-top:24px; max-width:420px; font-size:20px; line-height:1.5; color:#F3EDFF; }
+        #page-bayti .by-duo .by-iph { width:100% !important; margin:0; } #page-bayti .by-duo .by-iph + .by-iph { margin-top:70px; }
         #page-bayti .by-endw { padding-top:1rem; color:#171717; }
         #page-bayti .by-up { opacity:0; translate:0 28px; transition:opacity .8s,translate .8s cubic-bezier(.2,.8,.2,1); }
         #page-bayti .by-up.in { opacity:1; translate:0 0; }
@@ -866,14 +867,16 @@
             #page-bayti .by-deux { grid-template-columns:1fr 1fr; gap:72px; }
             #page-bayti .by-tete { grid-template-columns:1.2fr 1fr; }
             #page-bayti .by-col { grid-template-columns:repeat(3,1fr); }
-            #page-bayti .by-duo { grid-template-columns:1fr 1.15fr; align-items:center; } #page-bayti .by-duo > div:first-child { padding-bottom:90px; }
-            #page-bayti .by-suite { grid-template-columns:repeat(3,1fr); } #page-bayti .by-suite .by-iph { width:100% !important; max-width:330px; }
+            #page-bayti .by-duo { grid-template-columns:.74fr 1.26fr; align-items:center; }
+            #page-bayti .by-suite { grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,auto); row-gap:0; }
+            #page-bayti .by-suite li { display:grid; grid-row:span 3; grid-template-rows:subgrid; width:100%; max-width:330px; }
+            #page-bayti .by-suite li > div { display:contents; }
             }
         @media(max-width:899px) {
             #page-bayti .by-btn { padding:9px 13px; font-size:12px; gap:6px; }
             #page-bayti .by-rang { grid-template-columns:1fr; gap:56px; }
             #page-bayti .by-rang .by-iph { width:min(290px,78%) !important; }
-            #page-bayti .by-duo .by-iph { margin-bottom:-40px; } #page-bayti .by-duo .by-iph + .by-iph { margin-top:40px; margin-bottom:-80px; }
+            #page-bayti .by-duo .by-paire { margin:0 -12px; } #page-bayti .by-duo .by-iph + .by-iph { margin-top:40px; }
             #page-bayti .by-trio { height:300px; }
             }
         @media (prefers-reduced-motion: reduce) { #page-bayti .by-up { opacity:1; translate:none; transition:none; } }
@@ -1168,7 +1171,7 @@
                 <article class="group grid lg:grid-cols-12 gap-8 lg:gap-12 items-center cursor-pointer" onclick="showProject('bayti')">
                     <div class="lg:col-span-7">
                         <figure class="img-slot case-cover aspect-[16/10] border-pink-200 bg-pink-50" data-label="Visuel projet — 1600×1000">
-                            <img src="assets/bayti-cover.webp" alt="Écrans de l'application Bayti" onload="slotLoaded(this)" onerror="slotMissing(this)">
+                            <img src="assets/bayti-cover.webp" alt="La fleur de l'application Bayti" onload="slotLoaded(this)" onerror="slotMissing(this)">
                         </figure>
                     </div>
                     <div class="lg:col-span-5">
@@ -1573,7 +1576,7 @@
 
 <section class="by-ctx"><div class="by-wrap by-deux">
   <div><small>Le contexte</small><h2>Deux suivis qui ne se parlent pas</h2></div>
-  <div class="by-txt"><p>L'idée vient d'un constat personnel. Les applications de suivi du cycle ignorent la pratique religieuse, et celles qui accompagnent la prière ne tiennent pas compte du cycle. Pourtant l'un change l'autre&nbsp;: pendant les règles, la prière s'arrête et les jours de jeûne manqués se rattrapent plus tard.</p><p>J'ai comparé Flo et Clue pour le cycle, et Taahirah pour l'accompagnement spirituel, afin de repérer ce qui manquait à chacune.</p><p>Bayti veut dire «&nbsp;ma maison&nbsp;» en arabe.</p></div>
+  <div class="by-txt"><p>L'idée vient d'un constat personnel. Les applications de suivi du cycle ignorent la pratique religieuse, et celles qui accompagnent la prière ne tiennent pas compte du cycle. Pourtant l'un change l'autre&nbsp;: pendant les règles, la prière s'arrête et les jours de jeûne manqués se rattrapent plus tard.</p><p>J'ai comparé Flo et Clue pour le cycle, et Taahirah pour l'accompagnement spirituel, afin de repérer ce qui manquait à chacune.</p></div>
 </div>
 <div class="by-wrap"><p class="by-q">Comment concevoir une application de santé féminine qui tient compte du corps et de la pratique spirituelle, et qui s'adapte à la situation du moment&nbsp;?</p></div></section>
 
